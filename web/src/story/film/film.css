@@ -4,6 +4,7 @@
 .fm-root .fm,
 .fm-root .st-nav {
   color-scheme: dark;
+  color: rgb(236 236 234);
   --c-bg-deep: 14 15 16;
   --c-bg: 19 20 21;
   --c-surface: 26 27 29;
