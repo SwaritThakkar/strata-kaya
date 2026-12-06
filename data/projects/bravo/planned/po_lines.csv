@@ -1,0 +1,6 @@
+po_number,line,vendor,description,manufacturer,model,qty,uom,tags,required_on_site,status
+PO-7712-01,1,Carrier Corporation,"Water-cooled centrifugal chiller 650 tons, R-1233zd(E), 480V",Carrier,AquaEdge 19DV,2,ea,CHLR-B1-01;CHLR-B1-02,2027-05-03,delivered
+PO-7712-04,1,Armstrong Fluid Technology,"Vertical in-line pump 1300 gpm @ 85 ft, integrated controls",Armstrong,Design Envelope 4300 vertical in-line,4,ea,PMP-B1-01;PMP-B1-02;PMP-B1-03;PMP-B1-04,2027-05-10,open
+PO-7712-06,1,Cummins Inc.,"Diesel generator set 1000 kW standby, 480Y/277V, 60 Hz",Cummins,C1000 D6 series diesel generator set,2,ea,EPG-L1-01;EPG-L1-02,2027-05-05,delivered
+PO-7712-07,1,Cummins Inc.,"Automatic transfer switch, open transition, 4-pole, 480V (NFPA 99 branches)",Cummins,OTPC transfer switch,3,ea,ATS-LS-1;ATS-CR-1;ATS-EQ-1,2027-05-06,delivered
+PO-7712-09,1,Daikin Applied,"Outdoor air handling unit 18,000 cfm, chilled-water coil",Daikin Applied,Skyline outdoor air handler,3,ea,AHU-R1-01;AHU-R1-02;AHU-R1-03,2027-05-11,open

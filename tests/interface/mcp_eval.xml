@@ -1,0 +1,41 @@
+<!--
+  Strata MCP evaluation, in the format of the mcp-builder skill (reference/evaluation.md).
+  An agent answers each question using ONLY the Strata MCP tools against project "alpha", after a full
+  replay (`uv run strata replay -p alpha`, or start the server with STRATA_AUTO_REPLAY=1).
+  Answers come from data/projects/alpha/truth (expected_findings, expected_queries, transcripts).
+  Every question is read-only, has one verifiable answer, and needs 2+ tool calls.
+-->
+<evaluation>
+   <qa_pair>
+      <question>One piece of equipment is installed in a different room from the one its drawing specifies, because of a decision spoken on a site walk. What is its equipment tag?</question>
+      <answer>CH-4B</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>For that relocated item, which synthetic role made the decision? Give the role id exactly as Strata reports it.</question>
+      <answer>superintendent</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>At how many seconds into its recording (rounded down to a whole second) was that relocation decision spoken?</question>
+      <answer>53</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>A delivery arrived with fewer units than the bill of lading lists. What is the PO number of that short shipment?</question>
+      <answer>PO-30119</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Using where_is, in which room id was UPS-2B as of the end of 4 March 2027 (site time)?</question>
+      <answer>WH-BAY-03</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Using site_snapshot for room L3-MECH-302 as of 8 March 2027 18:00 site time, which equipment tag had been observed there?</question>
+      <answer>CH-4B</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>One drive seen in Laydown A carries a tag that matches nothing in the purchase orders. What finding code does Strata raise for it, and does it ask a human (yes or no)? Answer as CODE/yes-or-no.</question>
+      <answer>UNMATCHED_ITEM/yes</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Which room id has equipment that was set before its submittal was approved?</question>
+      <answer>L1-ELEC-111</answer>
+   </qa_pair>
+</evaluation>

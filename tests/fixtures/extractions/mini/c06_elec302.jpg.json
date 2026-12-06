@@ -1,0 +1,4 @@
+{"texts": [{"text": "ELEC 302", "role": "signage", "confidence": 0.9, "loc": {"bbox": [0.04, 0.14, 0.2, 0.19]}}],
+ "items": [{"tag": {"value": "UPS-9", "confidence": 0.9, "loc": {"bbox": [0.04, 0.06, 0.15, 0.11]}},
+            "equipment_type": {"value": "ups", "confidence": 0.8}, "state": {"value": "staged", "confidence": 0.7},
+            "loc": {"bbox": [0.02, 0.02, 0.5, 0.5]}, "confidence": 0.85}]}

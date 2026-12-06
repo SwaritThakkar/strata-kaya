@@ -1,0 +1,651 @@
+{
+ "kind": "slip",
+ "prompt_version": "slip-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "5c1cf70bee73475bc5d36c4307d3740c1ba1d4c5d7bb5d509e025dcde235888a",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.233,
+      0.424,
+      0.243,
+      0.439
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.265,
+     0.424,
+     0.542,
+     0.441
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "CATERPILLAR INC.",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.095,
+     0.409,
+     0.121
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipping / Distribution",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.128,
+     0.335,
+     0.147
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DELIVERY TICKET",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.572,
+     0.153,
+     0.697,
+     0.183
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DOCUMENT NO.",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.181,
+     0.303,
+     0.195
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DT 3516-77810",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.201,
+     0.328,
+     0.223
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CUSTOMER PO",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.482,
+     0.181,
+     0.557,
+     0.195
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PO-30112",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.482,
+     0.201,
+     0.546,
+     0.223
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP DATE",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.231,
+     0.282,
+     0.245
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "03/06/2027",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.247,
+     0.303,
+     0.263
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CARRIER",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.482,
+     0.231,
+     0.532,
+     0.245
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Lowboy - Landstar",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.482,
+     0.247,
+     0.612,
+     0.267
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP TO",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.284,
+     0.272,
+     0.298
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PROJECT ALPHA JOBSITE",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.303,
+     0.387,
+     0.319
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4100 Meridian Tech Parkway, Ashgrove Station, VA 20199",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.323,
+     0.557,
+     0.341
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DELIVER TO: GATE 1 - CALL SUPT ON ARRIVAL",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.345,
+     0.516,
+     0.363
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "LN",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.228,
+     0.391,
+     0.244,
+     0.403
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DESCRIPTION",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.391,
+     0.341,
+     0.403
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ORDERED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.595,
+     0.401,
+     0.645,
+     0.413
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIPPED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.658,
+     0.401,
+     0.703,
+     0.413
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "3516C diesel generator set 2500 ekW TAG GEN-03",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.424,
+     0.542,
+     0.441
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.605,
+     0.437,
+     0.613,
+     0.453
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.671,
+     0.437,
+     0.679,
+     0.453
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TOTAL PIECES SHIPPED: 1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.514,
+     0.481,
+     0.697,
+     0.495
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipper certifies the above-named materials are properly classified, packaged and marked.",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.521,
+     0.606,
+     0.537
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED BY (CONSIGNEE) / EXCEPTIONS",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.235,
+     0.775,
+     0.466,
+     0.791
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "set direct to yard per crane plan",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.235,
+     0.811,
+     0.548,
+     0.847
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "gate-1 03/06",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.262,
+     0.883,
+     0.367,
+     0.911
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SIGNATURE / DATE",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.235,
+     0.927,
+     0.318,
+     0.939
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.529,
+     0.873,
+     0.668,
+     0.927
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PROJECT ALPHA GATE 1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.529,
+     0.915,
+     0.668,
+     0.947
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": {
+  "po_number": {
+   "value": "PO-30112",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.482,
+     0.201,
+     0.546,
+     0.223
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "delivery_id": {
+   "value": "DT 3516-77810",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.201,
+     0.328,
+     0.223
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "vendor": null,
+  "date": {
+   "value": "03/06/2027",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.247,
+     0.303,
+     0.263
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "signature_present": {
+   "value": "no",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "notes": {
+   "value": "set direct to yard per crane plan",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.235,
+     0.811,
+     0.548,
+     0.847
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ },
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1561,
+ "output_tokens": 2366,
+ "latency_ms": 7421,
+ "test_fixture": false
+}

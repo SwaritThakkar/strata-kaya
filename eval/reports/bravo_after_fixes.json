@@ -1,0 +1,418 @@
+{
+  "project_id": "bravo",
+  "provider": "cache",
+  "calibration": [
+    {
+      "bucket": "[0.00, 0.50]",
+      "findings": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "needs_human": 1
+    },
+    {
+      "bucket": "[0.50, 0.70]",
+      "findings": 0,
+      "correct": 0,
+      "precision": null,
+      "needs_human": 0
+    },
+    {
+      "bucket": "[0.70, 0.85]",
+      "findings": 4,
+      "correct": 4,
+      "precision": 1.0,
+      "needs_human": 1
+    },
+    {
+      "bucket": "[0.85, 1.00]",
+      "findings": 4,
+      "correct": 4,
+      "precision": 1.0,
+      "needs_human": 1
+    }
+  ],
+  "replay": {
+    "summary": "Replayed 12 capture(s); 8 new finding(s) still active (2 VERIFIED_MATCH, 1 SPEC_MISMATCH, 1 INSTALL_BEFORE_APPROVAL, 1 UNMATCHED_ITEM, 1 DECISION_NOT_IN_SYSTEM, 1 WRONG_LOCATION, 1 AMBIGUOUS_IDENTITY); 8 active in total",
+    "status": "needs_human"
+  },
+  "extraction_coverage": {
+    "captures": 12,
+    "with_extraction": 12,
+    "missing_cache_captures": [],
+    "complete": true
+  },
+  "findings": {
+    "expected": 10,
+    "predicted": 9,
+    "matched": 9,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.9474,
+    "per_code": {
+      "AMBIGUOUS_IDENTITY": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DECISION_NOT_IN_SYSTEM": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "INSTALL_BEFORE_APPROVAL": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "SPEC_MISMATCH": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "STALE_RECORD": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "UNMATCHED_ITEM": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "VERIFIED_MATCH": {
+        "expected": 3,
+        "predicted": 2,
+        "matched": 2,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8
+      },
+      "WRONG_LOCATION": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "false_positives": [],
+    "false_negatives": [
+      [
+        "cap_b09",
+        "VERIFIED_MATCH",
+        "AHU-R1-01"
+      ]
+    ]
+  },
+  "links": {
+    "expected": 18,
+    "correct": 16,
+    "accuracy": 0.8889,
+    "incorrect": [
+      {
+        "capture_id": "cap_b04",
+        "mention": "A H U, R one, oh three",
+        "entity_tag": "AHU-R1-03",
+        "actual_tag": null,
+        "outcome": "unmatched",
+        "correct": false
+      },
+      {
+        "capture_id": "cap_b09",
+        "mention": "AHU-R1-01",
+        "entity_tag": "AHU-R1-01",
+        "actual_tag": null,
+        "outcome": null,
+        "correct": false
+      }
+    ]
+  },
+  "queries": {
+    "expected": 8,
+    "passed": 6,
+    "accuracy": 0.75,
+    "checks": [
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "CHLR-B1-02",
+          "as_of": "2027-05-10T18:00:00-05:00"
+        },
+        "expected": {
+          "code": "LOCATED",
+          "entity_tag": "CHLR-B1-02",
+          "room_id": "SITE-STG-2",
+          "evidence_capture_ids": [
+            "cap_b03"
+          ]
+        },
+        "actual": {
+          "status": "ok",
+          "code": "LOCATED",
+          "entity_tag": "CHLR-B1-02",
+          "room_id": "SITE-STG-2",
+          "evidence_capture_ids": [
+            "cap_b03"
+          ],
+          "history_room_ids": [
+            "CUP-B1-104",
+            "SITE-STG-2"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "CHLR-B1-02",
+          "as_of": "2027-05-13T17:00:00-05:00"
+        },
+        "expected": {
+          "code": "LOCATED",
+          "entity_tag": "CHLR-B1-02",
+          "room_id": "CUP-B1-104",
+          "evidence_capture_ids": [
+            "cap_b12"
+          ],
+          "history_room_ids": [
+            "SITE-STG-2",
+            "CUP-B1-104"
+          ]
+        },
+        "actual": {
+          "status": "ok",
+          "code": "LOCATED",
+          "entity_tag": "CHLR-B1-02",
+          "room_id": "CUP-B1-104",
+          "evidence_capture_ids": [
+            "cap_b12"
+          ],
+          "history_room_ids": [
+            "CUP-B1-104",
+            "SITE-STG-2"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "AHU-R1-03",
+          "as_of": "2027-05-13T17:00:00-05:00"
+        },
+        "expected": {
+          "code": "LOCATED",
+          "entity_tag": "AHU-R1-03",
+          "room_id": "CUP-R1-202",
+          "evidence_capture_ids": [
+            "cap_b08"
+          ]
+        },
+        "actual": {
+          "status": "ok",
+          "code": "LOCATED",
+          "entity_tag": "AHU-R1-03",
+          "room_id": "CUP-R1-202",
+          "evidence_capture_ids": [
+            "cap_b08"
+          ],
+          "history_room_ids": [
+            "CUP-R1-201",
+            "CUP-R1-202",
+            "SITE-GATE-E"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "ERW-R1-04",
+          "as_of": "2027-05-13T17:00:00-05:00"
+        },
+        "expected": {
+          "status": "no_match",
+          "note": "only seen as an unmatched BOL line (cap_b07); not a project entity"
+        },
+        "actual": {
+          "status": "no_match",
+          "code": null,
+          "entity_tag": null,
+          "room_id": null,
+          "evidence_capture_ids": [],
+          "history_room_ids": []
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "what_was_decided",
+        "args": {
+          "topic": "AHU-R1-03"
+        },
+        "expected": {
+          "decisions": [
+            {
+              "subject_tag": "AHU-R1-03",
+              "change": "relocate",
+              "from_room_id": "CUP-R1-201",
+              "to_room_id": "CUP-R1-202",
+              "by_role": "facilities_manager",
+              "capture_id": "cap_b04",
+              "active": true
+            }
+          ]
+        },
+        "actual": {
+          "needs_human": true,
+          "finding_codes": [
+            "DECISION_NOT_IN_SYSTEM"
+          ],
+          "decisions": [
+            {
+              "decision_id": "dec:cap_b04#d1",
+              "sim_time": "2027-05-10T19:05:00.000000+00:00",
+              "action": "move",
+              "quote": "O3 goes on the south platform instead",
+              "speaker_role": null,
+              "subjects": [
+                {
+                  "mention": "O3",
+                  "entity_id": "eq:AHU-R1-03",
+                  "outcome": "tentative",
+                  "confidence": 0.8
+                }
+              ],
+              "to_room": "CUP-R1-202",
+              "to_text": "south platform",
+              "t_start": 13.0,
+              "t_end": 15.5,
+              "capture_id": "cap_b04",
+              "evidence_ids": [
+                "ev_08a9662eb34f"
+              ],
+              "superseded_edges": [
+                "e:SPECIFIED_AT:26655652d6"
+              ],
+              "conflicts_with": [],
+              "status": "active",
+              "superseded_by": null,
+              "confidence": 0.8
+            }
+          ]
+        },
+        "passed": false
+      },
+      {
+        "query_tool": "verify_location",
+        "args": {
+          "room_id": "CUP-B1-104",
+          "as_of": "2027-05-12T18:00:00-05:00"
+        },
+        "expected": {
+          "finding_codes": [
+            "VERIFIED_MATCH",
+            "WRONG_LOCATION"
+          ],
+          "subject_tags": [
+            "CHLR-B1-01",
+            "PMP-B1-03"
+          ]
+        },
+        "actual": {
+          "finding_codes": [
+            "VERIFIED_MATCH",
+            "WRONG_LOCATION"
+          ],
+          "subject_tags": [
+            "CHLR-B1-01",
+            "PMP-B1-03"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "verify_location",
+        "args": {
+          "room_id": "CUP-R1-202",
+          "as_of": "2027-05-12T18:00:00-05:00"
+        },
+        "expected": {
+          "finding_codes": [
+            "DECISION_NOT_IN_SYSTEM"
+          ],
+          "subject_tags": [
+            "AHU-R1-03"
+          ],
+          "not_codes": [
+            "WRONG_LOCATION"
+          ]
+        },
+        "actual": {
+          "finding_codes": [
+            "DECISION_NOT_IN_SYSTEM"
+          ],
+          "subject_tags": [
+            "AHU-R1-03"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "site_snapshot",
+        "args": {
+          "as_of": "2027-05-11T18:00:00-05:00",
+          "room_id": "CUP-R1-202"
+        },
+        "expected": {
+          "observed_equipment_tags": []
+        },
+        "actual": {
+          "observed_equipment_tags": [
+            "AHU-R1-03"
+          ]
+        },
+        "passed": false
+      }
+    ]
+  },
+  "hallucination_audit": {
+    "violations": 0,
+    "bad_entity_ids": [],
+    "missing_evidence": [],
+    "missing_source_files": [],
+    "evidence_without_locator": [],
+    "evidence_checked": 196
+  },
+  "telemetry": {
+    "models": [
+      {
+        "model": "gemini-3.1-flash-lite",
+        "calls": 0,
+        "cache_hits": 12,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0
+      }
+    ],
+    "latency_ms": 204
+  }
+}

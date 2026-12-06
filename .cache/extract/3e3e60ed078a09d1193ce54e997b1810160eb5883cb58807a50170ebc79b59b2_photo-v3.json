@@ -1,0 +1,244 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "3e3e60ed078a09d1193ce54e997b1810160eb5883cb58807a50170ebc79b59b2",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "VFD Drive",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.184,
+      0.298,
+      0.389,
+      0.472
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "ABB",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.2,
+      0.312,
+      0.248,
+      0.338
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "ACH580 DRIVE",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.2,
+      0.344,
+      0.325,
+      0.367
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "staged",
+    "confidence": 0.85,
+    "loc": {
+     "bbox": [
+      0.184,
+      0.298,
+      0.389,
+      0.472
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.184,
+     0.298,
+     0.389,
+     0.472
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "ABB",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.2,
+     0.312,
+     0.248,
+     0.338
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ACH580 DRIVE",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.2,
+     0.344,
+     0.325,
+     0.367
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TAG: VFD-CT-3",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.2,
+     0.377,
+     0.315,
+     0.4
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PO 30188",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.2,
+     0.407,
+     0.285,
+     0.43
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP TO: SITE",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.2,
+     0.437,
+     0.305,
+     0.46
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "LAYDOWN A",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.719,
+     0.132,
+     0.834,
+     0.156
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SITE-LAYDOWN-A",
+   "role": "signage",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.719,
+     0.165,
+     0.824,
+     0.181
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TAYLOR COURT",
+   "role": "signage",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.451,
+     0.387,
+     0.524,
+     0.412
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 816,
+ "latency_ms": 3437,
+ "test_fixture": false
+}

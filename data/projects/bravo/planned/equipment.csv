@@ -1,0 +1,15 @@
+tag,type,manufacturer,model,attributes_json,room_id,submittal_id,po_number,po_line,activity_id
+CHLR-B1-01,chiller,Carrier,AquaEdge 19DV,"{""capacity_tons"":650,""refrigerant"":""R-1233zd(E)"",""voltage"":""480V/3ph/60Hz""}",CUP-B1-104,SD-236416-A,PO-7712-01,1,ACT-110
+CHLR-B1-02,chiller,Carrier,AquaEdge 19DV,"{""capacity_tons"":650,""refrigerant"":""R-1233zd(E)"",""voltage"":""480V/3ph/60Hz""}",CUP-B1-104,SD-236416-B,PO-7712-01,1,ACT-120
+PMP-B1-01,pump,Armstrong,Design Envelope 4300 vertical in-line,"{""flow_gpm"":1300,""head_ft"":85,""motor_hp"":40,""voltage"":""460V"",""service"":""chilled water""}",CUP-B1-106,SD-232123-A,PO-7712-04,1,ACT-210
+PMP-B1-02,pump,Armstrong,Design Envelope 4300 vertical in-line,"{""flow_gpm"":1300,""head_ft"":85,""motor_hp"":40,""voltage"":""460V"",""service"":""chilled water""}",CUP-B1-106,SD-232123-B,PO-7712-04,1,ACT-210
+PMP-B1-03,pump,Armstrong,Design Envelope 4300 vertical in-line,"{""flow_gpm"":1300,""head_ft"":85,""motor_hp"":40,""voltage"":""460V"",""service"":""chilled water""}",CUP-B1-106,SD-232123-C,PO-7712-04,1,ACT-210
+PMP-B1-04,pump,Armstrong,Design Envelope 4300 vertical in-line,"{""flow_gpm"":1300,""head_ft"":85,""motor_hp"":40,""voltage"":""460V"",""service"":""chilled water""}",CUP-B1-106,SD-232123-D,PO-7712-04,1,ACT-210
+EPG-L1-01,generator,Cummins,C1000 D6 series diesel generator set,"{""standby_kw"":1000,""standby_kva"":1250,""voltage"":""480Y/277V"",""frequency_hz"":60,""fuel"":""diesel""}",CUP-L1-112,SD-263213-A,PO-7712-06,1,ACT-310
+EPG-L1-02,generator,Cummins,C1000 D6 series diesel generator set,"{""standby_kw"":1000,""standby_kva"":1250,""voltage"":""480Y/277V"",""frequency_hz"":60,""fuel"":""diesel""}",CUP-L1-112,SD-263213-B,PO-7712-06,1,ACT-310
+ATS-LS-1,ats,Cummins,OTPC transfer switch,"{""voltage"":""480V"",""poles"":4,""transition"":""open"",""amps"":600,""nfpa99_branch"":""life safety""}",CUP-L1-114,SD-263600-A,PO-7712-07,1,ACT-410
+ATS-CR-1,ats,Cummins,OTPC transfer switch,"{""voltage"":""480V"",""poles"":4,""transition"":""open"",""amps"":800,""nfpa99_branch"":""critical""}",CUP-L1-114,SD-263600-B,PO-7712-07,1,ACT-410
+ATS-EQ-1,ats,Cummins,OTPC transfer switch,"{""voltage"":""480V"",""poles"":4,""transition"":""open"",""amps"":1200,""nfpa99_branch"":""equipment""}",CUP-L1-114,SD-263600-C,PO-7712-07,1,ACT-410
+AHU-R1-01,ahu,Daikin Applied,Skyline outdoor air handler,"{""airflow_cfm"":18000,""voltage"":""460V/3ph/60Hz"",""coil"":""chilled water""}",CUP-R1-201,SD-237323-A,PO-7712-09,1,ACT-510
+AHU-R1-02,ahu,Daikin Applied,Skyline outdoor air handler,"{""airflow_cfm"":18000,""voltage"":""460V/3ph/60Hz"",""coil"":""chilled water""}",CUP-R1-201,SD-237323-B,PO-7712-09,1,ACT-510
+AHU-R1-03,ahu,Daikin Applied,Skyline outdoor air handler,"{""airflow_cfm"":18000,""voltage"":""460V/3ph/60Hz"",""coil"":""chilled water""}",CUP-R1-201,SD-237323-C,PO-7712-09,1,ACT-510

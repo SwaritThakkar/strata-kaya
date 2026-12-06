@@ -1,0 +1,235 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "b4ee493825e8c2edfd860cdee13724e7df5531a16275895425393c7ef33fe769",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "switchboard",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.144,
+      0.0,
+      0.668,
+      1.0
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "SWBD-1B",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.373,
+      0.096,
+      0.525,
+      0.163
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "EATON",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.338,
+      0.208,
+      0.405,
+      0.232
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "POW-R-LINE XPERT",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.413,
+      0.208,
+      0.56,
+      0.232
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "amps",
+     "value": "4000",
+     "unit": "A",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.376,
+       0.175,
+       0.433,
+       0.197
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.437,
+       0.175,
+       0.522,
+       0.197
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "E3",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.037,
+     0.021,
+     0.052,
+     0.035
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SWBD-1B",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.373,
+     0.096,
+     0.525,
+     0.163
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4000A 480Y/277V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.376,
+     0.175,
+     0.522,
+     0.197
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EATON POW-R-LINE XPERT",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.338,
+     0.208,
+     0.56,
+     0.232
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "MAIN",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.264,
+     0.397,
+     0.318,
+     0.407
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 778,
+ "latency_ms": 3838,
+ "test_fixture": false
+}

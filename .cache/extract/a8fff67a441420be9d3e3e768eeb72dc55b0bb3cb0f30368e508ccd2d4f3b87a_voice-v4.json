@@ -1,0 +1,59 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "a8fff67a441420be9d3e3e768eeb72dc55b0bb3cb0f30368e508ccd2d4f3b87a",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 2.0,
+   "text": "Hey, where did the big chiller end up?",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 2.0,
+   "t_end": 4.0,
+   "text": "Hey, where did the big chiller end up?",
+   "speaker_role": null,
+   "confidence": 0.95
+  }
+ ],
+ "decisions": [],
+ "mentions": [
+  {
+   "text": "big chiller",
+   "kind": "equipment",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.0,
+    "t_end": 2.0,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "big chiller",
+   "kind": "equipment",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 3.0,
+    "t_end": 4.0,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 4.0,
+ "warnings": [],
+ "input_tokens": 421,
+ "output_tokens": 266,
+ "latency_ms": 2694,
+ "test_fixture": false
+}

@@ -1,0 +1,42 @@
+/* /ask only. Tokens come from ../design/tokens.css. */
+.ask-rise {
+  animation: fadeRise var(--dur-3) var(--ease) both;
+}
+
+/* indeterminate progress while a question is being answered (live state, so it may loop) */
+.ask-working > span {
+  animation: ask-working 1.1s var(--ease) infinite;
+}
+@keyframes ask-working {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.ask-strip {
+  scrollbar-width: none;
+  scroll-padding-inline: 16px;
+}
+.ask-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.ask-talk {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-rise {
+    animation: none;
+  }
+  .ask-working > span {
+    animation: none;
+    width: 100%;
+    opacity: 0.5;
+  }
+}

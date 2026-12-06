@@ -1,0 +1,1078 @@
+"""Strata MCP server: the interface Amber connects to.
+
+Run over stdio (``uv run strata-mcp``) or streamable HTTP on port 8001
+(``uv run strata-mcp --http``). Every tool returns an ``Envelope`` as structured
+content (with a published output schema) plus a one-line text summary.
+
+This module also holds the small runtime shared by the MCP server, the REST API
+and the CLI: project discovery, one cached ``Strata`` engine per project (each on
+its own worker thread, so engine state is never touched by two threads at once),
+envelope helpers that turn any failure into a ``status=error`` envelope, and an
+in-process event bus that feeds the REST SSE stream.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import base64
+import concurrent.futures
+import hashlib
+import json
+import logging
+import os
+import re
+import sys
+import threading
+import time
+import uuid
+from collections.abc import Callable
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Annotated, Any, Literal
+from zoneinfo import ZoneInfo
+
+from pydantic import Field, ValidationError
+
+from strata.schema import (
+    CaptureKind,
+    EntityRef,
+    Envelope,
+    Evidence,
+    Finding,
+    Layer,
+    NodeType,
+    Status,
+    Telemetry,
+)
+
+log = logging.getLogger("strata.interface")
+
+# ---------------------------------------------------------------- envelope helpers
+
+
+def new_request_id() -> str:
+    return "req_" + uuid.uuid4().hex[:12]
+
+
+def provenance_hash(evidence: list[Evidence], findings: list[Finding]) -> str:
+    """sha256 over sorted evidence sha256s + finding ids (CONTRACT, Envelope)."""
+    parts = sorted(e.sha256 for e in evidence) + sorted(f.id for f in findings)
+    return hashlib.sha256("\n".join(parts).encode()).hexdigest()
+
+
+def make_envelope(
+    tool: str,
+    project_id: str,
+    summary: str,
+    *,
+    status: Status = Status.ok,
+    as_of: datetime | None = None,
+    confidence: float = 1.0,
+    needs_human: bool = False,
+    human_question: str | None = None,
+    started: float | None = None,
+    **fields: Any,
+) -> Envelope:
+    findings = fields.get("findings") or []
+    evidence = fields.get("evidence") or []
+    latency = int((time.perf_counter() - started) * 1000) if started else 0
+    return Envelope(
+        tool=tool,
+        request_id=new_request_id(),
+        project_id=project_id,
+        as_of=as_of or datetime.now(UTC),
+        status=status,
+        summary=summary,
+        confidence=confidence,
+        needs_human=needs_human,
+        human_question=human_question,
+        telemetry=fields.pop("telemetry", None) or Telemetry(latency_ms=latency),
+        provenance_hash=provenance_hash(evidence, findings),
+        **fields,
+    )
+
+
+def error_envelope(tool: str, project_id: str | None, message: str, started: float | None = None) -> Envelope:
+    return make_envelope(
+        tool,
+        project_id or "",
+        message,
+        status=Status.error,
+        confidence=0.0,
+        started=started,
+    )
+
+
+def envelope_json(env: Envelope) -> dict[str, Any]:
+    return env.model_dump(mode="json", by_alias=True)
+
+
+def one_line(env: Envelope) -> str:
+    """The one-line text twin of an envelope, for clients that only read text."""
+    bits = [f"[{env.status.value}] {env.summary}", f"confidence {env.confidence:.2f}"]
+    if env.findings:
+        bits.append(f"{len(env.findings)} finding(s)")
+    if env.evidence:
+        bits.append(f"{len(env.evidence)} evidence")
+    if env.needs_human and env.human_question:
+        bits.append(f"NEEDS HUMAN: {env.human_question}")
+    return " | ".join(bits).replace("\n", " ")
+
+
+# ---------------------------------------------------------------- project discovery
+
+_SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
+
+
+def projects_root() -> Path:
+    env = os.environ.get("STRATA_PROJECTS_DIR")
+    if env:
+        return Path(env).expanduser().resolve()
+    repo = Path(__file__).resolve().parent.parent / "data" / "projects"
+    if repo.is_dir():
+        return repo
+    return (Path.cwd() / "data" / "projects").resolve()
+
+
+def read_project_meta(path: Path) -> dict[str, Any]:
+    meta: dict[str, Any] = {}
+    pj = path / "project.json"
+    if pj.is_file():
+        try:
+            meta = json.loads(pj.read_text())
+        except (OSError, json.JSONDecodeError) as exc:
+            meta = {"error": f"project.json unreadable: {exc}"}
+    meta.setdefault("id", path.name)
+    meta["project_id"] = path.name
+    return meta
+
+
+def list_projects() -> list[dict[str, Any]]:
+    root = projects_root()
+    if not root.is_dir():
+        return []
+    out = []
+    for p in sorted(root.iterdir()):
+        if p.is_dir() and _SAFE_ID.match(p.name) and ((p / "project.json").is_file() or (p / "planned").is_dir()):
+            out.append(read_project_meta(p))
+    return out
+
+
+class ProjectNotFound(LookupError):
+    pass
+
+
+def resolve_project_id(project_id: str | None) -> str:
+    """Explicit id, else $STRATA_PROJECT, else the only project, else 'alpha' if present."""
+    ids = [p["project_id"] for p in list_projects()]
+    pid = project_id or os.environ.get("STRATA_PROJECT")
+    if not pid:
+        if len(ids) == 1:
+            return ids[0]
+        if "alpha" in ids:
+            return "alpha"
+        raise ProjectNotFound(f"project_id is required; available projects: {', '.join(ids) or 'none'}")
+    if not _SAFE_ID.match(pid) or pid not in ids:
+        raise ProjectNotFound(
+            f"Unknown project '{pid}'. Available projects under {projects_root()}: {', '.join(ids) or 'none'}"
+        )
+    return pid
+
+
+def parse_dt(value: str | datetime | None, tz: ZoneInfo | None = None, field: str = "time") -> datetime | None:
+    """ISO 8601 -> aware datetime. A naive value is read in the project's timezone."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, datetime):
+        dt = value
+    else:
+        try:
+            dt = datetime.fromisoformat(value.strip())
+        except ValueError:
+            raise ValueError(
+                f"{field} must be an ISO 8601 datetime such as 2026-11-03T14:00:00-05:00, got {value!r}"
+            ) from None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=tz or UTC)
+    return dt
+
+
+# ---------------------------------------------------------------- engine runtime
+
+
+def _service_factory() -> tuple[Callable[..., Any], str]:
+    """STRATA_STUB=1 -> stub; STRATA_STUB=0 -> real engine only; unset -> engine, else stub."""
+    mode = os.environ.get("STRATA_STUB", "").strip()
+    if mode == "1":
+        from strata._stub_service import StubStrata
+
+        return StubStrata, "stub"
+    try:
+        from strata.service import Strata  # type: ignore[import-not-found]
+
+        return Strata, "engine"
+    except ImportError as exc:
+        if mode == "0":
+            raise
+        log.warning("strata.service unavailable (%s); falling back to the stub service", exc)
+        from strata._stub_service import StubStrata
+
+        return StubStrata, "stub"
+
+
+class ProjectRuntime:
+    """One engine instance per project, pinned to a single worker thread."""
+
+    def __init__(self, project_id: str, path: Path):
+        self.project_id = project_id
+        self.path = path
+        self.meta = read_project_meta(path)
+        tzname = self.meta.get("timezone")
+        try:
+            self.tz: ZoneInfo | None = ZoneInfo(tzname) if tzname else None
+        except Exception:
+            self.tz = None
+        self.backend = "uninitialised"
+        self.svc: Any = None
+        self.load_error: str | None = None
+        self.evidence_index: dict[str, Evidence] = {}
+        self.finding_index: dict[str, Finding] = {}
+        self._executor = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix=f"strata-{project_id}")
+        self._subs: list[tuple[asyncio.AbstractEventLoop, asyncio.Queue]] = []
+        self._subs_lock = threading.Lock()
+        self._sent_findings: set[tuple[str, bool]] = set()
+        self.replay_lock = threading.Lock()
+
+    # -- engine access
+
+    def _ensure(self) -> Any:
+        if self.svc is None:
+            factory, self.backend = _service_factory()
+            self.svc = factory(self.path)
+            try:
+                env = self.svc.load_planned()
+                self._index(env)
+                if os.environ.get("STRATA_AUTO_REPLAY") == "1":
+                    self._index(self.svc.replay())
+            except Exception as exc:  # keep serving; tools will report it
+                self.load_error = f"{type(exc).__name__}: {exc}"
+                log.exception("load_planned failed for %s", self.project_id)
+        return self.svc
+
+    def submit(self, fn: Callable[[Any], Any]) -> concurrent.futures.Future:
+        return self._executor.submit(lambda: fn(self._ensure()))
+
+    def call(self, fn: Callable[[Any], Any]) -> Any:
+        return self.submit(fn).result()
+
+    async def acall(self, fn: Callable[[Any], Any]) -> Any:
+        return await asyncio.wrap_future(self.submit(fn))
+
+    def _index(self, env: Any) -> None:
+        if isinstance(env, Envelope):
+            for ev in env.evidence:
+                self.evidence_index[ev.id] = ev
+            for f in env.findings:
+                self.finding_index[f.id] = f
+
+    def coerce(self, tool: str, result: Any, started: float) -> Envelope:
+        if isinstance(result, Envelope):
+            env = result
+        elif isinstance(result, dict):
+            env = Envelope.model_validate(result)
+        else:
+            return error_envelope(tool, self.project_id, f"Engine returned {type(result).__name__}, not an Envelope", started)
+        self._index(env)
+        return env
+
+    # -- event bus (feeds GET /api/projects/{pid}/stream)
+
+    def subscribe(self) -> asyncio.Queue:
+        q: asyncio.Queue = asyncio.Queue(maxsize=10_000)
+        with self._subs_lock:
+            self._subs.append((asyncio.get_running_loop(), q))
+        return q
+
+    def unsubscribe(self, q: asyncio.Queue) -> None:
+        with self._subs_lock:
+            self._subs = [(lp, s) for lp, s in self._subs if s is not q]
+
+    def publish(self, event: str, data: Any) -> None:
+        payload = {"event": event, "project_id": self.project_id, "data": data}
+        with self._subs_lock:
+            subs = list(self._subs)
+        for loop, q in subs:
+            try:
+                loop.call_soon_threadsafe(q.put_nowait, payload)
+            except (RuntimeError, asyncio.QueueFull):
+                pass
+
+    def broadcast_envelope(self, env: Envelope, source: str) -> None:
+        """Push findings and graph deltas from a mutating call to stream subscribers."""
+        for f in env.findings:
+            key = (f.id, f.resolved)
+            if key in self._sent_findings:
+                continue
+            self._sent_findings.add(key)
+            ev_ids = _finding_evidence_ids(f)
+            self.publish(
+                "finding",
+                {
+                    "source": source,
+                    "finding": f.model_dump(mode="json"),
+                    "evidence": [e.model_dump(mode="json") for e in env.evidence if e.id in ev_ids],
+                },
+            )
+        d = env.graph_delta
+        if d and (d.nodes_added or d.edges_added or d.edges_invalidated):
+            self.publish(
+                "graph_delta",
+                {"source": source, "as_of": env.as_of.isoformat(), "delta": d.model_dump(mode="json")},
+            )
+        self.publish(
+            "envelope",
+            {
+                "source": source,
+                "tool": env.tool,
+                "status": env.status.value,
+                "summary": env.summary,
+                "as_of": env.as_of.isoformat(),
+                "request_id": env.request_id,
+                "finding_ids": [f.id for f in env.findings],
+            },
+        )
+
+    def shutdown(self) -> None:
+        self._executor.shutdown(wait=False, cancel_futures=True)
+
+
+def _finding_evidence_ids(f: Finding) -> set[str]:
+    ids: set[str] = set()
+    for c in (f.expected, f.observed, f.decision):
+        if c:
+            ids.update(c.evidence_ids)
+    return ids
+
+
+_runtimes: dict[str, ProjectRuntime] = {}
+_runtimes_lock = threading.Lock()
+
+
+def get_runtime(project_id: str | None) -> ProjectRuntime:
+    pid = resolve_project_id(project_id)
+    with _runtimes_lock:
+        rt = _runtimes.get(pid)
+        if rt is None:
+            rt = ProjectRuntime(pid, projects_root() / pid)
+            _runtimes[pid] = rt
+        return rt
+
+
+def reset_runtimes() -> None:
+    """Drop every cached engine (tests, or after the projects dir changes)."""
+    with _runtimes_lock:
+        for rt in _runtimes.values():
+            rt.shutdown()
+        _runtimes.clear()
+
+
+def _guarded(tool: str, project_id: str | None, body: Callable[[ProjectRuntime, float], Envelope]) -> Envelope:
+    started = time.perf_counter()
+    try:
+        rt = get_runtime(project_id)
+    except ProjectNotFound as exc:
+        return error_envelope(tool, project_id, str(exc), started)
+    try:
+        return body(rt, started)
+    except (FileNotFoundError, KeyError) as exc:
+        detail = exc.args[0] if exc.args else exc
+        return error_envelope(tool, rt.project_id, f"Not found: {detail}", started)
+    except (ValueError, ValidationError) as exc:
+        return error_envelope(tool, rt.project_id, f"{type(exc).__name__}: {exc}", started)
+    except Exception as exc:
+        log.exception("%s failed", tool)
+        return error_envelope(tool, rt.project_id, f"Internal error in {tool}: {type(exc).__name__}: {exc}", started)
+
+
+def run_tool(tool: str, project_id: str | None, fn: Callable[[Any, ProjectRuntime], Any], *, mutating: bool = False) -> Envelope:
+    """Run ``fn(service, runtime)`` on the project's engine thread; always returns an Envelope."""
+
+    def body(rt: ProjectRuntime, started: float) -> Envelope:
+        env = rt.coerce(tool, rt.call(lambda svc: fn(svc, rt)), started)
+        if mutating:
+            rt.broadcast_envelope(env, tool)
+        return env
+
+    return _guarded(tool, project_id, body)
+
+
+async def arun_tool(
+    tool: str, project_id: str | None, fn: Callable[[Any, ProjectRuntime], Any], *, mutating: bool = False
+) -> Envelope:
+    return await asyncio.to_thread(run_tool, tool, project_id, fn, mutating=mutating)
+
+
+# ---------------------------------------------------------------- shared operations
+
+
+def project_now(rt: ProjectRuntime, svc: Any) -> datetime:
+    """Best guess at the project's 'now': latest timeline sim time, else sim_end, else wall clock."""
+    best: datetime | None = None
+    try:
+        for row in svc.timeline() or []:
+            for key in ("sim_time", "t", "at", "time", "recorded_at", "valid_from"):
+                v = row.get(key) if isinstance(row, dict) else None
+                if v:
+                    try:
+                        dt = parse_dt(v, rt.tz)
+                    except (ValueError, TypeError):
+                        continue
+                    if dt and (best is None or dt > best):
+                        best = dt
+                    break
+    except Exception:
+        pass
+    if best is None:
+        best = parse_dt(rt.meta.get("sim_end"), rt.tz) if rt.meta.get("sim_end") else None
+    return best or datetime.now(UTC)
+
+
+def resolve_input_file(rt: ProjectRuntime, file: str | None, content_base64: str | None = None, filename: str | None = None) -> Path:
+    """Locate a capture file: absolute path, project-relative path, or inline base64 saved to captures/uploads/."""
+    if content_base64:
+        data = base64.b64decode(content_base64, validate=True)
+        return save_upload(rt, filename or (Path(file).name if file else "upload.bin"), data)
+    if not file:
+        raise ValueError("Provide `file` (a path) or `content_base64` + `filename`.")
+    p = Path(file).expanduser()
+    candidates = [p] if p.is_absolute() else [rt.path / p, Path.cwd() / p]
+    for c in candidates:
+        if c.is_file():
+            return c.resolve()
+    raise FileNotFoundError(f"Capture file not found: {file} (looked in {', '.join(str(c) for c in candidates)})")
+
+
+def save_upload(rt: ProjectRuntime, filename: str, data: bytes) -> Path:
+    name = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(filename).name).strip("._") or "upload.bin"
+    updir = rt.path / "captures" / "uploads"
+    updir.mkdir(parents=True, exist_ok=True)
+    dest = updir / name
+    if dest.exists():
+        dest = updir / f"{datetime.now(UTC).strftime('%Y%m%dT%H%M%S%f')}_{name}"
+    dest.write_bytes(data)
+    return dest
+
+
+_EXT_KIND = {
+    "image": {".jpg", ".jpeg", ".png", ".webp", ".heic", ".gif"},
+    "audio": {".wav", ".m4a", ".mp3", ".aac", ".ogg", ".flac"},
+    "video": {".mp4", ".mov", ".m4v", ".webm"},
+    "pdf": {".pdf"},
+    "csv": {".csv"},
+    "svg": {".svg"},
+    "json": {".json", ".jsonl"},
+}
+
+
+def source_kind_for(path: Path) -> str:
+    ext = path.suffix.lower()
+    for kind, exts in _EXT_KIND.items():
+        if ext in exts:
+            return kind
+    return "text"
+
+
+def lookup_evidence(rt: ProjectRuntime, svc: Any, evidence_id: str) -> Evidence:
+    """Engine get_evidence() if it has one, else evidence seen in earlier envelopes, else a bare record from evidence_file()."""
+    getter = getattr(svc, "get_evidence", None)
+    got: Any = None
+    if callable(getter):
+        try:
+            got = getter(evidence_id)
+        except KeyError:
+            got = None
+        if isinstance(got, Envelope):
+            for ev in got.evidence:
+                if ev.id == evidence_id:
+                    return ev
+        elif isinstance(got, Evidence):
+            return got
+        elif isinstance(got, dict):
+            return Evidence.model_validate(got)
+    if evidence_id in rt.evidence_index:
+        return rt.evidence_index[evidence_id]
+    extra = extra_evidence(rt.project_id, evidence_id)
+    if extra is not None:
+        return extra
+    path = Path(svc.evidence_file(evidence_id))
+    if not path.is_file():
+        raise FileNotFoundError(f"Evidence {evidence_id} points to a missing file: {path}")
+    try:
+        source = str(path.resolve().relative_to(rt.path.resolve()))
+    except ValueError:
+        source = str(path)
+    return Evidence(
+        id=evidence_id,
+        source=source,
+        source_kind=source_kind_for(path),  # type: ignore[arg-type]
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+    )
+
+
+def extra_evidence(project_id: str, evidence_id: str) -> Evidence | None:
+    """Evidence minted outside the engine store (Ask transcripts and photos), persisted by strata.ask."""
+    try:
+        from strata.ask import load_ask_evidence
+    except ImportError:
+        return None
+    return load_ask_evidence(project_id, evidence_id)
+
+
+def evidence_path(rt: ProjectRuntime, svc: Any, evidence_id: str) -> Path:
+    try:
+        p = Path(svc.evidence_file(evidence_id))
+    except KeyError:
+        ev = extra_evidence(rt.project_id, evidence_id)
+        if ev is None:
+            raise
+        p = Path(ev.source)
+    return p if p.is_absolute() else rt.path / p
+
+
+def evidence_envelope(tool: str, rt: ProjectRuntime, svc: Any, evidence_id: str, started: float) -> Envelope:
+    ev = lookup_evidence(rt, svc, evidence_id)
+    loc = ev.locator.model_dump(exclude_none=True)
+    where = ", ".join(f"{k}={v}" for k, v in loc.items()) or "whole file"
+    return make_envelope(
+        tool,
+        rt.project_id,
+        f"Evidence {ev.id}: {ev.source} ({where})",
+        evidence=[ev],
+        started=started,
+    )
+
+
+def projects_envelope(tool: str = "list_projects") -> Envelope:
+    started = time.perf_counter()
+    try:
+        projects = list_projects()
+    except Exception as exc:
+        return error_envelope(tool, "*", f"Could not list projects: {exc}", started)
+    for p in projects:
+        rt = _runtimes.get(p["project_id"])
+        p["backend"] = rt.backend if rt else "not_loaded"
+    entities = [EntityRef(id=p["project_id"], type=NodeType.project, label=str(p.get("name") or p["project_id"])) for p in projects]
+    summary = (
+        f"{len(projects)} project(s): {', '.join(p['project_id'] for p in projects)}"
+        if projects
+        else f"No projects found under {projects_root()}"
+    )
+    return make_envelope(
+        tool,
+        "*",
+        summary,
+        status=Status.ok if projects else Status.no_match,
+        entities=entities,
+        timeline=projects,
+        started=started,
+    )
+
+
+# ---------------------------------------------------------------- MCP server
+
+from mcp.server import MCPServer  # noqa: E402
+from mcp.types import CallToolResult, TextContent, ToolAnnotations  # noqa: E402
+
+INSTRUCTIONS = """\
+Strata is the living memory of a construction job site: a bi-temporal graph that joins what the
+systems say (POs, submittals, drawings, schedule: layer "planned") with what the site shows
+(photos, nameplates, packing slips, voice notes, site-walk video: layer "observed") and what
+people decided out loud (layer "decision"). Disagreements between layers become Findings.
+
+Every tool returns one Envelope (structuredContent, schema in each tool's outputSchema):
+- status: ok | needs_human | no_match | error. "error" means the call failed; read `summary`.
+- confidence: 0..1, the minimum over the findings that drive the status.
+- needs_human + human_question: when true, do NOT act on the answer yourself. Put
+  `human_question` to the responsible person (see DraftAction.to_role) and wait.
+- findings[].code: VERIFIED_MATCH, WRONG_LOCATION, DECISION_NOT_IN_SYSTEM, SPEC_MISMATCH,
+  SHORT_SHIPMENT, OVER_SHIPMENT, DAMAGED_ON_ARRIVAL, UNMATCHED_ITEM, AMBIGUOUS_IDENTITY,
+  INSTALL_BEFORE_APPROVAL, AREA_NOT_READY, CONFLICTING_DECISIONS, STALE_RECORD, LOCATED.
+- evidence[]: every evidence id cited anywhere in the envelope, each a file plus a locator
+  (pixel bbox, audio seconds, CSV row, drawing element). Quote these when you report.
+- actions[]: DraftActions (RFI, hold install, OS&D claim...). Strata never sends them; they
+  require human approval.
+Strata never invents tags, vendors or models: an unrecognised item comes back as UNMATCHED_ITEM.
+Times are ISO 8601; a time without an offset is read in the project's timezone.
+Push model: poll get_changes with the returned cursor to receive new findings as captures stream in.
+Every tool takes an optional project_id (see resource strata://projects); it defaults to the only
+or the 'alpha' project.
+"""
+
+mcp = MCPServer(
+    "strata",
+    title="Strata: job-site memory",
+    instructions=INSTRUCTIONS,
+    version="0.1.0",
+)
+
+ProjectId = Annotated[
+    str | None,
+    Field(description="Project id, a folder under data/projects (see resource strata://projects). Optional when only one project exists."),
+]
+IsoTime = Annotated[
+    str | None,
+    Field(description="ISO 8601 datetime, e.g. '2026-11-03T14:00:00-05:00'. Omit for 'now' (the latest ingested capture)."),
+]
+CaptureKindLit = Literal["photo", "nameplate", "slip", "voice", "meeting", "video", "whiteboard", "document"]
+LayerLit = Literal["planned", "observed", "decision"]
+
+READ = ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=False)
+WRITE = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=False, open_world_hint=False)
+WRITE_IDEMPOTENT = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+
+EnvelopeResult = Annotated[CallToolResult, Envelope]
+
+
+CHARACTER_LIMIT = int(os.environ.get("STRATA_MCP_TEXT_LIMIT", "25000"))
+
+
+def to_result(env: Envelope) -> CallToolResult:
+    """Structured Envelope + a one-line summary + (per the MCP spec's back-compat advice) the JSON as
+    text. The JSON text copy is dropped when it exceeds CHARACTER_LIMIT; structuredContent is always whole."""
+    data = envelope_json(env)
+    content = [TextContent(type="text", text=one_line(env))]
+    if os.environ.get("STRATA_MCP_TEXT", "full") != "summary":
+        text = json.dumps(data, separators=(",", ":"))
+        if len(text) > CHARACTER_LIMIT:
+            text = (f"(Envelope is {len(text)} characters; the full JSON is in structuredContent. "
+                    "Narrow the call (room_id, layer, a smaller limit) for a text copy.)")
+        content.append(TextContent(type="text", text=text))
+    return CallToolResult(content=content, structured_content=data, is_error=env.status == Status.error)
+
+
+@mcp.tool(title="Ingest a site capture", annotations=WRITE)
+async def ingest_capture(
+    file: Annotated[
+        str | None,
+        Field(description="Path to the capture: absolute, or relative to the project folder (e.g. 'captures/day3/IMG_0412.jpg'). Omit when sending content_base64."),
+    ] = None,
+    kind: Annotated[
+        CaptureKindLit | None,
+        Field(description="What the capture is. Omit to let Strata infer it from the file."),
+    ] = None,
+    sim_time: Annotated[str | None, Field(description="When it was captured on site, ISO 8601. Defaults to now.")] = None,
+    device_id: Annotated[str | None, Field(description="Synthetic device id, e.g. 'dev_tablet_07'. Never a person.")] = None,
+    location_hint: Annotated[
+        str | None,
+        Field(description="Room id from a door QR tag, BLE beacon or the user, if known. May be wrong; Strata cross-checks it."),
+    ] = None,
+    note: Annotated[str | None, Field(description="Free-text note typed by the person capturing.")] = None,
+    content_base64: Annotated[
+        str | None,
+        Field(description="File bytes, base64. Use when you cannot share a filesystem path (remote HTTP clients). Saved to captures/uploads/."),
+    ] = None,
+    filename: Annotated[str | None, Field(description="File name for content_base64, with extension (e.g. 'slip.jpg').")] = None,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Add one photo, nameplate close-up, packing slip, voice note, meeting recording, whiteboard
+    photo or PDF from the site, and get back what it changed.
+
+    Use it whenever a new capture arrives from site. Strata extracts what is seen or heard
+    (each with a pixel box or audio timestamp), resolves it to planned equipment, rooms, PO lines
+    and decisions, and runs every disagreement rule.
+
+    Returns an Envelope with:
+    - findings: anything new this capture caused (e.g. WRONG_LOCATION, SHORT_SHIPMENT,
+      DECISION_NOT_IN_SYSTEM, UNMATCHED_ITEM when an item matches nothing in the records).
+    - graph_delta: the observation nodes and edges added, and the planned edges invalidated.
+    - evidence: the cited crops, timestamps and CSV rows. actions: draft RFIs, holds, OS&D claims.
+    If status is needs_human, ask human_question before acting. For a site-walk video with
+    narration, prefer ingest_site_walk.
+    """
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        path = resolve_input_file(rt, file, content_base64, filename)
+        return svc.ingest_capture(
+            str(path),
+            kind=CaptureKind(kind) if kind else None,
+            sim_time=parse_dt(sim_time, rt.tz, "sim_time"),
+            device_id=device_id,
+            location_hint=location_hint,
+            note=note,
+        )
+
+    return to_result(await arun_tool("ingest_capture", project_id, fn, mutating=True))
+
+
+@mcp.tool(title="Ingest a site-walk video or recording", annotations=WRITE)
+async def ingest_site_walk(
+    file: Annotated[
+        str | None,
+        Field(description="Path to the video (.mp4) or audio (.wav/.m4a) of the walk: absolute or project-relative."),
+    ] = None,
+    started_at: Annotated[str | None, Field(description="ISO 8601 time the walk started. Frame and narration times are offsets from it.")] = None,
+    device_id: Annotated[str | None, Field(description="Synthetic device id.")] = None,
+    content_base64: Annotated[str | None, Field(description="File bytes, base64, when you cannot share a path.")] = None,
+    filename: Annotated[str | None, Field(description="File name for content_base64, with extension.")] = None,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Ingest a narrated site walk: a phone video, or an audio recording of a walk or call.
+
+    Strata splits video into keyframes plus narration, aligns what is said ("this one goes to 401
+    instead") with the frame on screen, records spoken decisions in the decision layer and diffs
+    everything against the plan.
+
+    Returns an Envelope like ingest_capture: findings (often DECISION_NOT_IN_SYSTEM when a spoken
+    decision has not reached the drawing, submittal or schedule), graph_delta, evidence with
+    frame_ts / t_start / t_end locators, and draft actions. This call can take a while on long files.
+    """
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        path = resolve_input_file(rt, file, content_base64, filename)
+        start = parse_dt(started_at, rt.tz, "started_at") or datetime.now(UTC)
+        return svc.ingest_site_walk(str(path), started_at=start, device_id=device_id)
+
+    return to_result(await arun_tool("ingest_site_walk", project_id, fn, mutating=True))
+
+
+@mcp.tool(title="Verify what is in a room", annotations=READ)
+async def verify_location(
+    room_id: Annotated[str, Field(description="Room / area id from the plan, e.g. 'L4-MECH-401' (yards, laydown and warehouse bays count).")],
+    as_of: IsoTime = None,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Is the right thing in the right place? Compares everything observed in a room with what
+    is specified, ordered, approved and scheduled for it, with spoken decisions applied.
+
+    Use before an install, at hand-over, or when a crew asks "is this the one that goes here?".
+    Returns an Envelope whose findings cover each item in or planned for the room: VERIFIED_MATCH,
+    WRONG_LOCATION, SPEC_MISMATCH, INSTALL_BEFORE_APPROVAL, AREA_NOT_READY, or
+    DECISION_NOT_IN_SYSTEM (the item is right per a decision but the records are stale).
+    entities lists the room and items. as_of answers "as of that moment" (bi-temporal).
+    """
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        return svc.verify_location(room_id, as_of=parse_dt(as_of, rt.tz, "as_of"))
+
+    return to_result(await arun_tool("verify_location", project_id, fn))
+
+
+@mcp.tool(title="Find where something is", annotations=READ)
+async def where_is(
+    query: Annotated[str, Field(description="An equipment tag ('CH-4B'), serial number, PO line, or a description ('2500 kVA transformer').")],
+    as_of: IsoTime = None,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Where is it now, and where has it been? Finds an item by tag, serial, PO or description
+    and returns its last observed location.
+
+    Returns an Envelope with a LOCATED finding (location = the room, confidence = how sure the
+    sighting is, cited to the photo or narration that placed it) and `timeline`: every sighting,
+    move and decision for the item in time order. Several plausible items come back as
+    AMBIGUOUS_IDENTITY with ranked `candidates` and needs_human=true; nothing matching gives
+    status no_match. Never treat a candidate as confirmed without asking.
+    """
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        return svc.where_is(query, as_of=parse_dt(as_of, rt.tz, "as_of"))
+
+    return to_result(await arun_tool("where_is", project_id, fn))
+
+
+@mcp.tool(title="What was decided", annotations=READ)
+async def what_was_decided(
+    topic: Annotated[str | None, Field(description="Equipment tag, system or keyword, e.g. 'CH-4B' or 'chiller'.")] = None,
+    room_id: Annotated[str | None, Field(description="Limit to decisions about this room.")] = None,
+    since: IsoTime = None,
+    until: IsoTime = None,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Decisions people made out loud on site walks, calls and meetings, with what each
+    superseded in the records.
+
+    Use when someone asks "who said what about X", before raising a WRONG_LOCATION yourself, or
+    when drafting an RFI / change order. Returns an Envelope whose `timeline` lists decisions in
+    order (role id, what, when, the audio seconds it was said) and whose findings flag
+    DECISION_NOT_IN_SYSTEM (not yet in the drawings / submittals / schedule) and
+    CONFLICTING_DECISIONS. People appear only as role ids, never names.
+    """
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        return svc.what_was_decided(
+            topic=topic,
+            room_id=room_id,
+            since=parse_dt(since, rt.tz, "since"),
+            until=parse_dt(until, rt.tz, "until"),
+        )
+
+    return to_result(await arun_tool("what_was_decided", project_id, fn))
+
+
+@mcp.tool(title="Get new findings since a cursor", annotations=READ)
+async def get_changes(
+    cursor: Annotated[str | None, Field(description="The `cursor` from your previous get_changes call. Omit on the first call to start from the beginning.")] = None,
+    limit: Annotated[int, Field(ge=1, le=500, description="Maximum findings to return.")] = 50,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """The change feed. Strata is push-based: captures stream in from site, and this returns the
+    findings (and graph changes) that appeared since your cursor.
+
+    Call it on a loop, passing back the `cursor` from the previous Envelope. Findings have stable
+    ids and are never repeated. Triage by severity (critical, high, medium, info); for any finding
+    with needs_human=true, route its human_question to the right role and attach the draft actions.
+    """
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        return svc.get_changes(cursor=cursor, limit=limit)
+
+    env = await arun_tool("get_changes", project_id, fn)
+    if env.status != Status.error and len(env.findings) >= limit and env.cursor:
+        env.summary += f" More may be waiting: call get_changes again with cursor={env.cursor!r}."
+    return to_result(env)
+
+
+@mcp.tool(title="Site snapshot at a moment", annotations=READ)
+async def site_snapshot(
+    as_of: IsoTime = None,
+    room_id: Annotated[str | None, Field(description="Limit to one room / area.")] = None,
+    layer: Annotated[LayerLit | None, Field(description="Only one layer: planned (records), observed (site) or decision (spoken).")] = None,
+    max_nodes: Annotated[int, Field(ge=1, le=5000, description="Cap on nodes returned (edges are kept only between returned nodes). The summary says when it was hit.")] = 300,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """What did the site look like at time t? Returns the graph as it was valid AND known at
+    as_of (bi-temporal), optionally for one room or one layer.
+
+    Use for "what was in the yard on day 3", hand-over records, or disputes. The Envelope's
+    `snapshot` has nodes (rooms, equipment, observations, decisions) and edges (LOCATED_IN,
+    SPECIFIED_AT, OBSERVED_AT, DEPICTS, SUPERSEDES...), each with evidence ids.
+    """
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        t = parse_dt(as_of, rt.tz, "as_of") or project_now(rt, svc)
+        return svc.site_snapshot(t, room_id=room_id, layer=Layer(layer) if layer else None)
+
+    return to_result(cap_snapshot(await arun_tool("site_snapshot", project_id, fn), max_nodes))
+
+
+def cap_snapshot(env: Envelope, max_nodes: int) -> Envelope:
+    """Trim a snapshot to max_nodes (decision and observed nodes first) and say so in the summary."""
+    snap = env.snapshot
+    if snap is None or len(snap.nodes) <= max_nodes:
+        return env
+    order = {Layer.decision: 0, Layer.observed: 1, Layer.planned: 2}
+    keep = sorted(snap.nodes, key=lambda n: order.get(n.layer, 3))[:max_nodes]
+    ids = {n.id for n in keep}
+    total_n, total_e = len(snap.nodes), len(snap.edges)
+    snap.nodes = keep
+    snap.edges = [e for e in snap.edges if e.src in ids and e.dst in ids]
+    env.summary += (f" Truncated to {len(snap.nodes)} of {total_n} nodes and {len(snap.edges)} of {total_e} edges;"
+                    " pass room_id or layer, or raise max_nodes, for the rest.")
+    return env
+
+
+@mcp.tool(title="Explain a finding", annotations=READ)
+async def explain_finding(
+    finding_id: Annotated[str, Field(description="A finding id ('fd_...') from any earlier Envelope.")],
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Full reasoning behind one finding: what the records say (expected), what the site shows
+    (observed), what was decided (decision), the ranked candidates considered, the draft actions,
+    and every cited evidence item with its locator.
+
+    Use before you act on or forward a finding, or when a person asks "why?".
+    """
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        return svc.explain_finding(finding_id)
+
+    return to_result(await arun_tool("explain_finding", project_id, fn))
+
+
+@mcp.tool(title="Graph context (GraphRAG retrieval)", annotations=READ)
+async def graph_context(
+    entities: Annotated[
+        list[str] | None,
+        Field(description="Equipment tags or entity ids to centre on, e.g. ['CH-4B'] or ['eq:CH-4B']."),
+    ] = None,
+    room_id: Annotated[str | None, Field(description="Room / area id to centre on, e.g. 'L3-MECH-302'.")] = None,
+    as_of: IsoTime = None,
+    hops: Annotated[int, Field(ge=1, le=2, description="1 = the entities themselves; 2 = also equipment sharing their PO line or schedule activity.")] = 1,
+    max_facts: Annotated[int, Field(ge=1, le=200, description="Cap on facts returned, highest ranked first.")] = 60,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Compact, ranked facts about equipment and/or a room as of a moment: where it is specified
+    (planned, or moved by a decision), where it was seen and when, open findings, delivery and
+    submittal state, latest captures. This is the retrieval step to call before answering a
+    free-form question about an item or a room.
+
+    Returns an Envelope whose `timeline` is the fact list: each row has `fact` (one plain sentence),
+    `kind`, `entity_ids`, `evidence_ids`, `valid_from` and `confidence`. Quote facts only with their
+    evidence ids. Unknown tags simply yield no facts (status no_match); never fill the gap yourself.
+    """
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        return svc.graph_context(entities=entities, room_id=room_id, as_of=parse_dt(as_of, rt.tz, "as_of"),
+                                 hops=hops, max_facts=max_facts)
+
+    return to_result(await arun_tool("graph_context", project_id, fn))
+
+
+@mcp.tool(title="Resolve a free-text reference", annotations=READ)
+async def resolve_reference(
+    text: Annotated[str, Field(description="How a person referred to the item: a noisy tag ('CH 48'), a nickname ('the big Trane unit'), 'this unit'.")],
+    context_entities: Annotated[
+        list[str] | None,
+        Field(description="Entity ids or tags already in the conversation; a candidate among them wins ties."),
+    ] = None,
+    room_hint: Annotated[str | None, Field(description="Room the person is standing in, if known.")] = None,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Turn a spoken or written reference into planned equipment, with the same scorer Strata uses
+    at ingest time (exact and OCR-confusable tags, serials, manufacturer + model, ratings, room prior).
+
+    Returns an Envelope: `entities` are the ranked candidates, `timeline` has each candidate's
+    score and reasons. status ok = one confident link; needs_human = ambiguous or tentative (ask
+    `human_question`, do not pick yourself); no_match = nothing plausible (Strata will not guess).
+    """
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        return svc.resolve_reference(text, context_entities=context_entities, room_hint=room_hint)
+
+    return to_result(await arun_tool("resolve_reference", project_id, fn))
+
+
+@mcp.tool(title="Ask the site (conversational)", annotations=WRITE)
+async def ask_site(
+    question: Annotated[str | None, Field(description="The question or report in plain words, e.g. 'Where is the big Trane unit?' or 'we just moved PDU-2B to Data Hall 101'. Optional when audio is sent.")] = None,
+    image_base64: Annotated[str | None, Field(description="A site photo (base64), e.g. a nameplate: 'is this the right unit for this room?'.")] = None,
+    audio_base64: Annotated[str | None, Field(description="A spoken question (base64; wav, m4a, mp3, ogg or webm).")] = None,
+    filename: Annotated[str | None, Field(description="File name with extension for the image or audio, e.g. 'q.webm' or 'plate.jpg'.")] = None,
+    session_id: Annotated[str | None, Field(description="Pass back answer.session_id to continue the conversation (follow-ups like 'where was it on Tuesday?', confirmations).")] = None,
+    room_hint: Annotated[str | None, Field(description="Room the person is standing in, if known (door QR / beacon).")] = None,
+    role: Annotated[str | None, Field(description="Synthetic role id of the person asking, e.g. 'superintendent'.")] = None,
+    entity_hint: Annotated[str | None, Field(description="Tag of the unit the person is looking at (e.g. selected in a UI); used as the subject when the question names none.")] = None,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Ask the job site a question in plain language, by text, voice or photo, and keep a conversation.
+
+    Strata resolves what is meant ("it", "the other one", "this unit" + photo, "here"), calls its own
+    read tools (where_is, verify_location, what_was_decided, graph_context, ...) at most 6 times,
+    and writes an answer ONLY from the facts those tools returned. A verifier removes any tag, room,
+    number or date that the facts do not support.
+
+    Returns an Envelope whose `answer` (AskAnswer) has: text, spoken (<= 40 words for TTS), citations
+    (evidence ids), steps (each tool call), grounded, session_id, follow_ups, and draft_capture.
+    - status needs_human + human_question: a clarifying question ("Which one: CH-4A or CH-4B?") or an
+      abstention ("not in the project records"). Answer it in the same session.
+    - "Telling" turns ("we just moved X to Y", photo + "this arrived damaged") return draft_capture and
+      ask for confirmation; reply "confirm" in the same session to ingest it into the site graph.
+    Not read-only only because a confirmed telling turn ingests a capture.
+    """
+    from strata.ask import ask_once, stash_media
+
+    pid = project_id
+    try:
+        image = audio = None
+        if image_base64:
+            image = stash_media(resolve_project_id(pid), base64.b64decode(image_base64, validate=True),
+                                filename if filename and not audio_base64 else "photo.jpg")
+        if audio_base64:
+            audio = stash_media(resolve_project_id(pid), base64.b64decode(audio_base64, validate=True),
+                                filename if filename and not image_base64 else "question.wav")
+    except (ValueError, ProjectNotFound) as exc:
+        return to_result(error_envelope("ask_site", pid, f"{type(exc).__name__}: {exc}"))
+    env = await ask_once(pid, question, audio=audio, image=image, session_id=session_id, room_hint=room_hint, role=role,
+                         entity_hint=entity_hint)
+    if env.answer and env.answer.steps and any(s.tool == "ingest_capture" for s in env.answer.steps):
+        try:
+            get_runtime(env.project_id).broadcast_envelope(env, "ask_site")
+        except ProjectNotFound:
+            pass
+    return to_result(env)
+
+
+@mcp.tool(title="Resolve a finding", annotations=WRITE_IDEMPOTENT)
+async def resolve_finding(
+    finding_id: Annotated[str, Field(description="The finding id ('fd_...') to close.")],
+    resolution: Annotated[str, Field(description="What was done, e.g. 'RFI-112 issued; drawing M-401 to be revised'.")],
+    by_role: Annotated[str, Field(description="Synthetic role id of the person who resolved it, e.g. 'superintendent'.")],
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Mark a finding resolved once a person has dealt with it. Idempotent: resolving twice is
+    harmless. Only call this after a human confirmed the resolution. Strata records who
+    (role id) and how, and the finding stops driving needs_human. Returns the updated finding.
+    """
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        return svc.resolve_finding(finding_id, resolution, by_role)
+
+    return to_result(await arun_tool("resolve_finding", project_id, fn, mutating=True))
+
+
+# ---------------------------------------------------------------- MCP resources
+
+
+@mcp.resource("strata://projects", name="projects", title="Projects", mime_type="application/json",
+              description="Every project Strata can serve: id, name, timezone, levels, sim window, engine backend.")
+def projects_resource() -> str:
+    return json.dumps(envelope_json(projects_envelope()), indent=1)
+
+
+@mcp.resource("strata://project/{id}/graph", name="project_graph", title="Project graph (now)", mime_type="application/json",
+              description="Envelope with the full current site graph snapshot (all layers) for a project.")
+def graph_resource(id: str) -> str:
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        return svc.site_snapshot(project_now(rt, svc))
+
+    return json.dumps(envelope_json(run_tool("project_graph", id, fn)))
+
+
+def _search_projects(tool: str, item_id: str, fn: Callable[[Any, ProjectRuntime], Any]) -> Envelope:
+    last: Envelope | None = None
+    for p in list_projects():
+        env = run_tool(tool, p["project_id"], fn)
+        if env.status != Status.error and env.status != Status.no_match:
+            return env
+        last = env
+    return last or error_envelope(tool, "*", f"{item_id} not found in any project")
+
+
+@mcp.resource("strata://finding/{id}", name="finding", title="Finding", mime_type="application/json",
+              description="Envelope explaining one finding (searched across projects).")
+def finding_resource(id: str) -> str:
+    return json.dumps(envelope_json(_search_projects("explain_finding", id, lambda svc, rt: svc.explain_finding(id))))
+
+
+@mcp.resource("strata://evidence/{id}", name="evidence", title="Evidence", mime_type="application/json",
+              description="Envelope holding one Evidence record: source file, sha256, locator, excerpt.")
+def evidence_resource(id: str) -> str:
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        return evidence_envelope("get_evidence", rt, svc, id, time.perf_counter())
+
+    return json.dumps(envelope_json(_search_projects("get_evidence", id, fn)))
+
+
+# ---------------------------------------------------------------- entry point
+
+
+def mcp_http_app(host: str = "127.0.0.1"):
+    return mcp.streamable_http_app(host=host)
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(prog="strata-mcp", description="Strata MCP server (stdio by default).")
+    ap.add_argument("--http", action="store_true", help="serve streamable HTTP instead of stdio")
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=8001)
+    args = ap.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(levelname)s %(name)s: %(message)s")
+    if args.http:
+        print(f"Strata MCP (streamable HTTP) on http://{args.host}:{args.port}/mcp", file=sys.stderr)
+        mcp.run("streamable-http", host=args.host, port=args.port)
+    else:
+        mcp.run("stdio")
+
+
+if __name__ == "__main__":
+    main()

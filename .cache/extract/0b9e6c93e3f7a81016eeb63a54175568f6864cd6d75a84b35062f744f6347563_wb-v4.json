@@ -1,0 +1,289 @@
+{
+ "kind": "whiteboard",
+ "prompt_version": "wb-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "0b9e6c93e3f7a81016eeb63a54175568f6864cd6d75a84b35062f744f6347563",
+ "items": [],
+ "texts": [
+  {
+   "text": "3/10 7:30a",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.299,
+     0.163,
+     0.472,
+     0.203
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "WH Bay 3 -> SITE",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.253,
+     0.588,
+     0.305
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1 crate UPS-2B",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.353,
+     0.531,
+     0.395
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "(Schneider Galaxy VX 1250kW)",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.446,
+     0.753,
+     0.495
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PO 30123",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.526,
+     0.463,
+     0.558
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Truck #14 -> L2 UPS Rm B (202)",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.633,
+     0.797,
+     0.693
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "- wh lead",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.321,
+     0.713,
+     0.436,
+     0.743
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [
+  {
+   "action": "move",
+   "quote": "WH Bay 3 -> SITE",
+   "subject_mentions": [],
+   "to_location": "SITE",
+   "from_location": "WH Bay 3",
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.253,
+     0.588,
+     0.305
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "action": "move",
+   "quote": "Truck #14 -> L2 UPS Rm B (202)",
+   "subject_mentions": [
+    "Truck #14"
+   ],
+   "to_location": "L2 UPS Rm B (202)",
+   "from_location": "Truck #14",
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.633,
+     0.797,
+     0.693
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "WH Bay 3",
+   "kind": "location",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.253,
+     0.42,
+     0.293
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SITE",
+   "kind": "location",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.516,
+     0.266,
+     0.588,
+     0.305
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "UPS-2B",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.438,
+     0.356,
+     0.531,
+     0.395
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Schneider Galaxy VX 1250kW",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.446,
+     0.753,
+     0.495
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Truck #14",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.633,
+     0.433,
+     0.673
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L2 UPS Rm B (202)",
+   "kind": "location",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.516,
+     0.643,
+     0.797,
+     0.693
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1400,
+ "output_tokens": 1112,
+ "latency_ms": 5388,
+ "test_fixture": false
+}

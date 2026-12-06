@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300">
+  <g id="rooms">
+    <rect id="rm-301" data-room="L3-MECH-301" x="50" y="50" width="300" height="200" fill="none" stroke="#333"/>
+    <rect id="rm-302" data-room="L3-ELEC-302" x="380" y="50" width="250" height="200" fill="none" stroke="#333"/>
+  </g>
+  <g id="equipment">
+    <g id="sym-ch-3a" data-tag="CH-3A" transform="translate(180,140)"><rect width="40" height="20"/><text>CH-3A</text></g>
+    <circle id="sym-pnl-l3" data-tag="PNL-L3" cx="520" cy="120" r="8"/>
+  </g>
+</svg>

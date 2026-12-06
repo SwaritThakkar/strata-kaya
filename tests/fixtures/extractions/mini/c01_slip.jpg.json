@@ -1,0 +1,9 @@
+{"document": {"po_number": {"value": "PO-7003", "confidence": 0.95, "loc": {"bbox": [0.04, 0.14, 0.3, 0.2]}},
+              "delivery_id": {"value": "DL-02", "confidence": 0.9, "loc": {"bbox": [0.04, 0.06, 0.4, 0.12]}},
+              "signature_present": {"value": "no", "confidence": 0.8, "loc": {"bbox": [0.04, 0.3, 0.4, 0.36]}}},
+ "items": [{"line_ref": {"value": "1", "confidence": 0.9, "loc": {"bbox": [0.04, 0.22, 0.08, 0.27]}},
+            "qty": {"value": "3", "confidence": 0.92, "loc": {"bbox": [0.08, 0.22, 0.12, 0.27]}},
+            "uom": {"value": "EA", "confidence": 0.9, "loc": {"bbox": [0.12, 0.22, 0.16, 0.27]}},
+            "description": {"value": "Panelboard 225A", "confidence": 0.9, "loc": {"bbox": [0.16, 0.22, 0.5, 0.27]}},
+            "model": {"value": "NQ-225", "confidence": 0.88, "loc": {"bbox": [0.5, 0.22, 0.65, 0.27]}},
+            "loc": {"bbox": [0.04, 0.22, 0.65, 0.27]}, "confidence": 0.9}]}

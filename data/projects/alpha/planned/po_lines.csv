@@ -1,0 +1,16 @@
+po_number,line,vendor,description,manufacturer,model,qty,uom,tags,required_on_site,status
+PO-30111,1,Trane U.S. Inc.,"Water-cooled centrifugal chiller, 1000 tons, 4160V",Trane,CenTraVac CVHF,3,ea,CH-4A;CH-4B;CH-4C,2027-03-15,partially_delivered
+PO-30111,2,Trane U.S. Inc.,"Factory start-up and commissioning, chillers",Trane,,1,lot,,2027-04-20,open
+PO-30112,1,Caterpillar Inc.,"Diesel generator set 2500 ekW standby, 480V, sound-attenuated enclosure",Caterpillar,3516C,3,ea,GEN-01;GEN-02;GEN-03,2027-03-06,partially_delivered
+PO-30112,2,Caterpillar Inc.,"Load bank testing, 4 hours per unit",Caterpillar,,3,ea,,2027-04-10,open
+PO-30113,1,ABB Inc.,"15 kV arc-resistant metal-clad switchgear lineup, 2000A main bus",ABB,SafeGear,1,lineup,SWGR-MV-1,2027-02-20,delivered
+PO-30114,1,Eaton Corporation,"Three-phase pad-mounted transformer 3000 kVA, 13.8kV - 480Y/277V",Eaton,Cooper Power series three-phase pad-mounted transformer,2,ea,TX-1;TX-2,2027-02-20,delivered
+PO-30117,1,Eaton Corporation,"LV distribution switchboard 4000A, 480Y/277V, 100 kAIC",Eaton,Pow-R-Line Xpert,2,ea,SWBD-1A;SWBD-1B,2027-03-01,open
+PO-30118,1,ASCO Power Technologies,Bypass-isolation automatic transfer switch 3000A 4-pole 480V,ASCO,7000 Series bypass-isolation transfer switch,2,ea,ATS-1;ATS-2,2027-02-26,delivered
+PO-30119,1,Vertiv Corporation,"Chilled-water CRAH, 115 kW net sensible, downflow, EC fans",Vertiv,Liebert CW CW114,6,ea,CRAH-101-01;CRAH-101-02;CRAH-101-03;CRAH-102-01;CRAH-102-02;CRAH-102-03,2027-03-02,open
+PO-30121,1,Vertiv Corporation,"Power distribution unit 500 kVA, 480V in, 208/120V out (ships in 2 releases)",Vertiv,Liebert PPC,4,ea,PDU-1A;PDU-1B;PDU-2A;PDU-2B,2027-03-08,open
+PO-30123,1,Schneider Electric,"UPS 1250 kW, 480V, modular",Schneider Electric,Galaxy VX,2,ea,UPS-2A;UPS-2B,2027-02-26,delivered
+PO-30123,2,Schneider Electric,"Lithium-ion battery cabinet, 17 x 2.04 kWh modules",Schneider Electric,Galaxy Lithium-ion Battery Cabinet UL (LIBSESMG17UL),2,ea,BATT-2A;BATT-2B,2027-03-15,open
+PO-30125,1,Eaton Corporation,"Feeder busway 2000A Cu, 10 ft straight section",Eaton,Pow-R-Way III,24,ea,BUS-1A;BUS-1B,2027-03-04,open
+PO-30125,2,Eaton Corporation,"Busway flanged end, switchboard connection",Eaton,Pow-R-Way III,2,ea,BUS-1A;BUS-1B,2027-03-04,open
+PO-30127,1,Xylem Inc. (Bell & Gossett),"End-suction pump 1500 gpm, chilled / condenser water",Bell & Gossett,Series e-1510,4,ea,P-CHW-1;P-CHW-2;P-CW-1;P-CW-2,2027-02-18,delivered

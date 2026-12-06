@@ -1,0 +1,344 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "b5e8ce7c0349146feaa4be0c407706c3dd13c28da99bdac7f038053c1547e023",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "CRAH unit",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.203,
+      0.305,
+      0.475,
+      0.5
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "VERTIV / LIEBERT",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.221,
+      0.333,
+      0.347,
+      0.353
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "CW114",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.251,
+      0.411,
+      0.297,
+      0.425
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": {
+    "value": "2412-CW-60409",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.246,
+      0.433,
+      0.34,
+      0.448
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "attributes": [
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.225,
+       0.453,
+       0.253,
+       0.466
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "PH",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.26,
+       0.453,
+       0.285,
+       0.466
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "HZ",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.29,
+       0.453,
+       0.315,
+       0.466
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "amps",
+     "value": "31.0",
+     "unit": "FLA",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.325,
+       0.453,
+       0.355,
+       0.466
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.203,
+     0.305,
+     0.475,
+     0.5
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "L1-DH-102",
+   "role": "signage",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.775,
+     0.035,
+     0.872,
+     0.065
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DATA HALL 102",
+   "role": "signage",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.775,
+     0.07,
+     0.845,
+     0.085
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV / LIEBERT",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.221,
+     0.333,
+     0.347,
+     0.353
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EQUIPMENT TAG",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.223,
+     0.358,
+     0.277,
+     0.368
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-03",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.297,
+     0.358,
+     0.433,
+     0.403
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "MODEL CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.223,
+     0.411,
+     0.297,
+     0.425
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DOWNFLOW",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.309,
+     0.411,
+     0.367,
+     0.425
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "S/N 2412-CW-60409",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.223,
+     0.433,
+     0.34,
+     0.448
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "460V 3PH 60HZ FLA 31.0",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.223,
+     0.453,
+     0.355,
+     0.466
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 1367,
+ "latency_ms": 12289,
+ "test_fixture": false
+}

@@ -1,0 +1,10 @@
+{"frames": [{"frame_ts": 0.0, "file": "frame0.jpg"}, {"frame_ts": 3.0, "file": "frame1.jpg"}],
+ "texts": [{"text": "MECH 401", "role": "door_tag", "confidence": 0.9, "loc": {"bbox": [0.04, 0.06, 0.25, 0.11], "frame_ts": 0.0}}],
+ "items": [{"tag": {"value": "CH-3A", "confidence": 0.85, "loc": {"bbox": [0.04, 0.06, 0.15, 0.11], "frame_ts": 3.0}},
+            "state": {"value": "crated", "confidence": 0.85}, "loc": {"bbox": [0.02, 0.02, 0.5, 0.5], "frame_ts": 3.0}, "confidence": 0.85}],
+ "segments": [{"t_start": 0.0, "t_end": 1.5, "text": "We are in four oh one.", "confidence": 0.9},
+              {"t_start": 1.5, "t_end": 3.4, "text": "This one goes to the north yard for now.", "confidence": 0.9}],
+ "mentions": [{"text": "four oh one", "kind": "location", "confidence": 0.9, "loc": {"t_start": 0.6, "t_end": 1.4}}],
+ "decisions": [{"action": "move", "quote": "This one goes to the north yard for now", "subject_mentions": ["this one"],
+                "to_location": "the north yard", "confidence": 0.8, "loc": {"t_start": 3.0, "t_end": 3.4}}],
+ "duration_s": 3.42}

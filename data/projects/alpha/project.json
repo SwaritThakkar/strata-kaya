@@ -1,0 +1,41 @@
+{
+  "id": "alpha",
+  "name": "Project Alpha - Hyperscale Data Center, Building 1",
+  "site_address": "4100 Meridian Tech Parkway, Ashgrove Station, VA 20199 (fictional)",
+  "timezone": "America/New_York",
+  "sim_start": "2027-03-01T07:00:00-05:00",
+  "sim_end": "2027-03-10T18:00:00-05:00",
+  "levels": [
+    {
+      "id": "L1",
+      "name": "Level 1 - Data Halls & Electrical",
+      "drawing": "planned/drawings/A-101.svg"
+    },
+    {
+      "id": "L2",
+      "name": "Level 2 - UPS & Battery Mezzanine",
+      "drawing": "planned/drawings/E-201.svg"
+    },
+    {
+      "id": "L3",
+      "name": "Level 3 - Mechanical",
+      "drawing": "planned/drawings/M-301.svg"
+    },
+    {
+      "id": "L4",
+      "name": "Level 4 - Chiller Plant",
+      "drawing": "planned/drawings/M-401.svg"
+    },
+    {
+      "id": "SITE",
+      "name": "Site - Equipment Yards, Laydown & Gate",
+      "drawing": "planned/drawings/C-101.svg"
+    },
+    {
+      "id": "WH",
+      "name": "Off-site Warehouse (fictional)",
+      "drawing": "planned/drawings/W-101.svg"
+    }
+  ],
+  "fictional": true
+}

@@ -1,0 +1,762 @@
+{
+ "kind": "slip",
+ "prompt_version": "slip-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "0af7019296a43ceb66636713d0c40e29c80954c09bb1ad32cf7cfde770407270",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.312,
+      0.476,
+      0.322,
+      0.491
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.312,
+     0.476,
+     0.775,
+     0.528
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.312,
+      0.523,
+      0.322,
+      0.538
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.312,
+     0.523,
+     0.775,
+     0.538
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "VERTIV CORPORATION",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.281,
+     0.113,
+     0.527,
+     0.138
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipping / Distribution",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.282,
+     0.148,
+     0.402,
+     0.166
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PACKING LIST",
+   "role": "other",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.687,
+     0.151,
+     0.793,
+     0.166
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DOCUMENT NO.",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.284,
+     0.206,
+     0.373,
+     0.221
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PL 51-0093318",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.284,
+     0.227,
+     0.396,
+     0.244
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CUSTOMER PO",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.564,
+     0.201,
+     0.645,
+     0.215
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "P0-30121",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.564,
+     0.221,
+     0.625,
+     0.236
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP DATE",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.286,
+     0.256,
+     0.349,
+     0.271
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "03/08/2027",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.286,
+     0.277,
+     0.364,
+     0.294
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CARRIER",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.564,
+     0.251,
+     0.613,
+     0.266
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "XPO",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.564,
+     0.271,
+     0.593,
+     0.286
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP TO",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.29,
+     0.316,
+     0.345,
+     0.331
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PROJECT ALPHA JOBSITE",
+   "role": "other",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.291,
+     0.336,
+     0.441,
+     0.351
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4100 Meridian Tech Parkway, Ashgrove Station, VA 20199",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.291,
+     0.351,
+     0.645,
+     0.367
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DELIVER TO: GATE 1 - CALL SUPT ON ARRIVAL",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.291,
+     0.367,
+     0.603,
+     0.383
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIPMENT 2 OF 2 - ORDER COMPLETE",
+   "role": "other",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.306,
+     0.421,
+     0.545,
+     0.441
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "LN",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.306,
+     0.476,
+     0.321,
+     0.491
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DESCRIPTION",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.342,
+     0.476,
+     0.436,
+     0.491
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ORDERED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.695,
+     0.456,
+     0.742,
+     0.471
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIPPED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.756,
+     0.456,
+     0.803,
+     0.471
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.7,
+     0.496,
+     0.707,
+     0.511
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.768,
+     0.496,
+     0.775,
+     0.511
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Liebert PPC 500 KVA PDU TAG PDU-2A",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.342,
+     0.516,
+     0.575,
+     0.531
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.7,
+     0.536,
+     0.707,
+     0.551
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.768,
+     0.536,
+     0.775,
+     0.551
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Liebert PPC 500 KVA PDU TAG PDU-2B",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.342,
+     0.556,
+     0.575,
+     0.571
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TOTAL PIECES SHIPPED: 2",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.608,
+     0.586,
+     0.775,
+     0.601
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipper certifies the above-named materials are properly classified, packaged and marked.",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.308,
+     0.626,
+     0.698,
+     0.661
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED BY (CONSIGNEE) / EXCEPTIONS",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.328,
+     0.781,
+     0.561,
+     0.816
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "2 units ok, to hall 102",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.343,
+     0.836,
+     0.558,
+     0.866
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "gate-1 03/08",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.363,
+     0.896,
+     0.461,
+     0.921
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SIGNATURE / DATE",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.336,
+     0.936,
+     0.423,
+     0.946
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.621,
+     0.866,
+     0.76,
+     0.896
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PROJECT ALPHA GATE 1",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.621,
+     0.896,
+     0.765,
+     0.906
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": {
+  "po_number": {
+   "value": "P0-30121",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.564,
+     0.221,
+     0.625,
+     0.236
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "delivery_id": {
+   "value": "PL 51-0093318",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.284,
+     0.227,
+     0.396,
+     0.244
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "vendor": null,
+  "date": {
+   "value": "03/08/2027",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.286,
+     0.277,
+     0.364,
+     0.294
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "signature_present": {
+   "value": "no",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "notes": {
+   "value": "2 units ok, to hall 102",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.343,
+     0.836,
+     0.558,
+     0.866
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ },
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1561,
+ "output_tokens": 2476,
+ "latency_ms": 10289,
+ "test_fixture": false
+}

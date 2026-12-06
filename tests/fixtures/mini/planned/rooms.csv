@@ -1,0 +1,7 @@
+room_id,level_id,name,kind,drawing_sheet,svg_element_id,x,y
+L3-MECH-301,L3,Mechanical Room 301,room,M-301,rm-301,200,150
+L3-ELEC-302,L3,Electrical Room 302,room,M-301,rm-302,500,150
+L4-MECH-401,L4,Mechanical Room 401,room,M-401,rm-401,200,150
+L4-ELEC-402,L4,Electrical Room 402,room,M-401,rm-402,500,150
+YARD-N,SITE,North Laydown Yard,laydown,C-101,yd-n,150,100
+GATE-1,SITE,Gate 1,gate,C-101,gt-1,450,100

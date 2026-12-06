@@ -1,0 +1,312 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "3b0aede17d5444caae149fd6baca722c9ef37b329de616b550a8fb094ade0e11",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "pad-mounted transformer",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.098,
+      0.0,
+      0.982,
+      0.998
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 19.8,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "EATON COOPER POWER SERIES",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.542,
+      0.318,
+      0.795,
+      0.345
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 19.8,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "3 PH PAD-MOUNTED TRANSFORMER",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.535,
+      0.421,
+      0.745,
+      0.442
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 19.8,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "3000",
+     "unit": "kVA",
+     "confidence": 0.98,
+     "loc": {
+      "bbox": [
+       0.535,
+       0.451,
+       0.595,
+       0.469
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 19.8,
+      "page": null
+     }
+    },
+    {
+     "name": "rise",
+     "value": "65",
+     "unit": "C",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.612,
+       0.451,
+       0.665,
+       0.469
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 19.8,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "13800",
+     "unit": "HV",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.535,
+       0.484,
+       0.642,
+       0.502
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 19.8,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277",
+     "unit": "LV",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.657,
+       0.484,
+       0.74,
+       0.502
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 19.8,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 19.8,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.098,
+     0.0,
+     0.982,
+     0.998
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.8,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "7816",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.148,
+     0.068,
+     0.232,
+     0.142
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.8,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.425,
+     0.028,
+     0.455,
+     0.095
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.8,
+    "page": null
+   }
+  },
+  {
+   "text": "3",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.655,
+     0.025,
+     0.685,
+     0.095
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.8,
+    "page": null
+   }
+  },
+  {
+   "text": "FEDERAL PACIFIC",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.908,
+     0.025,
+     0.965,
+     0.062
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.8,
+    "page": null
+   }
+  },
+  {
+   "text": "CAUTION HIGH VOLTAGE POWER CABLES",
+   "role": "signage",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.362,
+     0.212,
+     0.512,
+     0.342
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.8,
+    "page": null
+   }
+  },
+  {
+   "text": "377-4407",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.392,
+     0.375,
+     0.48,
+     0.398
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.8,
+    "page": null
+   }
+  },
+  {
+   "text": "EATON COOPER POWER SERIES",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.542,
+     0.318,
+     0.795,
+     0.345
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.8,
+    "page": null
+   }
+  },
+  {
+   "text": "TX-1",
+   "role": "other",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.622,
+     0.355,
+     0.678,
+     0.392
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.8,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 1069,
+ "latency_ms": 5486,
+ "test_fixture": false
+}

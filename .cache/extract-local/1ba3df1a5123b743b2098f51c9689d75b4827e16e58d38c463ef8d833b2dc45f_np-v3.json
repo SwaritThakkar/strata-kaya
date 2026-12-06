@@ -1,0 +1,179 @@
+{
+ "kind": "nameplate",
+ "prompt_version": "np-v3",
+ "model": "rapidocr",
+ "source_sha256": "1ba3df1a5123b743b2098f51c9689d75b4827e16e58d38c463ef8d833b2dc45f",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "MECH-401",
+    "confidence": 0.795,
+    "loc": {
+     "bbox": [
+      0.0155,
+      0.0636,
+      0.1216,
+      0.0878
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [
+    {
+     "name": "amps",
+     "value": "4",
+     "unit": "A",
+     "confidence": 0.9922334313392639,
+     "loc": {
+      "bbox": [
+       0.4617,
+       0.2814,
+       0.5477,
+       0.3369
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.795
+  }
+ ],
+ "texts": [
+  {
+   "text": "L4-MECH-401",
+   "role": "label",
+   "confidence": 0.9938186190345071,
+   "loc": {
+    "bbox": [
+     0.0155,
+     0.0636,
+     0.1216,
+     0.0878
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CHILLERPLANTN",
+   "role": "label",
+   "confidence": 0.9864046115141648,
+   "loc": {
+    "bbox": [
+     0.0161,
+     0.0896,
+     0.0995,
+     0.1075
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "........",
+   "role": "label",
+   "confidence": 0.5417749956250191,
+   "loc": {
+    "bbox": [
+     0.0215,
+     0.1093,
+     0.0652,
+     0.1219
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CH-4A",
+   "role": "label",
+   "confidence": 0.9922334313392639,
+   "loc": {
+    "bbox": [
+     0.4617,
+     0.2814,
+     0.5477,
+     0.3369
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TRANECENTRAVACCVHF 1000T",
+   "role": "label",
+   "confidence": 0.9740791519482931,
+   "loc": {
+    "bbox": [
+     0.3871,
+     0.3477,
+     0.6216,
+     0.3746
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "HOCO",
+   "role": "label",
+   "confidence": 0.7374979555606842,
+   "loc": {
+    "bbox": [
+     0.6821,
+     0.9722,
+     0.7151,
+     0.9928
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 0,
+ "output_tokens": 0,
+ "latency_ms": 6734,
+ "test_fixture": false
+}

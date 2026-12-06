@@ -1,0 +1,307 @@
+{
+ "kind": "slip",
+ "prompt_version": "slip-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "955dd5e6da5ea6f56374ff4aa6827b6b271f867379ffd1aaef44477d6010ef93",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.265,
+      0.455,
+      0.275,
+      0.475
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.26,
+     0.45,
+     0.745,
+     0.48
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.265,
+      0.495,
+      0.275,
+      0.515
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.26,
+     0.49,
+     0.745,
+     0.52
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.265,
+      0.54,
+      0.275,
+      0.56
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.26,
+     0.535,
+     0.745,
+     0.565
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "2",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.265,
+      0.58,
+      0.275,
+      0.6
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.26,
+     0.575,
+     0.745,
+     0.605
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  }
+ ],
+ "texts": [],
+ "document": {
+  "po_number": {
+   "value": "PO-7712-09",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.515,
+     0.23,
+     0.595,
+     0.245
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "delivery_id": {
+   "value": "7741-55820",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.245,
+     0.37,
+     0.265
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "vendor": {
+   "value": "DAIKIN APPLIED",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.135,
+     0.42,
+     0.16
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "date": {
+   "value": "05/11/2027",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.255,
+     0.34,
+     0.275
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "signature_present": {
+   "value": "no",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "notes": {
+   "value": "3 AHUs + 1 extra wheel section?? not on our PO",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.82,
+     0.715,
+     0.845
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ },
+ "segments": [],
+ "decisions": [
+  {
+   "action": "other",
+   "quote": "3 AHUs + 1 extra wheel section?? not on our PO",
+   "subject_mentions": [],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.82,
+     0.715,
+     0.845
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1561,
+ "output_tokens": 857,
+ "latency_ms": 3446,
+ "test_fixture": false
+}

@@ -1,0 +1,1 @@
+{"calls": [{"name": "verify_location", "args": {"room_id": "PAD-GEN-03"}, "sig": "ErcBCrQBAVjVB3tA8EzbMEVt9skpk1oUFx9XNwiZOmB9M1WbZ3uz/IWRihbpbDoUiIcjAcFcJBPTKR0fXV0x+sbIVGJnyJM3UsN8Kv0ZeCqKEJ/HYNtSLOKVuhNlvbxfPvDhm2mOW58IkQXhcBv1uoApC7oNc8FFN6AcmIciVqZZngE6hA64oSQbAaaG8OyN9pB03hlCjOiDPENzTe4UPmUynRzzpvmMOfdS0C+waUR8bd8nQyjtTXGn"}], "text": null, "usage": [2792, 23]}

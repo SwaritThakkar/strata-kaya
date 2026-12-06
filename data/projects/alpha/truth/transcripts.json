@@ -1,0 +1,250 @@
+{
+ "cap_002": {
+  "kind": "voice",
+  "file": "captures/day01/VN_0301_0840.wav",
+  "role": "warehouse_lead",
+  "voice": "Moira",
+  "t_start": 0.97,
+  "t_end": 17.4,
+  "duration": 18.2,
+  "text": "Warehouse update, Monday morning. Bay two has both Trane CenTraVac crates, C H four A and C H four B, strapped down on cribbing. The third chiller, four C, is still at the factory, no ship date yet. Nothing else moved out of bay two today.",
+  "decision": null
+ },
+ "cap_007": {
+  "kind": "voice",
+  "file": "captures/day02/VN_0302_0930.wav",
+  "role": "superintendent",
+  "voice": "Daniel",
+  "t_start": 0.72,
+  "t_end": 17.13,
+  "duration": 17.93,
+  "text": "Quick one for the record, Tuesday. The feeder busway in hall one oh two isn't hung yet, so the second PDU, P D U two B, we'll land it in data hall one oh one for now, over by column C four. Temporary. We'll shift it back when the busway's in.",
+  "decision": {
+   "id": "D1",
+   "subject_tag": "PDU-2B",
+   "change": "relocate",
+   "from_room_id": "L1-DH-102",
+   "to_room_id": "L1-DH-101",
+   "by_role": "superintendent",
+   "superseded_by": "D3 (cap_016)"
+  }
+ },
+ "cap_013": {
+  "kind": "voice",
+  "file": "captures/day03/VN_0303_1540.wav",
+  "role": "mechanical_foreman",
+  "voice": "Karen",
+  "t_start": 0.96,
+  "t_end": 14.19,
+  "duration": 15.5,
+  "text": "Heads up. One of the Liebert units in data hall one oh one is weeping at the condensate pan, there's water on the tiles. I didn't grab the tag, I was on my way out. Somebody check it before they close the floor tomorrow.",
+  "decision": null
+ },
+ "cap_016": {
+  "kind": "meeting",
+  "file": "captures/day04/MEET_0304_1000.wav",
+  "duration": 154.34,
+  "voices": {
+   "mep_coordinator": "Samantha",
+   "electrical_foreman": "Rishi",
+   "mechanical_foreman": "Karen",
+   "superintendent": "Daniel"
+  },
+  "turns": [
+   {
+    "turn": 0,
+    "role": "superintendent",
+    "t_start": 1.0,
+    "t_end": 8.5,
+    "text": "Okay, we're rolling. Thursday walk, it's about ten. Let's, uh, let's start up on four and work down."
+   },
+   {
+    "turn": 1,
+    "role": "mep_coordinator",
+    "t_start": 9.12,
+    "t_end": 19.45,
+    "text": "So, um, four oh two. Steel still hasn't released the dunnage. The structural RFI, one forty seven, is still open, and the engineer says maybe two more weeks."
+   },
+   {
+    "turn": 2,
+    "role": "mechanical_foreman",
+    "t_start": 20.22,
+    "t_end": 29.83,
+    "text": "Which means the big Trane unit sits in the laydown yard another three weeks. Four B, I mean. It came over from the warehouse this morning, it's on cribbing by the fence."
+   },
+   {
+    "turn": 3,
+    "role": "superintendent",
+    "t_start": 30.26,
+    "t_end": 40.0,
+    "text": "Yeah, no. We're not doing that. I'm not leaving a chiller in the mud for three weeks. Three oh two on level three is empty, and the slab's rated for it."
+   },
+   {
+    "turn": 4,
+    "role": "mep_coordinator",
+    "t_start": 40.38,
+    "t_end": 47.96,
+    "text": "Piping wise it works. The headers run right past three oh two, we'd add maybe forty feet of pipe. Electrical's the same feeder."
+   },
+   {
+    "turn": 5,
+    "role": "electrical_foreman",
+    "t_start": 48.57,
+    "t_end": 53.16,
+    "text": "Yeah, the feeder doesn't care which floor. We just re-pull the last section."
+   },
+   {
+    "turn": 6,
+    "role": "superintendent",
+    "t_start": 53.85,
+    "t_end": 64.63,
+    "text": "Okay. Decision. C H four B sets in mechanical three oh two, level three, instead of four oh two. Rig it Sunday. I'll tell the P E to write it up."
+   },
+   {
+    "turn": 7,
+    "role": "mechanical_foreman",
+    "t_start": 65.57,
+    "t_end": 70.78,
+    "text": "Copy. Four B to three oh two, Sunday morning. I'll book the rigging crew."
+   },
+   {
+    "turn": 8,
+    "role": "mep_coordinator",
+    "t_start": 71.61,
+    "t_end": 74.88,
+    "text": "And four A stays up in four oh one? That room's done."
+   },
+   {
+    "turn": 9,
+    "role": "superintendent",
+    "t_start": 75.53,
+    "t_end": 85.93,
+    "text": "Four A stays where it is on the drawing. Four oh one. Nothing changes there. Okay, moving on. Level three, pump room. How are the pumps?"
+   },
+   {
+    "turn": 10,
+    "role": "mechanical_foreman",
+    "t_start": 86.47,
+    "t_end": 92.58,
+    "text": "Chilled water pumps are on their pads, condenser pumps are close. Fine. Nothing to decide."
+   },
+   {
+    "turn": 11,
+    "role": "superintendent",
+    "t_start": 93.27,
+    "t_end": 102.53,
+    "text": "Good. Data halls. Hang on, let me find it... yeah. Scratch what we said Tuesday about the second PDU by the column."
+   },
+   {
+    "turn": 12,
+    "role": "electrical_foreman",
+    "t_start": 103.38,
+    "t_end": 106.94,
+    "text": "The two B? You wanted it in one oh one, by C four."
+   },
+   {
+    "turn": 13,
+    "role": "superintendent",
+    "t_start": 107.41,
+    "t_end": 117.93,
+    "text": "Right, forget that. Busway crew says one oh two is hung Monday. So P D U two B stays in data hall one oh two, like the drawing. Nobody moves it."
+   },
+   {
+    "turn": 14,
+    "role": "electrical_foreman",
+    "t_start": 118.31,
+    "t_end": 123.95,
+    "text": "Good, less work for us. Two A and two B both in one oh two then, side by side."
+   },
+   {
+    "turn": 15,
+    "role": "mep_coordinator",
+    "t_start": 124.34,
+    "t_end": 129.2,
+    "text": "Last one, the dented CRAH from Tuesday. The Liebert, one oh two dash oh two."
+   },
+   {
+    "turn": 16,
+    "role": "mep_coordinator",
+    "t_start": 129.91,
+    "t_end": 136.59,
+    "text": "I talked to Vertiv this morning. We send it back on an R M A, do not set it. They ship a replacement unit."
+   },
+   {
+    "turn": 17,
+    "role": "mechanical_foreman",
+    "t_start": 137.26,
+    "t_end": 142.52,
+    "text": "Hmm. Okay. That's going to hurt the hall one oh two dates, but, okay."
+   },
+   {
+    "turn": 18,
+    "role": "superintendent",
+    "t_start": 142.93,
+    "t_end": 153.94,
+    "text": "Fine by me, it's your call on the mechanical side. Anything else? ... No? Okay, that's it, thanks everybody. Watch the open floor tiles in one oh one."
+   }
+  ],
+  "decisions": [
+   {
+    "id": "D2",
+    "subject_tag": "CH-4B",
+    "change": "relocate",
+    "from_room_id": "L4-MECH-402",
+    "to_room_id": "L3-MECH-302",
+    "by_role": "superintendent",
+    "turns": [
+     2,
+     3,
+     6
+    ],
+    "t_start": 20.22,
+    "t_end": 64.63
+   },
+   {
+    "id": "D3",
+    "subject_tag": "PDU-2B",
+    "change": "keep_as_drawn",
+    "to_room_id": "L1-DH-102",
+    "by_role": "superintendent",
+    "supersedes": "D1 (cap_007)",
+    "turns": [
+     11,
+     13
+    ],
+    "t_start": 93.27,
+    "t_end": 117.93
+   },
+   {
+    "id": "D4",
+    "subject_tag": "CRAH-102-02",
+    "change": "return_to_vendor",
+    "by_role": "mep_coordinator",
+    "turns": [
+     15,
+     16
+    ],
+    "t_start": 124.34,
+    "t_end": 136.59
+   }
+  ]
+ },
+ "cap_018": {
+  "kind": "voice",
+  "file": "captures/day05/VN_0305_0720.wav",
+  "role": "mechanical_foreman",
+  "voice": "Karen",
+  "t_start": 0.95,
+  "t_end": 15.48,
+  "duration": 16.28,
+  "text": "Morning, Friday. On the dinged Liebert, one oh two dash oh two. We're keeping it. Vertiv's sending a new side panel, we swap it on site, and we set it in hall one oh two on Monday. Not shipping it back, that's six weeks we don't have.",
+  "decision": {
+   "id": "D5",
+   "subject_tag": "CRAH-102-02",
+   "change": "keep_and_install",
+   "to_room_id": "L1-DH-102",
+   "by_role": "mechanical_foreman",
+   "conflicts_with": "D4 (cap_016)"
+  }
+ }
+}

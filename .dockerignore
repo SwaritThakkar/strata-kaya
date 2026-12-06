@@ -1,0 +1,13 @@
+.venv
+.git
+web
+node_modules
+.cache/tmp
+.cache/db
+.cache/frames
+**/__pycache__
+*.db
+.env
+research
+submission
+internal

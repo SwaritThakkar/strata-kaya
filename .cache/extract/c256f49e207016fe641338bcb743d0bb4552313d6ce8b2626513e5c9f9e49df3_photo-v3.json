@@ -1,0 +1,188 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "c256f49e207016fe641338bcb743d0bb4552313d6ce8b2626513e5c9f9e49df3",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "pump",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.475,
+      0.325,
+      0.725,
+      0.55
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "PMP-B1-03",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.545,
+      0.23,
+      0.69,
+      0.28
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [
+    {
+     "name": "flow",
+     "value": "1300",
+     "unit": "GPM",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.615,
+       0.285,
+       0.7,
+       0.305
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "CUP-B1-104",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.065,
+     0.085,
+     0.18,
+     0.11
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CHILLER HALL",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.065,
+     0.115,
+     0.15,
+     0.13
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "HERAS",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.355,
+     0.025,
+     0.48,
+     0.055
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PMP-B1-03",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.545,
+     0.235,
+     0.69,
+     0.28
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CHW PUMP 1300 GPM",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.545,
+     0.285,
+     0.7,
+     0.305
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 639,
+ "latency_ms": 3325,
+ "test_fixture": false
+}

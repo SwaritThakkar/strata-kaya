@@ -1,0 +1,208 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "7271e9a2a9ee95c1253ab52c0a10b3d0a6a7c0182348820d96ed212daf4e9e9d",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "switchgear",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.0,
+      0.065,
+      0.765,
+      0.95
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "SWGR-MV-1",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.095,
+      0.115,
+      0.215,
+      0.145
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "ABB",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.165,
+      0.165,
+      0.2,
+      0.18
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": null,
+   "serial": null,
+   "attributes": [
+    {
+     "name": "voltage",
+     "value": "15",
+     "unit": "kV",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.095,
+       0.165,
+       0.125,
+       0.18
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "amps",
+     "value": "2000",
+     "unit": "A",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.13,
+       0.165,
+       0.16,
+       0.18
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.0,
+     0.065,
+     0.765,
+     0.95
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "SWGR-MV-1",
+   "role": "signage",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.095,
+     0.115,
+     0.215,
+     0.145
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "15kV 2000A ABB SAFEGEAR",
+   "role": "signage",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.095,
+     0.165,
+     0.245,
+     0.18
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L1-ELEC-110",
+   "role": "signage",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.73,
+     0.26,
+     0.83,
+     0.285
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "MV SWITCHGEAR",
+   "role": "signage",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.73,
+     0.29,
+     0.81,
+     0.305
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 755,
+ "latency_ms": 4868,
+ "test_fixture": false
+}

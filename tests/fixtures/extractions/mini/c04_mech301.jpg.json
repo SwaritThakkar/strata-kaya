@@ -1,0 +1,4 @@
+{"texts": [{"text": "MECH 301", "role": "door_tag", "confidence": 0.93, "loc": {"bbox": [0.04, 0.06, 0.25, 0.11]}}],
+ "items": [{"tag": {"value": "CH-48", "confidence": 0.8, "loc": {"bbox": [0.04, 0.14, 0.13, 0.19]}},
+            "equipment_type": {"value": "chiller", "confidence": 0.8}, "manufacturer": {"value": "Trane", "confidence": 0.7},
+            "state": {"value": "installed", "confidence": 0.85}, "loc": {"bbox": [0.03, 0.12, 0.6, 0.7]}, "confidence": 0.85}]}

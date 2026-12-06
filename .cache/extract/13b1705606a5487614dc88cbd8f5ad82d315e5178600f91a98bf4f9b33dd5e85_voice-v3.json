@@ -1,0 +1,252 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "13b1705606a5487614dc88cbd8f5ad82d315e5178600f91a98bf4f9b33dd5e85",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 1.5,
+   "text": "Tuesday morning walk.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 2.0,
+   "t_end": 3.5,
+   "text": "Generator yard.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 3.5,
+   "t_end": 5.5,
+   "text": "Gen one and gen two are on their pads.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 6.0,
+   "t_end": 9.5,
+   "text": "Gen three is out on pad three, still behind the barriers.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 16.5,
+   "t_end": 17.5,
+   "text": "Transformer yard.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 17.5,
+   "t_end": 20.5,
+   "text": "TX one is finally set on its pad.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 20.5,
+   "t_end": 24.5,
+   "text": "Nameplate says 3000 KVA, that one's good now.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 33.5,
+   "t_end": 35.5,
+   "text": "Main electrical room 111.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 35.5,
+   "t_end": 39.5,
+   "text": "Switchboard 1A, landed and ready for terminations.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 50.5,
+   "t_end": 51.5,
+   "text": "Hall 102.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 51.5,
+   "t_end": 57.5,
+   "text": "This is PDU 2B, tags clear on this one, sitting where the drawing has it.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 110.5,
+   "t_end": 115.5,
+   "text": "And this one in 102 is still crew 101-03, the whole one unit.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 115.5,
+   "t_end": 117.0,
+   "text": "Still needs to move.",
+   "speaker_role": null,
+   "confidence": 0.95
+  }
+ ],
+ "decisions": [
+  {
+   "action": "move",
+   "quote": "Still needs to move.",
+   "subject_mentions": [
+    "the whole one unit"
+   ],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 115.5,
+    "t_end": 117.0,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "Generator yard",
+   "kind": "location",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 2.0,
+    "t_end": 3.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Gen one",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 3.5,
+    "t_end": 5.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "gen two",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 3.5,
+    "t_end": 5.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Gen three",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 6.0,
+    "t_end": 9.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Transformer yard",
+   "kind": "location",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 16.5,
+    "t_end": 17.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TX one",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 17.5,
+    "t_end": 20.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Main electrical room 111",
+   "kind": "location",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 33.5,
+    "t_end": 35.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Switchboard 1A",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 35.5,
+    "t_end": 39.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Hall 102",
+   "kind": "location",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 50.5,
+    "t_end": 51.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU 2B",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 51.5,
+    "t_end": 57.5,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 117.0,
+ "warnings": [],
+ "input_tokens": 2512,
+ "output_tokens": 1480,
+ "latency_ms": 9128,
+ "test_fixture": false
+}

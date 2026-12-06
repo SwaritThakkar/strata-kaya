@@ -1,0 +1,10 @@
+{"capture_id":"cap_b02","code":"VERIFIED_MATCH","subject_tag":"CHLR-B1-01","location_room_id":"CUP-B1-104","notes":"set in the chiller hall as drawn, approved submittal"}
+{"capture_id":"cap_b03","code":"STALE_RECORD","subject_tag":"CHLR-B1-02","location_room_id":"SITE-STG-2","notes":"schedule ACT-120 'Set CHLR-B1-02' marked complete, but the chiller is still crated in Staging Area 2"}
+{"capture_id":"cap_b05","code":"SPEC_MISMATCH","subject_tag":"EPG-L1-02","location_room_id":"CUP-L1-112","notes":"nameplate 400/230 V 50 Hz vs approved SD-263213-B / PO-7712-06 480Y/277V 60 Hz"}
+{"capture_id":"cap_b06","code":"INSTALL_BEFORE_APPROVAL","subject_tag":"ATS-CR-1","location_room_id":"CUP-L1-114","notes":"SD-263600-B still pending but ATS-CR-1 is installed and wired"}
+{"capture_id":"cap_b07","code":"UNMATCHED_ITEM","subject_tag":null,"location_room_id":"SITE-GATE-E","notes":"BOL line 2: energy recovery wheel section ERW-R1-04 - no such tag or PO line; AHU lines match PO-7712-09"}
+{"capture_id":"cap_b08","code":"DECISION_NOT_IN_SYSTEM","subject_tag":"AHU-R1-03","location_room_id":"CUP-R1-202","notes":"drawing MR-201 and ACT-510 put AHU-R1-03 on the north platform; the 5/10 voice decision moved it south; not yet in drawings -> RFI"}
+{"capture_id":"cap_b09","code":"VERIFIED_MATCH","subject_tag":"AHU-R1-01","location_room_id":"CUP-R1-201","notes":"north platform as drawn"}
+{"capture_id":"cap_b10","code":"WRONG_LOCATION","subject_tag":"PMP-B1-03","location_room_id":"CUP-B1-104","notes":"BLE hint says CUP-B1-106 (beacon through the wall); sign in frame shows CUP-B1-104. PMP-B1-03 belongs in the pump room; no decision covers it"}
+{"capture_id":"cap_b11","code":"AMBIGUOUS_IDENTITY","subject_tag":null,"location_room_id":"CUP-L1-114","notes":"three Cummins OTPC switches in CUP-L1-114 (ATS-LS-1 / ATS-CR-1 / ATS-EQ-1); no tag given"}
+{"capture_id":"cap_b12","code":"VERIFIED_MATCH","subject_tag":"CHLR-B1-02","location_room_id":"CUP-B1-104","notes":"now set in the chiller hall (the 5/10 stale record is true again)"}

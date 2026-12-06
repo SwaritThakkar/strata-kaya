@@ -1,0 +1,5 @@
+po_number,line,vendor,description,manufacturer,model,qty,uom,tags,required_on_site,status
+PO-7001,1,Coolco Supply,Centrifugal chiller 400 ton,Trane,CVHF-400,1,EA,CH-3A,2027-01-05,open
+PO-7001,2,Coolco Supply,Centrifugal chiller 500 ton,Trane,CVHF-500,1,EA,CH-4B,2027-01-06,open
+PO-7002,1,Volt Partners,Dry type transformer 2500 kVA,Eaton,DT-2500,1,EA,XFMR-2,2027-01-06,open
+PO-7003,1,Volt Partners,Panelboard 225A,Square D,NQ-225,4,EA,PNL-L3,2027-01-05,open

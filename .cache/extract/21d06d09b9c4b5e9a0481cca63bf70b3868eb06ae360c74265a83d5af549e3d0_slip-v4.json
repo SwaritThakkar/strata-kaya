@@ -1,0 +1,221 @@
+{
+ "kind": "slip",
+ "prompt_version": "slip-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "21d06d09b9c4b5e9a0481cca63bf70b3868eb06ae360c74265a83d5af549e3d0",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.214,
+      0.432,
+      0.224,
+      0.447
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.214,
+     0.432,
+     0.475,
+     0.47
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.214,
+      0.481,
+      0.224,
+      0.496
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.214,
+     0.481,
+     0.475,
+     0.519
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [],
+ "document": {
+  "po_number": {
+   "value": "PO-30121",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.481,
+     0.171,
+     0.541,
+     0.189
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "delivery_id": {
+   "value": "PL 51-0093317",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.215,
+     0.156,
+     0.316,
+     0.176
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "vendor": {
+   "value": "VERTIV CORPORATION",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.215,
+     0.048,
+     0.449,
+     0.087
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "date": {
+   "value": "03/02/2027",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.215,
+     0.198,
+     0.291,
+     0.213
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "signature_present": {
+   "value": "no",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "notes": {
+   "value": "2 units ok gate-1 03/02",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.215,
+     0.777,
+     0.346,
+     0.874
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ },
+ "segments": [],
+ "decisions": [
+  {
+   "action": "other",
+   "quote": "2 units ok",
+   "subject_mentions": [],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.215,
+     0.777,
+     0.311,
+     0.803
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1561,
+ "output_tokens": 641,
+ "latency_ms": 4763,
+ "test_fixture": false
+}

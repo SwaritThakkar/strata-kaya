@@ -1,0 +1,228 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "a98b3a3ce3110d7c07cb1dfe9a264def5010960ebfb87c36bbc4bb82701f9387",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.428,
+      0.515,
+      0.682,
+      0.712
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "CARRIER",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.447,
+      0.522,
+      0.545,
+      0.555
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "AQUAEDGE 19DV CHILLER",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.444,
+      0.562,
+      0.657,
+      0.592
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "staged",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.428,
+     0.515,
+     0.682,
+     0.712
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.9
+  }
+ ],
+ "texts": [
+  {
+   "text": "STAGING 2",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.047,
+     0.263,
+     0.143,
+     0.288
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SITE-STG-2",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.047,
+     0.297,
+     0.106,
+     0.305
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CARRIER",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.447,
+     0.522,
+     0.545,
+     0.555
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "AQUAEDGE 19DV CHILLER",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.444,
+     0.562,
+     0.657,
+     0.592
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "UNIT CHLR-B1-02",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.441,
+     0.6,
+     0.586,
+     0.625
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PO 7712-01",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.441,
+     0.633,
+     0.533,
+     0.655
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": {
+  "po_number": {
+   "value": "7712-01",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.441,
+     0.633,
+     0.533,
+     0.655
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "delivery_id": null,
+  "vendor": null,
+  "date": null,
+  "signature_present": null,
+  "notes": null
+ },
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 741,
+ "latency_ms": 3586,
+ "test_fixture": false
+}

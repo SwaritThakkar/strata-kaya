@@ -1,0 +1,8 @@
+{"items": [{"manufacturer": {"value": "EATON", "confidence": 0.95, "loc": {"bbox": [0.04, 0.06, 0.15, 0.11]}},
+            "tag": {"value": "XFMR-2", "confidence": 0.93, "loc": {"bbox": [0.04, 0.14, 0.22, 0.19]}},
+            "model": {"value": "DT-2000", "confidence": 0.9, "loc": {"bbox": [0.04, 0.22, 0.25, 0.27]}},
+            "serial": {"value": "EA2025-0091", "confidence": 0.85, "loc": {"bbox": [0.04, 0.3, 0.3, 0.35]}},
+            "attributes": [{"name": "kva", "value": "2000", "unit": "KVA", "confidence": 0.92, "loc": {"bbox": [0.04, 0.3, 0.15, 0.35]}},
+                           {"name": "voltage", "value": "13800", "unit": "V", "confidence": 0.9, "loc": {"bbox": [0.15, 0.3, 0.3, 0.35]}}],
+            "equipment_type": {"value": "transformer", "confidence": 0.8},
+            "state": {"value": "installed", "confidence": 0.8}, "loc": {"bbox": [0.02, 0.02, 0.4, 0.4]}, "confidence": 0.92}]}

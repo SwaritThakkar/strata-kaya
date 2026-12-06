@@ -1,0 +1,706 @@
+{
+ "kind": "meeting",
+ "prompt_version": "voice-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "8f044ae5f361a90cea2450b75ce890ddcacd3b8cc331176c3b3d62fc442e9187",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.98,
+   "t_end": 2.38,
+   "text": "Okay, we're rolling.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 2.98,
+   "t_end": 5.0,
+   "text": "Thursday walk, it's about 10.",
+   "speaker_role": null,
+   "confidence": 0.92
+  },
+  {
+   "t_start": 5.0,
+   "t_end": 8.5,
+   "text": "Let's uh let's start up on four and work down.",
+   "speaker_role": null,
+   "confidence": 0.94
+  },
+  {
+   "t_start": 9.1,
+   "t_end": 19.5,
+   "text": "So, um 402, Steel still hasn't released the dunnage, the structural RFI 147 is still open and the engineer says maybe two more weeks.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 20.1,
+   "t_end": 24.0,
+   "text": "Which means the big train unit sits in the lay down yet another three weeks.",
+   "speaker_role": null,
+   "confidence": 0.93
+  },
+  {
+   "t_start": 24.4,
+   "t_end": 29.8,
+   "text": "4B, I mean, it came over from the warehouse this morning, it's on cribbing by the fence.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 30.3,
+   "t_end": 32.8,
+   "text": "Yeah, no, we're not doing that.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 33.0,
+   "t_end": 35.8,
+   "text": "I'm not leaving a chiller in the mud for three weeks.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 36.3,
+   "t_end": 40.0,
+   "text": "302 on level three is empty and the slab's rated for it.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 40.4,
+   "t_end": 46.0,
+   "text": "Piping wise it works, the headers run right past 302, we'd add maybe 40 feet of pipe.",
+   "speaker_role": null,
+   "confidence": 0.94
+  },
+  {
+   "t_start": 46.3,
+   "t_end": 48.0,
+   "text": "Electrical's the same feeder.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 48.5,
+   "t_end": 53.2,
+   "text": "Yeah, the feeder doesn't care which floor, we just repull the last section.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 1.01,
+   "t_end": 54.0,
+   "text": "Okay, decision, CH4B sets in mechanical 302, level three, instead of 402.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 1.01,
+   "t_end": 1.04,
+   "text": "Rig it Sunday.",
+   "speaker_role": null,
+   "confidence": 0.98
+  },
+  {
+   "t_start": 1.04,
+   "t_end": 1.05,
+   "text": "I'll tell the PE to write it up.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 1.05,
+   "t_end": 1.11,
+   "text": "Copy, 4B to 302, Sunday morning, I'll book the rigging crew.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 1.11,
+   "t_end": 1.15,
+   "text": "And 4A stays up in 401, that room's done.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 1.15,
+   "t_end": 1.18,
+   "text": "4A stays where it is on the drawing.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 1.18,
+   "t_end": 1.2,
+   "text": "401, nothing changes there.",
+   "speaker_role": null,
+   "confidence": 0.98
+  },
+  {
+   "t_start": 1.21,
+   "t_end": 1.24,
+   "text": "Okay, moving on, level three, pump room.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 1.24,
+   "t_end": 1.26,
+   "text": "How are the pumps?",
+   "speaker_role": null,
+   "confidence": 0.98
+  },
+  {
+   "t_start": 1.26,
+   "t_end": 1.3,
+   "text": "Chilled water pumps are on their pads, condenser pumps are close.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 1.3,
+   "t_end": 1.32,
+   "text": "Fine, nothing to decide.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 1.33,
+   "t_end": 1.35,
+   "text": "Good, data halls.",
+   "speaker_role": null,
+   "confidence": 0.98
+  },
+  {
+   "t_start": 1.35,
+   "t_end": 1.37,
+   "text": "Hang on, let me find it.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 1.38,
+   "t_end": 1.42,
+   "text": "Yeah, scratch what we said Tuesday about the second PDU by the column.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 1.43,
+   "t_end": 1.47,
+   "text": "The 2B, you wanted it in 101 by C4.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 1.47,
+   "t_end": 1.49,
+   "text": "Right, forget that.",
+   "speaker_role": null,
+   "confidence": 0.98
+  },
+  {
+   "t_start": 1.49,
+   "t_end": 1.52,
+   "text": "Busway crew says 102 is hung Monday.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 1.52,
+   "t_end": 1.56,
+   "text": "So PDU 2B stays in data hall 102, like the drawing.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 1.56,
+   "t_end": 1.58,
+   "text": "Nobody moves it.",
+   "speaker_role": null,
+   "confidence": 0.98
+  },
+  {
+   "t_start": 1.58,
+   "t_end": 2.04,
+   "text": "Good, less work for us, 2A and 2B both in 102 then, side by side.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 2.04,
+   "t_end": 2.09,
+   "text": "Last one, the dented CR from Tuesday, the Libert 102-02.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 2.1,
+   "t_end": 2.11,
+   "text": "I talked to Vertiv this morning.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 2.11,
+   "t_end": 2.14,
+   "text": "We send it back on an RMA, do not set it.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 2.14,
+   "t_end": 2.16,
+   "text": "They ship a replacement unit.",
+   "speaker_role": null,
+   "confidence": 0.98
+  },
+  {
+   "t_start": 2.17,
+   "t_end": 2.22,
+   "text": "Hum, okay, that's going to hurt the whole 102 dates, but okay.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 2.22,
+   "t_end": 2.25,
+   "text": "Fine by me, it's your call on the mechanical side.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 2.26,
+   "t_end": 2.27,
+   "text": "Anything else?",
+   "speaker_role": null,
+   "confidence": 0.98
+  },
+  {
+   "t_start": 2.28,
+   "t_end": 2.31,
+   "text": "No, okay, that's it, thanks everybody.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 2.31,
+   "t_end": 2.33,
+   "text": "Watch the open floor tiles in 101.",
+   "speaker_role": null,
+   "confidence": 0.98
+  }
+ ],
+ "decisions": [
+  {
+   "action": "substitute",
+   "quote": "CH4B sets in mechanical 302, level three, instead of 402.",
+   "subject_mentions": [
+    "CH4B"
+   ],
+   "to_location": "mechanical 302, level three",
+   "from_location": "402",
+   "override_words": [
+    "instead of"
+   ],
+   "speaker_role": null,
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.56,
+    "t_end": 1.01,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "action": "other",
+   "quote": "Rig it Sunday.",
+   "subject_mentions": [],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.01,
+    "t_end": 1.02,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "action": "other",
+   "quote": "I'll book the rigging crew.",
+   "subject_mentions": [],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.97,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.09,
+    "t_end": 1.11,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "action": "hold",
+   "quote": "4A stays where it is on the drawing.",
+   "subject_mentions": [
+    "4A"
+   ],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.97,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.15,
+    "t_end": 1.18,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "action": "cancel",
+   "quote": "scratch what we said Tuesday about the second PDU by the column.",
+   "subject_mentions": [
+    "second PDU"
+   ],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [
+    "scratch"
+   ],
+   "speaker_role": null,
+   "confidence": 0.96,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.38,
+    "t_end": 1.42,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "action": "hold",
+   "quote": "PDU 2B stays in data hall 102, like the drawing.",
+   "subject_mentions": [
+    "PDU 2B"
+   ],
+   "to_location": "data hall 102",
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.97,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.52,
+    "t_end": 1.56,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "action": "other",
+   "quote": "We send it back on an RMA, do not set it.",
+   "subject_mentions": [
+    "Libert 102-02"
+   ],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.96,
+   "loc": {
+    "bbox": null,
+    "t_start": 2.12,
+    "t_end": 2.14,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "402",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.09,
+    "t_end": 0.1,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "big train unit",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.2,
+    "t_end": 0.22,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4B",
+   "kind": "equipment",
+   "confidence": 0.97,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.24,
+    "t_end": 0.25,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "302",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.36,
+    "t_end": 0.37,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "302",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.43,
+    "t_end": 0.44,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CH4B",
+   "kind": "equipment",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.56,
+    "t_end": 0.57,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "302",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.58,
+    "t_end": 0.59,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "402",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.0,
+    "t_end": 1.01,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4B",
+   "kind": "equipment",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.06,
+    "t_end": 1.07,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "302",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.07,
+    "t_end": 1.08,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4A",
+   "kind": "equipment",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.12,
+    "t_end": 1.13,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "401",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.13,
+    "t_end": 1.14,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4A",
+   "kind": "equipment",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.15,
+    "t_end": 1.16,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "401",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.18,
+    "t_end": 1.19,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU 2B",
+   "kind": "equipment",
+   "confidence": 0.97,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.52,
+    "t_end": 1.53,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "data hall 102",
+   "kind": "location",
+   "confidence": 0.97,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.54,
+    "t_end": 1.56,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "2A",
+   "kind": "equipment",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 2.0,
+    "t_end": 2.01,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "2B",
+   "kind": "equipment",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 2.01,
+    "t_end": 2.02,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "102",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 2.02,
+    "t_end": 2.03,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Libert 102-02",
+   "kind": "equipment",
+   "confidence": 0.97,
+   "loc": {
+    "bbox": null,
+    "t_start": 2.08,
+    "t_end": 2.09,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "102",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 2.2,
+    "t_end": 2.21,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "101",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 2.33,
+    "t_end": 2.34,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 144.0,
+ "warnings": [],
+ "input_tokens": 4171,
+ "output_tokens": 4557,
+ "latency_ms": 14878,
+ "test_fixture": false
+}

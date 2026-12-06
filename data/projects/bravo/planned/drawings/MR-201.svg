@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100" data-sheet="MR-201" data-level="R1" data-project="bravo">
+<title>MR-201 CUP ROOF MECHANICAL PLAN</title>
+<style>
+    .paper{fill:var(--paper,#ffffff)}
+    .frame{fill:none;stroke:var(--ink,#5f646b);stroke-width:2}
+    .grid{stroke:var(--ink-faint,#b4b8be);stroke-width:1;stroke-dasharray:14 5 3 5;fill:none}
+    .bubble{fill:var(--paper,#ffffff);stroke:var(--ink,#5f646b);stroke-width:1.5}
+    .bubble-t{font:600 15px Helvetica,Arial,sans-serif;fill:var(--ink,#5f646b);text-anchor:middle;dominant-baseline:central}
+    .room{fill:var(--room-fill,rgba(0,0,0,0));stroke:var(--ink,#5f646b);stroke-width:6;stroke-linejoin:miter}
+    .room.yard,.room.laydown,.room.gate{stroke-width:2.5;stroke-dasharray:18 6}
+    .room.warehouse{stroke-width:4}
+    .ctx{fill:none;stroke:var(--ink-faint,#b4b8be);stroke-width:1.5;stroke-dasharray:6 4}
+    .ctx-t{font:500 12px Helvetica,Arial,sans-serif;fill:var(--ink-faint,#9a9fa6);letter-spacing:2px;text-anchor:middle}
+    .door-gap{fill:var(--paper,#ffffff);stroke:none}
+    .door{fill:none;stroke:var(--ink,#5f646b);stroke-width:1.2}
+    .rname{font:600 15px Helvetica,Arial,sans-serif;fill:var(--ink,#5f646b);text-anchor:middle;letter-spacing:1px}
+    .rnum-box{fill:var(--paper,#ffffff);stroke:var(--ink,#5f646b);stroke-width:1.2}
+    .rnum{font:600 12px Menlo,Consolas,monospace;fill:var(--ink,#5f646b);text-anchor:middle;dominant-baseline:central}
+    .eq{fill:var(--equip-fill,rgba(0,0,0,0.03));stroke:var(--ink,#5f646b);stroke-width:1.6}
+    .eq-d{fill:none;stroke:var(--ink,#5f646b);stroke-width:1}
+    .eq-t{font:600 11px Menlo,Consolas,monospace;fill:var(--ink,#5f646b);text-anchor:middle;dominant-baseline:central}
+    .bus{fill:none;stroke:var(--ink,#5f646b);stroke-width:7;stroke-linecap:square}
+    .bus-i{fill:none;stroke:var(--paper,#ffffff);stroke-width:3;stroke-dasharray:10 6}
+    .tb{fill:none;stroke:var(--ink,#5f646b);stroke-width:1.5}
+    .tb-s{font:500 10px Helvetica,Arial,sans-serif;fill:var(--ink-faint,#8d9299);letter-spacing:1.5px}
+    .tb-m{font:600 14px Helvetica,Arial,sans-serif;fill:var(--ink,#5f646b)}
+    .tb-l{font:700 40px Helvetica,Arial,sans-serif;fill:var(--ink,#5f646b)}
+    .tb-n{font:400 11px Helvetica,Arial,sans-serif;fill:var(--ink,#5f646b)}
+    .na{fill:var(--ink,#5f646b)}
+</style>
+<rect class="paper" x="0" y="0" width="1600" height="1100"/>
+<rect class="frame" x="20" y="20" width="1560" height="1060"/>
+<g id="grid">
+<line class="grid" x1="140" y1="70" x2="140" y2="920"/>
+<circle class="bubble" cx="140" cy="52" r="17"/><text class="bubble-t" x="140" y="52">A</text>
+<line class="grid" x1="290" y1="70" x2="290" y2="920"/>
+<circle class="bubble" cx="290" cy="52" r="17"/><text class="bubble-t" x="290" y="52">B</text>
+<line class="grid" x1="440" y1="70" x2="440" y2="920"/>
+<circle class="bubble" cx="440" cy="52" r="17"/><text class="bubble-t" x="440" y="52">C</text>
+<line class="grid" x1="590" y1="70" x2="590" y2="920"/>
+<circle class="bubble" cx="590" cy="52" r="17"/><text class="bubble-t" x="590" y="52">D</text>
+<line class="grid" x1="740" y1="70" x2="740" y2="920"/>
+<circle class="bubble" cx="740" cy="52" r="17"/><text class="bubble-t" x="740" y="52">E</text>
+<line class="grid" x1="890" y1="70" x2="890" y2="920"/>
+<circle class="bubble" cx="890" cy="52" r="17"/><text class="bubble-t" x="890" y="52">F</text>
+<line class="grid" x1="1040" y1="70" x2="1040" y2="920"/>
+<circle class="bubble" cx="1040" cy="52" r="17"/><text class="bubble-t" x="1040" y="52">G</text>
+<line class="grid" x1="1190" y1="70" x2="1190" y2="920"/>
+<circle class="bubble" cx="1190" cy="52" r="17"/><text class="bubble-t" x="1190" y="52">H</text>
+<line class="grid" x1="78" y1="120" x2="1230" y2="120"/>
+<circle class="bubble" cx="58" cy="120" r="17"/><text class="bubble-t" x="58" y="120">1</text>
+<line class="grid" x1="78" y1="230" x2="1230" y2="230"/>
+<circle class="bubble" cx="58" cy="230" r="17"/><text class="bubble-t" x="58" y="230">2</text>
+<line class="grid" x1="78" y1="340" x2="1230" y2="340"/>
+<circle class="bubble" cx="58" cy="340" r="17"/><text class="bubble-t" x="58" y="340">3</text>
+<line class="grid" x1="78" y1="450" x2="1230" y2="450"/>
+<circle class="bubble" cx="58" cy="450" r="17"/><text class="bubble-t" x="58" y="450">4</text>
+<line class="grid" x1="78" y1="560" x2="1230" y2="560"/>
+<circle class="bubble" cx="58" cy="560" r="17"/><text class="bubble-t" x="58" y="560">5</text>
+<line class="grid" x1="78" y1="670" x2="1230" y2="670"/>
+<circle class="bubble" cx="58" cy="670" r="17"/><text class="bubble-t" x="58" y="670">6</text>
+<line class="grid" x1="78" y1="780" x2="1230" y2="780"/>
+<circle class="bubble" cx="58" cy="780" r="17"/><text class="bubble-t" x="58" y="780">7</text>
+<line class="grid" x1="78" y1="890" x2="1230" y2="890"/>
+<circle class="bubble" cx="58" cy="890" r="17"/><text class="bubble-t" x="58" y="890">8</text>
+</g>
+<g id="context">
+<rect class="ctx" x="146" y="346" width="1038" height="98"/>
+<text class="ctx-t" x="665.0" y="399.0">ROOF WALKWAY</text>
+</g>
+<g id="rooms">
+<polygon id="rm-CUP-R1-201" class="room yard" data-room="CUP-R1-201" data-kind="yard" points="140,120 1190,120 1190,340 140,340"/>
+<polygon id="rm-CUP-R1-202" class="room yard" data-room="CUP-R1-202" data-kind="yard" points="140,450 1190,450 1190,670 140,670"/>
+</g>
+<g id="equipment">
+<g id="eq-AHU-R1-01" class="equip" data-tag="AHU-R1-01" data-type="ahu"><rect class="eq" x="245.0" y="189.0" width="150" height="60" rx="2"/><rect class="eq-d" x="251.0" y="195.0" width="138" height="48" rx="2.0"/><text class="eq-t" x="320.0" y="260.0">AHU-R1-01</text></g>
+<g id="eq-AHU-R1-02" class="equip" data-tag="AHU-R1-02" data-type="ahu"><rect class="eq" x="590.0" y="189.0" width="150" height="60" rx="2"/><rect class="eq-d" x="596.0" y="195.0" width="138" height="48" rx="2.0"/><text class="eq-t" x="665.0" y="260.0">AHU-R1-02</text></g>
+<g id="eq-AHU-R1-03" class="equip" data-tag="AHU-R1-03" data-type="ahu"><rect class="eq" x="935.0" y="189.0" width="150" height="60" rx="2"/><rect class="eq-d" x="941.0" y="195.0" width="138" height="48" rx="2.0"/><text class="eq-t" x="1010.0" y="260.0">AHU-R1-03</text></g>
+</g>
+<g id="labels">
+<text class="rname" x="665.0" y="296">ROOF AHU PLATFORM NORTH</text>
+<rect class="rnum-box" x="622.5" y="304" width="85.0" height="20" rx="10"/><text class="rnum" x="665.0" y="314">CUP-R1-201</text>
+<text class="rname" x="665.0" y="626">ROOF AHU PLATFORM SOUTH</text>
+<rect class="rnum-box" x="622.5" y="634" width="85.0" height="20" rx="10"/><text class="rnum" x="665.0" y="644">CUP-R1-202</text>
+</g>
+<g id="scale">
+<rect x="140" y="960" width="60" height="8" class="na"/>
+<rect x="200" y="960" width="60" height="8" class="tb"/>
+<rect x="260" y="960" width="60" height="8" class="na"/>
+<rect x="320" y="960" width="60" height="8" class="tb"/>
+<text class="tb-n" x="140" y="984">0</text><text class="tb-n" x="260" y="984">30</text><text class="tb-n" x="372" y="984">60 FT</text><text class="tb-s" x="440" y="968">SCALE 1/16" = 1'-0" (GRID BAYS 30'-0")</text></g>
+<g id="titleblock"><rect class="tb" x="1290" y="20" width="290" height="1060"/>
+<circle class="tb" cx="1435" cy="110" r="38"/><path class="na" d="M1435,76 L1449,130 L1435,120 L1421,130 Z"/><text class="tb-m" x="1435" y="64" text-anchor="middle">N</text>
+<line class="tb" x1="1290" y1="178" x2="1580" y2="178"/>
+<text class="tb-s" x="1304" y="194">PROJECT</text>
+<text class="tb-m" x="1304" y="214">ST. BRENDAN RMC</text>
+<text class="tb-m" x="1304" y="231">Central Utility Plant Expansion</text>
+<line class="tb" x1="1290" y1="241" x2="1580" y2="241"/>
+<text class="tb-s" x="1304" y="257">SITE</text>
+<text class="tb-n" x="1304" y="277">1800 Wexford Prairie Drive, Larch</text>
+<text class="tb-n" x="1304" y="294">Falls, MN 55999 (fictional)</text>
+<line class="tb" x1="1290" y1="304" x2="1580" y2="304"/>
+<text class="tb-s" x="1304" y="320">OWNER</text>
+<text class="tb-n" x="1304" y="340">St. Brendan Health System (fictional)</text>
+<line class="tb" x1="1290" y1="350" x2="1580" y2="350"/>
+<text class="tb-s" x="1304" y="366">GENERAL CONTRACTOR</text>
+<text class="tb-n" x="1304" y="386">Northline Mechanical-Electrical (fictional)</text>
+<line class="tb" x1="1290" y1="396" x2="1580" y2="396"/>
+<text class="tb-s" x="1304" y="412">SHEET TITLE</text>
+<text class="tb-m" x="1304" y="432">CUP ROOF MECHANICAL PLAN</text>
+<line class="tb" x1="1290" y1="442" x2="1580" y2="442"/>
+<text class="tb-s" x="1304" y="458">LEVEL</text>
+<text class="tb-n" x="1304" y="478">R1  -  Air Handler Platforms</text>
+<line class="tb" x1="1290" y1="488" x2="1580" y2="488"/>
+<text class="tb-s" x="1304" y="504">SCALE</text>
+<text class="tb-n" x="1304" y="524">1/16" = 1'-0"</text>
+<line class="tb" x1="1290" y1="534" x2="1580" y2="534"/>
+<text class="tb-s" x="1304" y="550">ISSUE</text>
+<text class="tb-n" x="1304" y="570">IFC REV 3   2027-02-15</text>
+<text class="tb-n" x="1304" y="587">FICTIONAL PROJECT FOR DEMO USE</text>
+<line class="tb" x1="1290" y1="607" x2="1580" y2="607"/>
+<text class="tb-s" x="1304" y="623">LEGEND</text>
+<text class="tb-n" x="1304" y="643">solid walls = enclosed room</text>
+<text class="tb-n" x="1304" y="660">dashed = yard / laydown / gate</text>
+<text class="tb-n" x="1304" y="677">tagged boxes = specified equipment</text>
+<line class="tb" x1="1290" y1="930" x2="1580" y2="930"/>
+<text class="tb-s" x="1304" y="950">SHEET</text>
+<text class="tb-l" x="1304" y="1010">MR-201</text>
+<text class="tb-n" x="1304" y="1040">BRAVO / R1</text>
+</g>
+</svg>

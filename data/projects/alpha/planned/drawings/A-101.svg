@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100" data-sheet="A-101" data-level="L1" data-project="alpha">
+<title>A-101 LEVEL 1 FLOOR PLAN</title>
+<style>
+    .paper{fill:var(--paper,#ffffff)}
+    .frame{fill:none;stroke:var(--ink,#5f646b);stroke-width:2}
+    .grid{stroke:var(--ink-faint,#b4b8be);stroke-width:1;stroke-dasharray:14 5 3 5;fill:none}
+    .bubble{fill:var(--paper,#ffffff);stroke:var(--ink,#5f646b);stroke-width:1.5}
+    .bubble-t{font:600 15px Helvetica,Arial,sans-serif;fill:var(--ink,#5f646b);text-anchor:middle;dominant-baseline:central}
+    .room{fill:var(--room-fill,rgba(0,0,0,0));stroke:var(--ink,#5f646b);stroke-width:6;stroke-linejoin:miter}
+    .room.yard,.room.laydown,.room.gate{stroke-width:2.5;stroke-dasharray:18 6}
+    .room.warehouse{stroke-width:4}
+    .ctx{fill:none;stroke:var(--ink-faint,#b4b8be);stroke-width:1.5;stroke-dasharray:6 4}
+    .ctx-t{font:500 12px Helvetica,Arial,sans-serif;fill:var(--ink-faint,#9a9fa6);letter-spacing:2px;text-anchor:middle}
+    .door-gap{fill:var(--paper,#ffffff);stroke:none}
+    .door{fill:none;stroke:var(--ink,#5f646b);stroke-width:1.2}
+    .rname{font:600 15px Helvetica,Arial,sans-serif;fill:var(--ink,#5f646b);text-anchor:middle;letter-spacing:1px}
+    .rnum-box{fill:var(--paper,#ffffff);stroke:var(--ink,#5f646b);stroke-width:1.2}
+    .rnum{font:600 12px Menlo,Consolas,monospace;fill:var(--ink,#5f646b);text-anchor:middle;dominant-baseline:central}
+    .eq{fill:var(--equip-fill,rgba(0,0,0,0.03));stroke:var(--ink,#5f646b);stroke-width:1.6}
+    .eq-d{fill:none;stroke:var(--ink,#5f646b);stroke-width:1}
+    .eq-t{font:600 11px Menlo,Consolas,monospace;fill:var(--ink,#5f646b);text-anchor:middle;dominant-baseline:central}
+    .bus{fill:none;stroke:var(--ink,#5f646b);stroke-width:7;stroke-linecap:square}
+    .bus-i{fill:none;stroke:var(--paper,#ffffff);stroke-width:3;stroke-dasharray:10 6}
+    .tb{fill:none;stroke:var(--ink,#5f646b);stroke-width:1.5}
+    .tb-s{font:500 10px Helvetica,Arial,sans-serif;fill:var(--ink-faint,#8d9299);letter-spacing:1.5px}
+    .tb-m{font:600 14px Helvetica,Arial,sans-serif;fill:var(--ink,#5f646b)}
+    .tb-l{font:700 40px Helvetica,Arial,sans-serif;fill:var(--ink,#5f646b)}
+    .tb-n{font:400 11px Helvetica,Arial,sans-serif;fill:var(--ink,#5f646b)}
+    .na{fill:var(--ink,#5f646b)}
+</style>
+<rect class="paper" x="0" y="0" width="1600" height="1100"/>
+<rect class="frame" x="20" y="20" width="1560" height="1060"/>
+<g id="grid">
+<line class="grid" x1="140" y1="70" x2="140" y2="920"/>
+<circle class="bubble" cx="140" cy="52" r="17"/><text class="bubble-t" x="140" y="52">A</text>
+<line class="grid" x1="290" y1="70" x2="290" y2="920"/>
+<circle class="bubble" cx="290" cy="52" r="17"/><text class="bubble-t" x="290" y="52">B</text>
+<line class="grid" x1="440" y1="70" x2="440" y2="920"/>
+<circle class="bubble" cx="440" cy="52" r="17"/><text class="bubble-t" x="440" y="52">C</text>
+<line class="grid" x1="590" y1="70" x2="590" y2="920"/>
+<circle class="bubble" cx="590" cy="52" r="17"/><text class="bubble-t" x="590" y="52">D</text>
+<line class="grid" x1="740" y1="70" x2="740" y2="920"/>
+<circle class="bubble" cx="740" cy="52" r="17"/><text class="bubble-t" x="740" y="52">E</text>
+<line class="grid" x1="890" y1="70" x2="890" y2="920"/>
+<circle class="bubble" cx="890" cy="52" r="17"/><text class="bubble-t" x="890" y="52">F</text>
+<line class="grid" x1="1040" y1="70" x2="1040" y2="920"/>
+<circle class="bubble" cx="1040" cy="52" r="17"/><text class="bubble-t" x="1040" y="52">G</text>
+<line class="grid" x1="1190" y1="70" x2="1190" y2="920"/>
+<circle class="bubble" cx="1190" cy="52" r="17"/><text class="bubble-t" x="1190" y="52">H</text>
+<line class="grid" x1="78" y1="120" x2="1230" y2="120"/>
+<circle class="bubble" cx="58" cy="120" r="17"/><text class="bubble-t" x="58" y="120">1</text>
+<line class="grid" x1="78" y1="230" x2="1230" y2="230"/>
+<circle class="bubble" cx="58" cy="230" r="17"/><text class="bubble-t" x="58" y="230">2</text>
+<line class="grid" x1="78" y1="340" x2="1230" y2="340"/>
+<circle class="bubble" cx="58" cy="340" r="17"/><text class="bubble-t" x="58" y="340">3</text>
+<line class="grid" x1="78" y1="450" x2="1230" y2="450"/>
+<circle class="bubble" cx="58" cy="450" r="17"/><text class="bubble-t" x="58" y="450">4</text>
+<line class="grid" x1="78" y1="560" x2="1230" y2="560"/>
+<circle class="bubble" cx="58" cy="560" r="17"/><text class="bubble-t" x="58" y="560">5</text>
+<line class="grid" x1="78" y1="670" x2="1230" y2="670"/>
+<circle class="bubble" cx="58" cy="670" r="17"/><text class="bubble-t" x="58" y="670">6</text>
+<line class="grid" x1="78" y1="780" x2="1230" y2="780"/>
+<circle class="bubble" cx="58" cy="780" r="17"/><text class="bubble-t" x="58" y="780">7</text>
+<line class="grid" x1="78" y1="890" x2="1230" y2="890"/>
+<circle class="bubble" cx="58" cy="890" r="17"/><text class="bubble-t" x="58" y="890">8</text>
+</g>
+<g id="context">
+<rect class="ctx" x="596" y="566" width="588" height="98"/>
+<text class="ctx-t" x="890.0" y="619.0">CORRIDOR</text>
+<rect class="ctx" x="896" y="456" width="138" height="98"/>
+<text class="ctx-t" x="965.0" y="509.0">STAIR 1</text>
+<line class="ctx" x1="916.2" y1="462" x2="916.2" y2="548"/>
+<line class="ctx" x1="932.5" y1="462" x2="932.5" y2="548"/>
+<line class="ctx" x1="948.8" y1="462" x2="948.8" y2="548"/>
+<line class="ctx" x1="965.0" y1="462" x2="965.0" y2="548"/>
+<line class="ctx" x1="981.2" y1="462" x2="981.2" y2="548"/>
+<line class="ctx" x1="997.5" y1="462" x2="997.5" y2="548"/>
+<line class="ctx" x1="1013.8" y1="462" x2="1013.8" y2="548"/>
+</g>
+<g id="rooms">
+<polygon id="rm-L1-DH-101" class="room room" data-room="L1-DH-101" data-kind="room" points="140,120 590,120 590,450 140,450"/>
+<polygon id="rm-L1-DH-102" class="room room" data-room="L1-DH-102" data-kind="room" points="140,450 590,450 590,780 140,780"/>
+<polygon id="rm-L1-ELEC-110" class="room room" data-room="L1-ELEC-110" data-kind="room" points="590,120 890,120 890,340 590,340"/>
+<polygon id="rm-L1-ELEC-111" class="room room" data-room="L1-ELEC-111" data-kind="room" points="590,340 890,340 890,560 590,560"/>
+<polygon id="rm-L1-DOCK-120" class="room room" data-room="L1-DOCK-120" data-kind="room" points="890,120 1190,120 1190,450 890,450"/>
+<rect class="door-gap" x="586.0" y="266.0" width="8" height="38"/><line class="door" x1="590.0" y1="266.0" x2="552.0" y2="266.0"/><path class="door" d="M552.0,266.0 A38,38 0 0,1 590.0,304.0"/>
+<rect class="door-gap" x="586.0" y="662.0" width="8" height="38"/><line class="door" x1="590.0" y1="662.0" x2="552.0" y2="662.0"/><path class="door" d="M552.0,662.0 A38,38 0 0,1 590.0,700.0"/>
+<rect class="door-gap" x="661.0" y="336.0" width="38" height="8"/><line class="door" x1="661.0" y1="340.0" x2="661.0" y2="302.0"/><path class="door" d="M661.0,302.0 A38,38 0 0,0 699.0,340.0"/>
+<rect class="door-gap" x="751.0" y="556.0" width="38" height="8"/><line class="door" x1="751.0" y1="560.0" x2="751.0" y2="522.0"/><path class="door" d="M751.0,522.0 A38,38 0 0,0 789.0,560.0"/>
+<rect class="door-gap" x="961.0" y="446.0" width="38" height="8"/><line class="door" x1="961.0" y1="450.0" x2="961.0" y2="412.0"/><path class="door" d="M961.0,412.0 A38,38 0 0,0 999.0,450.0"/>
+<rect class="door-gap" x="1021.0" y="116.0" width="38" height="8"/><line class="door" x1="1021.0" y1="120.0" x2="1021.0" y2="158.0"/><path class="door" d="M1021.0,158.0 A38,38 0 0,1 1059.0,120.0"/>
+</g>
+<g id="equipment">
+<g id="eq-SWGR-MV-1" class="equip" data-tag="SWGR-MV-1" data-type="mv_switchgear"><rect class="eq" x="640.0" y="199.0" width="200" height="40" rx="2"/><line class="eq-d" x1="680.0" y1="199.0" x2="680.0" y2="239.0"/><line class="eq-d" x1="720.0" y1="199.0" x2="720.0" y2="239.0"/><line class="eq-d" x1="760.0" y1="199.0" x2="760.0" y2="239.0"/><line class="eq-d" x1="800.0" y1="199.0" x2="800.0" y2="239.0"/><text class="eq-t" x="740.0" y="250.0">SWGR-MV-1</text></g>
+<g id="eq-SWBD-1A" class="equip" data-tag="SWBD-1A" data-type="lv_switchboard"><rect class="eq" x="630.0" y="372.5" width="100" height="34" rx="2"/><line class="eq-d" x1="680.0" y1="372.5" x2="680.0" y2="406.5"/><text class="eq-t" x="680.0" y="417.5">SWBD-1A</text></g>
+<g id="eq-SWBD-1B" class="equip" data-tag="SWBD-1B" data-type="lv_switchboard"><rect class="eq" x="750.0" y="372.5" width="100" height="34" rx="2"/><line class="eq-d" x1="800.0" y1="372.5" x2="800.0" y2="406.5"/><text class="eq-t" x="800.0" y="417.5">SWBD-1B</text></g>
+<g id="eq-ATS-1" class="equip" data-tag="ATS-1" data-type="ats"><rect class="eq" x="634.5" y="444.0" width="46" height="34" rx="2"/><path class="eq-d" d="M642.5,470.0 L672.5,452.0"/><text class="eq-t" x="657.5" y="489.0">ATS-1</text></g>
+<g id="eq-ATS-2" class="equip" data-tag="ATS-2" data-type="ats"><rect class="eq" x="799.5" y="444.0" width="46" height="34" rx="2"/><path class="eq-d" d="M807.5,470.0 L837.5,452.0"/><text class="eq-t" x="822.5" y="489.0">ATS-2</text></g>
+<g id="eq-CRAH-101-01" class="equip" data-tag="CRAH-101-01" data-type="crah"><rect class="eq" x="160.5" y="147.0" width="34" height="78" rx="2"/><path class="eq-d" d="M160.5,147.0 L194.5,186.0 L160.5,225.0"/><text class="eq-t" x="234.5" y="186.0">CRAH-101-01</text></g>
+<g id="eq-CRAH-101-02" class="equip" data-tag="CRAH-101-02" data-type="crah"><rect class="eq" x="160.5" y="246.0" width="34" height="78" rx="2"/><path class="eq-d" d="M160.5,246.0 L194.5,285.0 L160.5,324.0"/><text class="eq-t" x="234.5" y="285.0">CRAH-101-02</text></g>
+<g id="eq-CRAH-101-03" class="equip" data-tag="CRAH-101-03" data-type="crah"><rect class="eq" x="160.5" y="345.0" width="34" height="78" rx="2"/><path class="eq-d" d="M160.5,345.0 L194.5,384.0 L160.5,423.0"/><text class="eq-t" x="234.5" y="384.0">CRAH-101-03</text></g>
+<g id="eq-CRAH-102-01" class="equip" data-tag="CRAH-102-01" data-type="crah"><rect class="eq" x="160.5" y="477.0" width="34" height="78" rx="2"/><path class="eq-d" d="M160.5,477.0 L194.5,516.0 L160.5,555.0"/><text class="eq-t" x="234.5" y="516.0">CRAH-102-01</text></g>
+<g id="eq-CRAH-102-02" class="equip" data-tag="CRAH-102-02" data-type="crah"><rect class="eq" x="160.5" y="576.0" width="34" height="78" rx="2"/><path class="eq-d" d="M160.5,576.0 L194.5,615.0 L160.5,654.0"/><text class="eq-t" x="234.5" y="615.0">CRAH-102-02</text></g>
+<g id="eq-CRAH-102-03" class="equip" data-tag="CRAH-102-03" data-type="crah"><rect class="eq" x="160.5" y="675.0" width="34" height="78" rx="2"/><path class="eq-d" d="M160.5,675.0 L194.5,714.0 L160.5,753.0"/><text class="eq-t" x="234.5" y="714.0">CRAH-102-03</text></g>
+<g id="eq-PDU-1A" class="equip" data-tag="PDU-1A" data-type="pdu"><rect class="eq" x="402.0" y="306.0" width="46" height="46" rx="2"/><rect class="eq-d" x="408.0" y="312.0" width="34" height="34"/><text class="eq-t" x="425.0" y="363.0">PDU-1A</text></g>
+<g id="eq-PDU-1B" class="equip" data-tag="PDU-1B" data-type="pdu"><rect class="eq" x="507.0" y="306.0" width="46" height="46" rx="2"/><rect class="eq-d" x="513.0" y="312.0" width="34" height="34"/><text class="eq-t" x="530.0" y="363.0">PDU-1B</text></g>
+<g id="eq-PDU-2A" class="equip" data-tag="PDU-2A" data-type="pdu"><rect class="eq" x="402.0" y="636.0" width="46" height="46" rx="2"/><rect class="eq-d" x="408.0" y="642.0" width="34" height="34"/><text class="eq-t" x="425.0" y="693.0">PDU-2A</text></g>
+<g id="eq-PDU-2B" class="equip" data-tag="PDU-2B" data-type="pdu"><rect class="eq" x="507.0" y="636.0" width="46" height="46" rx="2"/><rect class="eq-d" x="513.0" y="642.0" width="34" height="34"/><text class="eq-t" x="530.0" y="693.0">PDU-2B</text></g>
+<g id="eq-BUS-1A" class="equip" data-tag="BUS-1A" data-type="busway"><polyline class="bus" points="230.0,164.0 485.0,164.0 485.0,285.0"/><polyline class="bus-i" points="230.0,164.0 485.0,164.0 485.0,285.0"/><text class="eq-t" x="415.0" y="150.0">BUS-1A</text></g>
+<g id="eq-BUS-1B" class="equip" data-tag="BUS-1B" data-type="busway"><polyline class="bus" points="230.0,494.0 485.0,494.0 485.0,615.0"/><polyline class="bus-i" points="230.0,494.0 485.0,494.0 485.0,615.0"/><text class="eq-t" x="415.0" y="480.0">BUS-1B</text></g>
+</g>
+<g id="labels">
+<text class="rname" x="365.0" y="406">DATA HALL 101</text>
+<rect class="rnum-box" x="326.3" y="414" width="77.4" height="20" rx="10"/><text class="rnum" x="365.0" y="424">L1-DH-101</text>
+<text class="rname" x="365.0" y="736">DATA HALL 102</text>
+<rect class="rnum-box" x="326.3" y="744" width="77.4" height="20" rx="10"/><text class="rnum" x="365.0" y="754">L1-DH-102</text>
+<text class="rname" x="740.0" y="296">MV SWITCHGEAR ROOM 110</text>
+<rect class="rnum-box" x="693.7" y="304" width="92.6" height="20" rx="10"/><text class="rnum" x="740.0" y="314">L1-ELEC-110</text>
+<text class="rname" x="740.0" y="516">MAIN ELECTRICAL ROOM 111</text>
+<rect class="rnum-box" x="693.7" y="524" width="92.6" height="20" rx="10"/><text class="rnum" x="740.0" y="534">L1-ELEC-111</text>
+<text class="rname" x="1040.0" y="406">LOADING DOCK 120</text>
+<rect class="rnum-box" x="993.7" y="414" width="92.6" height="20" rx="10"/><text class="rnum" x="1040.0" y="424">L1-DOCK-120</text>
+</g>
+<g id="scale">
+<rect x="140" y="960" width="60" height="8" class="na"/>
+<rect x="200" y="960" width="60" height="8" class="tb"/>
+<rect x="260" y="960" width="60" height="8" class="na"/>
+<rect x="320" y="960" width="60" height="8" class="tb"/>
+<text class="tb-n" x="140" y="984">0</text><text class="tb-n" x="260" y="984">30</text><text class="tb-n" x="372" y="984">60 FT</text><text class="tb-s" x="440" y="968">SCALE 1/16" = 1'-0" (GRID BAYS 30'-0")</text></g>
+<g id="titleblock"><rect class="tb" x="1290" y="20" width="290" height="1060"/>
+<circle class="tb" cx="1435" cy="110" r="38"/><path class="na" d="M1435,76 L1449,130 L1435,120 L1421,130 Z"/><text class="tb-m" x="1435" y="64" text-anchor="middle">N</text>
+<line class="tb" x1="1290" y1="178" x2="1580" y2="178"/>
+<text class="tb-s" x="1304" y="194">PROJECT</text>
+<text class="tb-m" x="1304" y="214">PROJECT ALPHA</text>
+<text class="tb-m" x="1304" y="231">Hyperscale Data Center, Building 1</text>
+<line class="tb" x1="1290" y1="241" x2="1580" y2="241"/>
+<text class="tb-s" x="1304" y="257">SITE</text>
+<text class="tb-n" x="1304" y="277">4100 Meridian Tech Parkway,</text>
+<text class="tb-n" x="1304" y="294">Ashgrove Station, VA 20199</text>
+<text class="tb-n" x="1304" y="311">(fictional)</text>
+<line class="tb" x1="1290" y1="321" x2="1580" y2="321"/>
+<text class="tb-s" x="1304" y="337">OWNER</text>
+<text class="tb-n" x="1304" y="357">Meridian Ridge Data Partners (fictional)</text>
+<line class="tb" x1="1290" y1="367" x2="1580" y2="367"/>
+<text class="tb-s" x="1304" y="383">GENERAL CONTRACTOR</text>
+<text class="tb-n" x="1304" y="403">Ashgrove Builders JV (fictional)</text>
+<line class="tb" x1="1290" y1="413" x2="1580" y2="413"/>
+<text class="tb-s" x="1304" y="429">SHEET TITLE</text>
+<text class="tb-m" x="1304" y="449">LEVEL 1 FLOOR PLAN</text>
+<line class="tb" x1="1290" y1="459" x2="1580" y2="459"/>
+<text class="tb-s" x="1304" y="475">LEVEL</text>
+<text class="tb-n" x="1304" y="495">L1  -  Data Halls &amp; Electrical</text>
+<line class="tb" x1="1290" y1="505" x2="1580" y2="505"/>
+<text class="tb-s" x="1304" y="521">SCALE</text>
+<text class="tb-n" x="1304" y="541">1/16" = 1'-0"</text>
+<line class="tb" x1="1290" y1="551" x2="1580" y2="551"/>
+<text class="tb-s" x="1304" y="567">ISSUE</text>
+<text class="tb-n" x="1304" y="587">IFC REV 3   2027-02-15</text>
+<text class="tb-n" x="1304" y="604">FICTIONAL PROJECT FOR DEMO USE</text>
+<line class="tb" x1="1290" y1="624" x2="1580" y2="624"/>
+<text class="tb-s" x="1304" y="640">LEGEND</text>
+<text class="tb-n" x="1304" y="660">solid walls = enclosed room</text>
+<text class="tb-n" x="1304" y="677">dashed = yard / laydown / gate</text>
+<text class="tb-n" x="1304" y="694">tagged boxes = specified equipment</text>
+<line class="tb" x1="1290" y1="930" x2="1580" y2="930"/>
+<text class="tb-s" x="1304" y="950">SHEET</text>
+<text class="tb-l" x="1304" y="1010">A-101</text>
+<text class="tb-n" x="1304" y="1040">ALPHA / L1</text>
+</g>
+</svg>

@@ -1,0 +1,454 @@
+{
+ "kind": "whiteboard",
+ "prompt_version": "wb-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "7a569a8b6955a90d833f06a88a4326cea14650ff443e2774ec72505cb175d3b0",
+ "items": [],
+ "texts": [
+  {
+   "text": "3 WK LOOKAHEAD - wk of 3/8",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.055,
+     0.085,
+     0.725,
+     0.175
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L4 CH-4A set in 401 OK 3/9",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.055,
+     0.195,
+     0.555,
+     0.275
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CH-4B -> MECH 302 per walk 3/4 RFI??",
+   "role": "handwriting",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.12,
+     0.305,
+     0.825,
+     0.385
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CH-4C @ factory - no ship date",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.12,
+     0.4,
+     0.65,
+     0.475
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DH-102 PDU-2A / PDU-2B as drawn (busway Mon)",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.055,
+     0.485,
+     0.855,
+     0.565
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-102-02 RMA? KEEP? -> ask PM",
+   "role": "handwriting",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.17,
+     0.575,
+     0.75,
+     0.655
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "YARD GEN-03 pad 3 cure -> 3/8",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.085,
+     0.67,
+     0.625,
+     0.75
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TX-1 on pad OK",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.13,
+     0.765,
+     0.405,
+     0.845
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "UPS-2B still @ WH bay 3 !!",
+   "role": "handwriting",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.085,
+     0.86,
+     0.565,
+     0.94
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [
+  {
+   "action": "other",
+   "quote": "CH-4B -> MECH 302",
+   "subject_mentions": [
+    "CH-4B"
+   ],
+   "to_location": "MECH 302",
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.12,
+     0.305,
+     0.5,
+     0.385
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "CH-4A",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.13,
+     0.195,
+     0.25,
+     0.275
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "401",
+   "kind": "location",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.385,
+     0.195,
+     0.445,
+     0.275
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CH-4B",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.12,
+     0.305,
+     0.24,
+     0.385
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "MECH 302",
+   "kind": "location",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.35,
+     0.305,
+     0.495,
+     0.385
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CH-4C",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.12,
+     0.4,
+     0.24,
+     0.475
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "factory",
+   "kind": "location",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.4,
+     0.415,
+     0.475
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DH-102",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.055,
+     0.485,
+     0.175,
+     0.565
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU-2A",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.21,
+     0.485,
+     0.325,
+     0.565
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU-2B",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.36,
+     0.485,
+     0.475,
+     0.565
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-102-02",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.17,
+     0.575,
+     0.375,
+     0.655
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "YARD",
+   "kind": "location",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.085,
+     0.67,
+     0.175,
+     0.75
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "GEN-03",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.19,
+     0.67,
+     0.3,
+     0.75
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TX-1",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.13,
+     0.765,
+     0.21,
+     0.845
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "UPS-2B",
+   "kind": "equipment",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.085,
+     0.86,
+     0.2,
+     0.94
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "WH bay 3",
+   "kind": "location",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.34,
+     0.86,
+     0.485,
+     0.94
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1400,
+ "output_tokens": 1758,
+ "latency_ms": 6353,
+ "test_fixture": false
+}

@@ -1,0 +1,31 @@
+{
+  "id": "bravo",
+  "name": "St. Brendan RMC - Central Utility Plant Expansion",
+  "site_address": "1800 Wexford Prairie Drive, Larch Falls, MN 55999 (fictional)",
+  "timezone": "America/Chicago",
+  "sim_start": "2027-05-10T06:30:00-05:00",
+  "sim_end": "2027-05-13T17:00:00-05:00",
+  "levels": [
+    {
+      "id": "B1",
+      "name": "Basement - Chiller Hall & Pumps",
+      "drawing": "planned/drawings/MB-101.svg"
+    },
+    {
+      "id": "L1",
+      "name": "Ground - Generators & Essential Electrical",
+      "drawing": "planned/drawings/EL-101.svg"
+    },
+    {
+      "id": "R1",
+      "name": "Roof - Air Handler Platforms",
+      "drawing": "planned/drawings/MR-201.svg"
+    },
+    {
+      "id": "SITE",
+      "name": "Site - Staging & East Gate",
+      "drawing": "planned/drawings/CS-001.svg"
+    }
+  ],
+  "fictional": true
+}

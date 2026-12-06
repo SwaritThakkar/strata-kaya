@@ -1,0 +1,410 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "fa4b79daadb28396869cd964c8bbaa0aa694dd6afc03a60acb33ba043e0031f6",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "CRAH unit",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      0.85
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "VERTIV / LIEBERT",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.56,
+      0.328,
+      0.702,
+      0.347
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "CW114",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.592,
+      0.398,
+      0.633,
+      0.411
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": {
+    "value": "2412-CW-60417",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.583,
+      0.421,
+      0.685,
+      0.434
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "attributes": [
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.558,
+       0.443,
+       0.585,
+       0.456
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "PH",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.592,
+       0.443,
+       0.615,
+       0.456
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "HZ",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.621,
+       0.443,
+       0.645,
+       0.456
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "amps",
+     "value": "31.0",
+     "unit": "FLA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.675,
+       0.443,
+       0.705,
+       0.456
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": {
+    "value": "DAMAGED",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.38,
+      0.593,
+      0.488,
+      0.615
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.0,
+     0.0,
+     1.0,
+     0.85
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "L1-DOCK-120",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.652,
+     0.055,
+     0.763,
+     0.082
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "LOADING DOCK",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.652,
+     0.088,
+     0.725,
+     0.103
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV / LIEBERT",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.56,
+     0.328,
+     0.702,
+     0.347
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EQUIPMENT TAG",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.559,
+     0.354,
+     0.615,
+     0.365
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-102-02",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.63,
+     0.348,
+     0.769,
+     0.378
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "MODEL CW114",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.558,
+     0.398,
+     0.633,
+     0.411
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DOWNFLOW",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.638,
+     0.398,
+     0.695,
+     0.411
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "S/N 2412-CW-60417",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.558,
+     0.421,
+     0.685,
+     0.434
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "460V 3PH 60HZ FLA 31.0",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.558,
+     0.443,
+     0.705,
+     0.456
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DAMAGED",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.38,
+     0.593,
+     0.488,
+     0.615
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "HOLD - DO NOT SET",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.38,
+     0.62,
+     0.488,
+     0.635
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "OS&D 0412",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.402,
+     0.64,
+     0.465,
+     0.655
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 1622,
+ "latency_ms": 5260,
+ "test_fixture": false
+}

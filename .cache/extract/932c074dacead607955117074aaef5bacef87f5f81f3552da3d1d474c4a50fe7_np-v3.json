@@ -1,0 +1,338 @@
+{
+ "kind": "nameplate",
+ "prompt_version": "np-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "932c074dacead607955117074aaef5bacef87f5f81f3552da3d1d474c4a50fe7",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": {
+    "value": "CATERPILLAR",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.248,
+      0.448,
+      0.396,
+      0.469
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "3516C",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.312,
+      0.544,
+      0.375,
+      0.563
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": {
+    "value": "LKB01274",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.322,
+      0.574,
+      0.398,
+      0.593
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "attributes": [
+    {
+     "name": "standby",
+     "value": "2500",
+     "unit": "ekw",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.248,
+       0.604,
+       0.375,
+       0.625
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "prime",
+     "value": "2250",
+     "unit": "ekw",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.448,
+       0.604,
+       0.586,
+       0.625
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.248,
+       0.637,
+       0.345,
+       0.658
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "PH",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.364,
+       0.637,
+       0.403,
+       0.658
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.424,
+       0.637,
+       0.473,
+       0.658
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "rpm",
+     "value": "1800",
+     "unit": "RPM",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.491,
+       0.637,
+       0.57,
+       0.658
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.222,
+     0.427,
+     0.608,
+     0.686
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "CATERPILLAR",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.248,
+     0.448,
+     0.396,
+     0.469
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EQUIPMENT TAG",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.248,
+     0.483,
+     0.325,
+     0.495
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "GEN-01",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.348,
+     0.477,
+     0.445,
+     0.519
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "MODEL 3516C",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.248,
+     0.544,
+     0.375,
+     0.563
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "GEN SET",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.403,
+     0.544,
+     0.46,
+     0.563
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SERIAL LKB01274",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.248,
+     0.574,
+     0.398,
+     0.593
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "2500 ekw STANDBY / 2250 ekw PRIME",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.248,
+     0.604,
+     0.586,
+     0.625
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "480Y/277 V 3 PH 60 Hz 1800 RPM",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.248,
+     0.637,
+     0.57,
+     0.658
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1355,
+ "output_tokens": 1219,
+ "latency_ms": 5076,
+ "test_fixture": false
+}

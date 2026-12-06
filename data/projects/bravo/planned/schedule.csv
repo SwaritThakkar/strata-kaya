@@ -1,0 +1,13 @@
+activity_id,name,room_id,start,finish,predecessors,status
+ACT-100,Chiller hall housekeeping pads and inertia bases,CUP-B1-104,2027-03-15,2027-04-09,,complete
+ACT-110,Set CHLR-B1-01,CUP-B1-104,2027-05-04,2027-05-06,ACT-100,in_progress
+ACT-120,Set CHLR-B1-02,CUP-B1-104,2027-05-05,2027-05-07,ACT-100,complete
+ACT-200,Pump room ready,CUP-B1-106,2027-03-15,2027-04-02,,complete
+ACT-210,Set chilled water pumps PMP-B1-01..04,CUP-B1-106,2027-05-10,2027-05-14,ACT-200,in_progress
+ACT-300,"Generator room ready (exhaust, fuel piping)",CUP-L1-112,2027-03-01,2027-04-23,,complete
+ACT-310,Set EPG-L1-01 / EPG-L1-02,CUP-L1-112,2027-05-05,2027-05-12,ACT-300,in_progress
+ACT-400,Essential electrical room ready,CUP-L1-114,2027-03-01,2027-04-16,,complete
+ACT-410,Set transfer switches,CUP-L1-114,2027-05-06,2027-05-13,ACT-400,in_progress
+ACT-500,Roof curbs north platform,CUP-R1-201,2027-04-05,2027-04-30,,complete
+ACT-501,Roof curbs south platform (future AHU-R1-04/05),CUP-R1-202,2027-04-05,2027-04-30,,complete
+ACT-510,Crane-set AHU-R1-01..03 on north platform,CUP-R1-201,2027-05-12,2027-05-12,ACT-500,not_started

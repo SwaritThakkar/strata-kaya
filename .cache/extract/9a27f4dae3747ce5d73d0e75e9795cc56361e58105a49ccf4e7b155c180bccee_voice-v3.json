@@ -1,0 +1,162 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "9a27f4dae3747ce5d73d0e75e9795cc56361e58105a49ccf4e7b155c180bccee",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 1.5,
+   "text": "Morning, Friday.",
+   "speaker_role": null,
+   "confidence": 0.0
+  },
+  {
+   "t_start": 1.5,
+   "t_end": 6.5,
+   "text": "On the Dingley bid 102-02, we're keeping it.",
+   "speaker_role": null,
+   "confidence": 0.0
+  },
+  {
+   "t_start": 6.5,
+   "t_end": 12.5,
+   "text": "Votive's sending a new side panel, we swap it on site and we set it in hall 102 on Monday.",
+   "speaker_role": null,
+   "confidence": 0.0
+  },
+  {
+   "t_start": 12.5,
+   "t_end": 16.0,
+   "text": "Not shipping it back, that's six weeks we don't have.",
+   "speaker_role": null,
+   "confidence": 0.0
+  }
+ ],
+ "decisions": [
+  {
+   "action": "other",
+   "quote": "we're keeping it",
+   "subject_mentions": [
+    "Dingley bid 102-02"
+   ],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 2.5,
+    "t_end": 6.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "action": "other",
+   "quote": "we swap it on site",
+   "subject_mentions": [
+    "side panel"
+   ],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.9,
+   "loc": {
+    "bbox": null,
+    "t_start": 8.5,
+    "t_end": 10.0,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "action": "move",
+   "quote": "we set it in hall 102 on Monday",
+   "subject_mentions": [
+    "side panel"
+   ],
+   "to_location": "hall 102",
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 10.0,
+    "t_end": 12.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "action": "cancel",
+   "quote": "Not shipping it back",
+   "subject_mentions": [
+    "side panel"
+   ],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 12.5,
+    "t_end": 13.5,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "Dingley bid 102-02",
+   "kind": "equipment",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": null,
+    "t_start": 2.5,
+    "t_end": 5.0,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "side panel",
+   "kind": "equipment",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": null,
+    "t_start": 8.0,
+    "t_end": 9.0,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "hall 102",
+   "kind": "location",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 11.0,
+    "t_end": 12.0,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 16.0,
+ "warnings": [],
+ "input_tokens": 719,
+ "output_tokens": 783,
+ "latency_ms": 3485,
+ "test_fixture": false
+}

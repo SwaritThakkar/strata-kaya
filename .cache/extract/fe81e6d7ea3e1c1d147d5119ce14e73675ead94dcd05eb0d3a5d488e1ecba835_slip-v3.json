@@ -1,0 +1,682 @@
+{
+ "kind": "slip",
+ "prompt_version": "slip-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "fe81e6d7ea3e1c1d147d5119ce14e73675ead94dcd05eb0d3a5d488e1ecba835",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.265,
+      0.435,
+      0.274,
+      0.449
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.265,
+     0.435,
+     0.605,
+     0.449
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "VERTIV CORPORATION",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.256,
+     0.082,
+     0.492,
+     0.115
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipping / Distribution",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.256,
+     0.127,
+     0.365,
+     0.145
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "STRAIGHT BILL OF LADING",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.558,
+     0.082,
+     0.791,
+     0.125
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DOCUMENT NO.",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.255,
+     0.188,
+     0.345,
+     0.203
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "BOL 0088412976",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.255,
+     0.203,
+     0.37,
+     0.225
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CUSTOMER PO",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.531,
+     0.188,
+     0.625,
+     0.203
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PO-30119",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.531,
+     0.203,
+     0.605,
+     0.225
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP DATE",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.255,
+     0.235,
+     0.315,
+     0.25
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "03/02/2027",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.255,
+     0.25,
+     0.34,
+     0.27
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CARRIER",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.531,
+     0.235,
+     0.585,
+     0.25
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Old Dominion Freight Li",
+   "role": "other",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.531,
+     0.25,
+     0.745,
+     0.275
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP TO",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.255,
+     0.29,
+     0.305,
+     0.305
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PROJECT ALPHA JOBSITE",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.255,
+     0.305,
+     0.425,
+     0.325
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4100 Meridian Tech Parkway, Ashgrove Station, VA 20199",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.255,
+     0.325,
+     0.611,
+     0.345
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DELIVER TO: GATE 1 - CALL SUPT ON ARRIVAL",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.255,
+     0.345,
+     0.565,
+     0.365
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "LN",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.26,
+     0.395,
+     0.275,
+     0.41
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DESCRIPTION",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.295,
+     0.395,
+     0.385,
+     0.41
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ORDERED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.655,
+     0.37,
+     0.721,
+     0.385
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIPPED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.738,
+     0.37,
+     0.795,
+     0.385
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.435,
+     0.274,
+     0.449
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Liebert CW CW114 chilled water unit, downflow, crated",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.295,
+     0.425,
+     0.605,
+     0.445
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "6",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.665,
+     0.42,
+     0.675,
+     0.435
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "6",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.75,
+     0.42,
+     0.76,
+     0.435
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TOTAL PIECES SHIPPED: 6",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.585,
+     0.465,
+     0.76,
+     0.485
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipper certifies the above-named materials are properly classified, packaged and marked.",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.255,
+     0.515,
+     0.666,
+     0.535
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED BY (CONSIGNEE) / EXCEPTIONS",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.26,
+     0.78,
+     0.501,
+     0.795
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED 5 - ONE SHORT, 5 crates on truck",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.275,
+     0.815,
+     0.765,
+     0.845
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "gate-1 03/02",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.285,
+     0.88,
+     0.39,
+     0.9
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.57,
+     0.885,
+     0.735,
+     0.935
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PROJECT ALPHA GATE 1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.57,
+     0.93,
+     0.73,
+     0.96
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SIGNATURE / DATE",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.26,
+     0.935,
+     0.355,
+     0.945
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": {
+  "po_number": {
+   "value": "PO-30119",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.531,
+     0.203,
+     0.605,
+     0.225
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "delivery_id": {
+   "value": "0088412976",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.288,
+     0.203,
+     0.37,
+     0.225
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "vendor": {
+   "value": "Vertiv Corporation",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.256,
+     0.082,
+     0.492,
+     0.115
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "date": {
+   "value": "03/02/2027",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.255,
+     0.25,
+     0.34,
+     0.27
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "signature_present": {
+   "value": "no",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "notes": {
+   "value": "RECEIVED 5 - ONE SHORT, 5 crates on truck",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.275,
+     0.815,
+     0.765,
+     0.845
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ },
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1411,
+ "output_tokens": 2238,
+ "latency_ms": 5779,
+ "test_fixture": false
+}

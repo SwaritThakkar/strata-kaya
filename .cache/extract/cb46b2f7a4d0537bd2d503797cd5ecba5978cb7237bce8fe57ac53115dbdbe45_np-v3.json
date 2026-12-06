@@ -1,0 +1,337 @@
+{
+ "kind": "nameplate",
+ "prompt_version": "np-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "cb46b2f7a4d0537bd2d503797cd5ecba5978cb7237bce8fe57ac53115dbdbe45",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": {
+    "value": "TRANE",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.311,
+      0.361,
+      0.405,
+      0.384
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "CVHF",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.409,
+      0.449,
+      0.458,
+      0.467
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": {
+    "value": "L27C01452",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.365,
+      0.527,
+      0.466,
+      0.543
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "attributes": [
+    {
+     "name": "tonnage",
+     "value": "1000",
+     "unit": "TONS",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.329,
+       0.477,
+       0.397,
+       0.492
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "refrigerant",
+     "value": "R-514A",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.412,
+       0.477,
+       0.459,
+       0.492
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "4160",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.332,
+       0.502,
+       0.365,
+       0.517
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "PH",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.375,
+       0.502,
+       0.405,
+       0.517
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "HZ",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.417,
+       0.502,
+       0.459,
+       0.517
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.289,
+     0.339,
+     0.607,
+     0.556
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "TRANE",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.311,
+     0.361,
+     0.405,
+     0.384
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EQUIPMENT TAG",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.315,
+     0.396,
+     0.391,
+     0.407
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CH-4B",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.405,
+     0.389,
+     0.476,
+     0.427
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CENTRAVAC",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.329,
+     0.449,
+     0.402,
+     0.467
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CVHF",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.409,
+     0.449,
+     0.458,
+     0.467
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1000 TONS",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.329,
+     0.477,
+     0.397,
+     0.492
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "R-514A",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.412,
+     0.477,
+     0.459,
+     0.492
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4160 V 3 PH 60 HZ",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.332,
+     0.502,
+     0.459,
+     0.517
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "S/N L27C01452",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.336,
+     0.527,
+     0.466,
+     0.543
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1355,
+ "output_tokens": 1179,
+ "latency_ms": 5793,
+ "test_fixture": false
+}

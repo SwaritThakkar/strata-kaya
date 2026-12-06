@@ -1,0 +1,1 @@
+{"calls": [{"name": "verify_location", "args": {"room_id": "eq:TX-2"}, "sig": "ErcBCrQBAVjVB3tZw4N4tN1YWfosGn/OrvgKRe/Nsyab2d2STx9A1WcPAW/utErW8CfZxJsykuJhilHwdWNcTU/vDh85FuOZtj2EMLeZ2r8w66daO3MtmdcajbkZXSUP+WF2mFjb/yjq0w458i3maQmVOYeYN3ny23XAdCLBJaM60f9xm0nB0pX8Yl5Hgg2hCIHy8jQmgKJLJnfuw/mecbVp7som+zEKrumeC1uHchwtDhCt9/slORdJ"}], "text": null, "usage": [2752, 22]}

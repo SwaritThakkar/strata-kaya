@@ -1,0 +1,344 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "412be9a910af889c4fb49e73f05bad9adef5e4684c66abe9e8aed2b226ab95e6",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "pad-mount transformer",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.165,
+      0.135,
+      0.935,
+      0.95
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "EATON",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.255,
+      0.435,
+      0.31,
+      0.455
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "COOPER POWER SERIES",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.245,
+      0.515,
+      0.455,
+      0.53
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": {
+    "value": "SER62112544751",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.855,
+      0.495,
+      0.905,
+      0.515
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "3000",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.245,
+       0.535,
+       0.285,
+       0.55
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "13800",
+     "unit": "DELTA",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.245,
+       0.555,
+       0.345,
+       0.57
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277",
+     "unit": null,
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.35,
+       0.555,
+       0.425,
+       0.57
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "impedance",
+     "value": "5.75",
+     "unit": "%",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.245,
+       0.575,
+       0.305,
+       0.59
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "staged",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.165,
+     0.135,
+     0.935,
+     0.95
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "LAYDOWN A",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.02,
+     0.025,
+     0.125,
+     0.05
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SITE-LAYDOWN-A",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.02,
+     0.055,
+     0.115,
+     0.075
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EATON",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.255,
+     0.435,
+     0.31,
+     0.455
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TX-1",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.325,
+     0.46,
+     0.375,
+     0.49
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "37 KVA",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.865,
+     0.31,
+     0.915,
+     0.335
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "12.47/7.2",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.86,
+     0.35,
+     0.915,
+     0.375
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "240/120",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.86,
+     0.39,
+     0.91,
+     0.415
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "42-204",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.86,
+     0.43,
+     0.91,
+     0.455
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "WARNING NOTICE",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.73,
+     0.585,
+     0.805,
+     0.62
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 1324,
+ "latency_ms": 4805,
+ "test_fixture": false
+}

@@ -1,0 +1,250 @@
+{
+ "kind": "nameplate",
+ "prompt_version": "np-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "0b38ae2468070a774a896b2cf71403dd960275c2af00eb87b8cb60da002a8d04",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": {
+    "value": "ASCO",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.148,
+      0.165,
+      0.197,
+      0.181
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "7000 SERIES BYPASS-ISOLATION",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.148,
+      0.246,
+      0.376,
+      0.268
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": {
+    "value": "1187734-002",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.204,
+      0.301,
+      0.296,
+      0.318
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "attributes": [
+    {
+     "name": "amps",
+     "value": "3000",
+     "unit": "A",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.147,
+       0.276,
+       0.195,
+       0.293
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "4",
+     "unit": "POLE",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.216,
+       0.276,
+       0.266,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.279,
+       0.274,
+       0.318,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.125,
+     0.144,
+     0.438,
+     0.333
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.99
+  }
+ ],
+ "texts": [
+  {
+   "text": "ASCO",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.148,
+     0.165,
+     0.197,
+     0.181
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EQUIPMENT TAG",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.151,
+     0.201,
+     0.218,
+     0.212
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ATS-1",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.242,
+     0.196,
+     0.307,
+     0.226
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "7000 SERIES BYPASS-ISOLATION",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.148,
+     0.246,
+     0.376,
+     0.268
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "3000 A 4 POLE 480 V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.147,
+     0.274,
+     0.318,
+     0.293
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SERIAL 1187734-002",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.147,
+     0.301,
+     0.296,
+     0.318
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1355,
+ "output_tokens": 873,
+ "latency_ms": 5376,
+ "test_fixture": false
+}

@@ -1,0 +1,198 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "567349f2072da73673c15bb6e7d116bfeaf619cfd0e64931f8f592b24670adf1",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "Automatic Transfer Switch",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.265,
+      0.0,
+      0.775,
+      0.998
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "ATS-CR-1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.545,
+      0.065,
+      0.715,
+      0.125
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [
+    {
+     "name": "amps",
+     "value": "800",
+     "unit": "A",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.685,
+       0.135,
+       0.715,
+       0.155
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.265,
+      0.0,
+      0.775,
+      0.998
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.0,
+     0.775,
+     0.998
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "A CAUTION",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.275,
+     0.035,
+     0.365,
+     0.065
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ATS-CR-1",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.545,
+     0.065,
+     0.715,
+     0.125
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CRITICAL BRANCH 800A",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.515,
+     0.135,
+     0.715,
+     0.155
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Onan",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.645,
+     0.355,
+     0.675,
+     0.365
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "A DANGER",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.625,
+     0.585,
+     0.715,
+     0.605
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 615,
+ "latency_ms": 3184,
+ "test_fixture": false
+}

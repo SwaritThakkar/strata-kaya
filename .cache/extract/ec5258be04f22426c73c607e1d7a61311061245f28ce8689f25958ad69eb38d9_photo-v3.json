@@ -1,0 +1,1284 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "ec5258be04f22426c73c607e1d7a61311061245f28ce8689f25958ad69eb38d9",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.1,
+      0.795,
+      0.325,
+      0.995
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.155,
+      0.69,
+      0.375,
+      0.875
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.215,
+      0.57,
+      0.425,
+      0.745
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.265,
+      0.47,
+      0.46,
+      0.625
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.31,
+      0.385,
+      0.485,
+      0.535
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.345,
+      0.315,
+      0.505,
+      0.45
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.375,
+      0.255,
+      0.52,
+      0.38
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.405,
+      0.205,
+      0.535,
+      0.32
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.43,
+      0.16,
+      0.545,
+      0.27
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.455,
+      0.125,
+      0.555,
+      0.23
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.48,
+      0.095,
+      0.565,
+      0.195
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.5,
+      0.07,
+      0.575,
+      0.165
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.52,
+      0.05,
+      0.585,
+      0.14
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.54,
+      0.035,
+      0.595,
+      0.12
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.56,
+      0.02,
+      0.605,
+      0.1
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.58,
+      0.01,
+      0.615,
+      0.085
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.6,
+      0.0,
+      0.625,
+      0.075
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.62,
+      0.0,
+      0.635,
+      0.065
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.64,
+      0.0,
+      0.65,
+      0.055
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.66,
+      0.0,
+      0.665,
+      0.045
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.695,
+      0.0,
+      0.7,
+      0.03
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.71,
+      0.0,
+      0.72,
+      0.025
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.725,
+      0.0,
+      0.74,
+      0.02
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.74,
+      0.0,
+      0.76,
+      0.015
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.755,
+      0.0,
+      0.78,
+      0.01
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.77,
+      0.0,
+      0.8,
+      0.005
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 15.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.4,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 2428,
+ "latency_ms": 7115,
+ "test_fixture": false
+}

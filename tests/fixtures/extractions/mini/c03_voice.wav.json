@@ -1,0 +1,7 @@
+{"segments": [{"t_start": 0.0, "t_end": 1.4, "text": "Superintendent here.", "speaker_role": "superintendent", "confidence": 0.9},
+              {"t_start": 1.4, "t_end": 8.1, "text": "We agreed on the walk: move C H four B to three oh one instead of four oh one, the level four pads are not ready.", "speaker_role": "superintendent", "confidence": 0.9}],
+ "decisions": [{"action": "move", "quote": "move C H four B to three oh one instead of four oh one", "subject_mentions": ["CH-4B"],
+                "to_location": "three oh one", "from_location": "four oh one", "override_words": ["instead"],
+                "speaker_role": "superintendent", "confidence": 0.9, "loc": {"t_start": 2.6, "t_end": 6.2}}],
+ "mentions": [{"text": "CH-4B", "kind": "equipment", "confidence": 0.9, "loc": {"t_start": 2.9, "t_end": 3.8}}],
+ "duration_s": 8.18}

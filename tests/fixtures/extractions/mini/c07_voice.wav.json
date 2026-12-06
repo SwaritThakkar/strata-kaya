@@ -1,0 +1,4 @@
+{"segments": [{"t_start": 0.0, "t_end": 3.3, "text": "Project engineer. Put the big Trane unit in four oh one.", "speaker_role": "project_engineer", "confidence": 0.9}],
+ "decisions": [{"action": "move", "quote": "Put the big Trane unit in four oh one", "subject_mentions": ["the big Trane unit"],
+                "to_location": "four oh one", "speaker_role": "project_engineer", "confidence": 0.85, "loc": {"t_start": 1.1, "t_end": 3.3}}],
+ "duration_s": 3.36}

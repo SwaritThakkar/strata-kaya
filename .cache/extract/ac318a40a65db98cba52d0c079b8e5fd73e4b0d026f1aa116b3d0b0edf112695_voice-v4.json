@@ -1,0 +1,72 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "ac318a40a65db98cba52d0c079b8e5fd73e4b0d026f1aa116b3d0b0edf112695",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 2.5,
+   "text": "We just moved PDU to A2B3.",
+   "speaker_role": null,
+   "confidence": 0.95
+  }
+ ],
+ "decisions": [
+  {
+   "action": "move",
+   "quote": "We just moved PDU to A2B3.",
+   "subject_mentions": [
+    "PDU"
+   ],
+   "to_location": "A2B3",
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.0,
+    "t_end": 2.5,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "PDU",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.0,
+    "t_end": 2.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "A2B3",
+   "kind": "location",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.0,
+    "t_end": 2.5,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 2.5,
+ "warnings": [],
+ "input_tokens": 370,
+ "output_tokens": 312,
+ "latency_ms": 3003,
+ "test_fixture": false
+}

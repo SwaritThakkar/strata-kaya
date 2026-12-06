@@ -1,0 +1,5 @@
+submittal_id,tag,rev,status,date,attributes_json
+SUB-101,CH-3A,1,approved,2026-12-10,"{""tonnage"": 400}"
+SUB-102,CH-4B,1,approved,2026-12-12,"{""tonnage"": 500}"
+SUB-103,XFMR-2,0,revise_resubmit,2026-12-15,"{""kva"": 2500}"
+SUB-104,PNL-L3,1,approved,2026-12-01,"{""amps"": 225}"

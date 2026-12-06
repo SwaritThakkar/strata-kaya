@@ -1,0 +1,394 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "c58b169249ee736658b85c601fac60c3ea8a1c1af3cc89f05396f2921ef44e82",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "Power Distribution Unit",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.22,
+      0.0,
+      0.875,
+      1.0
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 55.0,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "LIEBERT",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.423,
+      0.135,
+      0.535,
+      0.163
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 55.0,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "PPC",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.542,
+      0.135,
+      0.585,
+      0.163
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 55.0,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "500",
+     "unit": "kVA",
+     "confidence": 0.98,
+     "loc": {
+      "bbox": [
+       0.592,
+       0.135,
+       0.635,
+       0.163
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 55.0,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 55.0,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.22,
+     0.0,
+     0.875,
+     1.0
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "PDU-2B",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.455,
+     0.045,
+     0.585,
+     0.105
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "LIEBERT PPC 500kVA",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.423,
+     0.135,
+     0.635,
+     0.163
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "XFMR OVERTEMP",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.462,
+     0.21,
+     0.515,
+     0.242
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "ALARM",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.702,
+     0.11,
+     0.74,
+     0.13
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "JT PACKARD",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.162,
+     0.455,
+     0.25,
+     0.475
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "Emergency Service",
+   "role": "signage",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.148,
+     0.535,
+     0.29,
+     0.585
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "Monday-Friday (7am-7pm CST)",
+   "role": "signage",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.148,
+     0.598,
+     0.268,
+     0.622
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "800/972-9778 dial '5'",
+   "role": "signage",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.15,
+     0.628,
+     0.242,
+     0.648
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "After Hours",
+   "role": "signage",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.15,
+     0.685,
+     0.205,
+     0.705
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "800/972-9778 ext. 4911",
+   "role": "signage",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.15,
+     0.718,
+     0.255,
+     0.738
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "System ID 535245",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.158,
+     0.918,
+     0.308,
+     0.962
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "AC VOLTS",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.588,
+     0.552,
+     0.64,
+     0.572
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "AC AMPS",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.588,
+     0.675,
+     0.635,
+     0.692
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "POWER",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.61,
+     0.782,
+     0.648,
+     0.8
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "FREQ",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.59,
+     0.865,
+     0.612,
+     0.882
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  },
+  {
+   "text": "KVA",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.628,
+     0.852,
+     0.645,
+     0.868
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 55.0,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 1390,
+ "latency_ms": 9075,
+ "test_fixture": false
+}

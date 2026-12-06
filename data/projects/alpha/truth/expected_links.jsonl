@@ -1,0 +1,51 @@
+{"capture_id":"cap_001","mention":"CH-4B","entity_tag":"CH-4B"}
+{"capture_id":"cap_002","mention":"C H four A","entity_tag":"CH-4A"}
+{"capture_id":"cap_002","mention":"C H four B","entity_tag":"CH-4B"}
+{"capture_id":"cap_002","mention":"four C","entity_tag":"CH-4C"}
+{"capture_id":"cap_003","mention":"SWBD-1A","entity_tag":"SWBD-1A"}
+{"capture_id":"cap_003","mention":"SWBD-1B","entity_tag":"SWBD-1B"}
+{"capture_id":"cap_004","mention":"GEN-01","entity_tag":"GEN-01"}
+{"capture_id":"cap_006","mention":"CRAH-102-02","entity_tag":"CRAH-102-02"}
+{"capture_id":"cap_007","mention":"P D U two B","entity_tag":"PDU-2B"}
+{"capture_id":"cap_007","mention":"the second PDU","entity_tag":"PDU-2B"}
+{"capture_id":"cap_008","mention":"PDU-1A","entity_tag":"PDU-1A"}
+{"capture_id":"cap_008","mention":"PDU-1B","entity_tag":"PDU-1B"}
+{"capture_id":"cap_009","mention":"VFD-CT-3","entity_tag":null}
+{"capture_id":"cap_009","mention":"PO 30188","entity_tag":null}
+{"capture_id":"cap_010","mention":"UPS-2A","entity_tag":"UPS-2A"}
+{"capture_id":"cap_011","mention":"SWGR-MV-1","entity_tag":"SWGR-MV-1"}
+{"capture_id":"cap_012","mention":"ATS-1","entity_tag":"ATS-1"}
+{"capture_id":"cap_014","mention":"UPS-2B","entity_tag":"UPS-2B"}
+{"capture_id":"cap_015","mention":"CH-4B","entity_tag":"CH-4B"}
+{"capture_id":"cap_016","mention":"the big Trane unit","entity_tag":"CH-4B"}
+{"capture_id":"cap_016","mention":"four B","entity_tag":"CH-4B"}
+{"capture_id":"cap_016","mention":"the second PDU by the column","entity_tag":"PDU-2B"}
+{"capture_id":"cap_016","mention":"two B","entity_tag":"PDU-2B"}
+{"capture_id":"cap_016","mention":"the dented CRAH","entity_tag":"CRAH-102-02"}
+{"capture_id":"cap_016","mention":"one oh two dash oh two","entity_tag":"CRAH-102-02"}
+{"capture_id":"cap_018","mention":"one oh two dash oh two","entity_tag":"CRAH-102-02"}
+{"capture_id":"cap_018","mention":"the dinged Liebert","entity_tag":"CRAH-102-02"}
+{"capture_id":"cap_019","mention":"TX-1","entity_tag":"TX-1"}
+{"capture_id":"cap_020","mention":"SWBD-1B","entity_tag":"SWBD-1B"}
+{"capture_id":"cap_021","mention":"SWBD-1A","entity_tag":"SWBD-1A"}
+{"capture_id":"cap_022","mention":"GEN-03","entity_tag":"GEN-03"}
+{"capture_id":"cap_023","mention":"GEN-03","entity_tag":"GEN-03"}
+{"capture_id":"cap_024","mention":"TX-2","entity_tag":"TX-2"}
+{"capture_id":"cap_025","mention":"CH-48","entity_tag":"CH-4B"}
+{"capture_id":"cap_026","mention":"P-CHW-1","entity_tag":"P-CHW-1"}
+{"capture_id":"cap_027","mention":"PDU-2A","entity_tag":"PDU-2A"}
+{"capture_id":"cap_027","mention":"PDU-2B","entity_tag":"PDU-2B"}
+{"capture_id":"cap_029","mention":"CRAH-101-03","entity_tag":"CRAH-101-03"}
+{"capture_id":"cap_030","mention":"GEN-03","entity_tag":"GEN-03"}
+{"capture_id":"cap_030","mention":"TX-1","entity_tag":"TX-1"}
+{"capture_id":"cap_030","mention":"switchboard one A","entity_tag":"SWBD-1A"}
+{"capture_id":"cap_030","mention":"PDU two B","entity_tag":"PDU-2B"}
+{"capture_id":"cap_030","mention":"CRAH one oh one dash oh three","entity_tag":"CRAH-101-03"}
+{"capture_id":"cap_031","mention":"CH-4A","entity_tag":"CH-4A"}
+{"capture_id":"cap_032","mention":"CH-4B","entity_tag":"CH-4B"}
+{"capture_id":"cap_032","mention":"PDU-2B","entity_tag":"PDU-2B"}
+{"capture_id":"cap_032","mention":"CRAH-102-02","entity_tag":"CRAH-102-02"}
+{"capture_id":"cap_032","mention":"GEN-03","entity_tag":"GEN-03"}
+{"capture_id":"cap_033","mention":"UPS-2B","entity_tag":"UPS-2B"}
+{"capture_id":"cap_034","mention":"UPS-2B","entity_tag":"UPS-2B"}
+{"capture_id":"cap_035","mention":"CH-4B","entity_tag":"CH-4B"}

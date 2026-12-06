@@ -1,0 +1,40 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "ee219a359d67a67a0db4c57a41149311d5bfb2098923a7a6874d0c5560d13f0b",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 2.5,
+   "text": "What was decided about CH4B?",
+   "speaker_role": null,
+   "confidence": 0.98
+  }
+ ],
+ "decisions": [],
+ "mentions": [
+  {
+   "text": "CH4B",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.5,
+    "t_end": 2.2,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 2.5,
+ "warnings": [],
+ "input_tokens": 366,
+ "output_tokens": 152,
+ "latency_ms": 2661,
+ "test_fixture": false
+}

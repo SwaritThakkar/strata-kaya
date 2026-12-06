@@ -1,0 +1,743 @@
+{
+ "kind": "slip",
+ "prompt_version": "slip-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "cb1efa285e47458accd6d429db02e9597d588e1d382f125eda636745c9281571",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.238,
+      0.388,
+      0.248,
+      0.408
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.273,
+     0.375,
+     0.583,
+     0.402
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "2",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.239,
+      0.44,
+      0.248,
+      0.458
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.273,
+     0.415,
+     0.57,
+     0.442
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "EATON CORPORATION",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.229,
+     0.02,
+     0.437,
+     0.042
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipping / Distribution",
+   "role": "other",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.229,
+     0.053,
+     0.349,
+     0.069
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PACKING LIST",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.651,
+     0.053,
+     0.75,
+     0.075
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DOCUMENT NO.",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.23,
+     0.113,
+     0.325,
+     0.127
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PL-7736988",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.23,
+     0.133,
+     0.317,
+     0.152
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CUSTOMER PO",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.509,
+     0.113,
+     0.591,
+     0.127
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PO-30125",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.509,
+     0.133,
+     0.573,
+     0.152
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP DATE",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.23,
+     0.163,
+     0.293,
+     0.177
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "03/04/2027",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.23,
+     0.183,
+     0.316,
+     0.202
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CARRIER",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.509,
+     0.163,
+     0.563,
+     0.177
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Estes Express",
+   "role": "other",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.509,
+     0.183,
+     0.606,
+     0.202
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP TO",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.23,
+     0.225,
+     0.285,
+     0.239
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PROJECT ALPHA JOBSITE",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.23,
+     0.245,
+     0.403,
+     0.264
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4100 Meridian Tech Parkway, Ashgrove Station, VA 20199",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.229,
+     0.271,
+     0.585,
+     0.29
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DELIVER TO: GATE 1 - CALL SUPT ON ARRIVAL",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.229,
+     0.296,
+     0.536,
+     0.315
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "LN",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.233,
+     0.353,
+     0.25,
+     0.365
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DESCRIPTION",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.273,
+     0.343,
+     0.358,
+     0.36
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ORDERED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.628,
+     0.323,
+     0.685,
+     0.337
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIPPED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.699,
+     0.32,
+     0.746,
+     0.334
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Pow-R-Way III feeder busway 2000A Cu 10FT straight",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.273,
+     0.375,
+     0.583,
+     0.402
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "24",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.635,
+     0.375,
+     0.651,
+     0.394
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "26",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.712,
+     0.375,
+     0.728,
+     0.394
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Pow-R-Way III flanged end, switchboard connection",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.273,
+     0.415,
+     0.57,
+     0.442
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "2",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.638,
+     0.415,
+     0.647,
+     0.434
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "2",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.715,
+     0.415,
+     0.724,
+     0.434
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TOTAL PIECES SHIPPED: 28",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.545,
+     0.463,
+     0.725,
+     0.482
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipper certifies the above-named materials are properly classified, packaged and marked.",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.231,
+     0.513,
+     0.644,
+     0.565
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED BY (CONSIGNEE) / EXCEPTIONS",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.241,
+     0.775,
+     0.501,
+     0.822
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "counted 26 straight lengths",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.256,
+     0.805,
+     0.557,
+     0.865
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "gate-1 03/04",
+   "role": "other",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.271,
+     0.913,
+     0.391,
+     0.948
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.568,
+     0.875,
+     0.721,
+     0.913
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PROJECT ALPHA GATE 1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.568,
+     0.915,
+     0.721,
+     0.933
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SIGNATURE / DATE",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.231,
+     0.985,
+     0.338,
+     1.0
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": {
+  "po_number": {
+   "value": "PO-30125",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.509,
+     0.133,
+     0.573,
+     0.152
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "delivery_id": {
+   "value": "PL-7736988",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.23,
+     0.133,
+     0.317,
+     0.152
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "vendor": null,
+  "date": {
+   "value": "03/04/2027",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.23,
+     0.183,
+     0.316,
+     0.202
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "signature_present": {
+   "value": "no",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "notes": {
+   "value": "counted 26 straight lengths",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.256,
+     0.805,
+     0.557,
+     0.865
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ },
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1411,
+ "output_tokens": 2650,
+ "latency_ms": 6745,
+ "test_fixture": false
+}

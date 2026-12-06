@@ -1,0 +1,86 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "3b059689437aff20f0a5fc8dc8fdff5f08100091845a009fe817d58fbaf237ae",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 2.8,
+   "text": "Thursday, 10 to 8.",
+   "speaker_role": null,
+   "confidence": 0.9
+  },
+  {
+   "t_start": 2.8,
+   "t_end": 8.8,
+   "text": "One of the Cummins transfer switches in the essential electrical room is chattering on the weekly test.",
+   "speaker_role": null,
+   "confidence": 0.9
+  },
+  {
+   "t_start": 8.8,
+   "t_end": 15.2,
+   "text": "I did not get the tag number, sorry. Can someone from Cummins look at it before the afternoon test?",
+   "speaker_role": null,
+   "confidence": 0.9
+  }
+ ],
+ "decisions": [
+  {
+   "action": "other",
+   "quote": "Can someone from Cummins look at it before the afternoon test?",
+   "subject_mentions": [
+    "Cummins transfer switches"
+   ],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.9,
+   "loc": {
+    "bbox": null,
+    "t_start": 11.8,
+    "t_end": 15.2,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "Cummins transfer switches",
+   "kind": "equipment",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": null,
+    "t_start": 3.2,
+    "t_end": 4.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "essential electrical room",
+   "kind": "location",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": null,
+    "t_start": 5.3,
+    "t_end": 6.7,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 15.2,
+ "warnings": [],
+ "input_tokens": 707,
+ "output_tokens": 432,
+ "latency_ms": 3760,
+ "test_fixture": false
+}

@@ -1,0 +1,271 @@
+{
+ "kind": "nameplate",
+ "prompt_version": "np-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "8420e3620d570b8f465022c711b6b47e48389aa0e96a9b6568282ef29fd9a60a",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": {
+    "value": "EATON",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.265,
+      0.271,
+      0.332,
+      0.295
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "POW-R-LINE XPERT SWITCHBOARD",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.279,
+      0.357,
+      0.491,
+      0.371
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "amps",
+     "value": "4000",
+     "unit": "A",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.282,
+       0.382,
+       0.335,
+       0.395
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.343,
+       0.382,
+       0.415,
+       0.395
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "PH",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.43,
+       0.382,
+       0.45,
+       0.395
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "wires",
+     "value": "4",
+     "unit": "W",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.456,
+       0.382,
+       0.476,
+       0.395
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "sccr",
+     "value": "100",
+     "unit": "kA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.286,
+       0.406,
+       0.325,
+       0.419
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.238,
+     0.241,
+     0.553,
+     0.431
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.98
+  }
+ ],
+ "texts": [
+  {
+   "text": "EATON",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.271,
+     0.332,
+     0.295
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EQUIPMENT TAG",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.266,
+     0.305,
+     0.345,
+     0.318
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SWBD-1A",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.36,
+     0.297,
+     0.465,
+     0.332
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "POW-R-LINE XPERT SWITCHBOARD",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.279,
+     0.357,
+     0.491,
+     0.371
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4000 A 480Y/277 V 3PH 4W",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.282,
+     0.382,
+     0.476,
+     0.395
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SCCR 100 kA",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.286,
+     0.406,
+     0.368,
+     0.419
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1355,
+ "output_tokens": 963,
+ "latency_ms": 6759,
+ "test_fixture": false
+}

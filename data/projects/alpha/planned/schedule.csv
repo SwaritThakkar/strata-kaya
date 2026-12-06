@@ -1,0 +1,34 @@
+activity_id,name,room_id,start,finish,predecessors,status
+A-1000,Generator pads 1-2 pour and cure,SITE-YARD-GEN,2027-02-01,2027-02-12,,complete
+A-1010,Generator pad 3 pour and cure,SITE-YARD-GEN,2027-02-26,2027-03-08,,in_progress
+A-1020,Set GEN-01 and GEN-02 on pads,SITE-YARD-GEN,2027-02-22,2027-03-02,A-1000,in_progress
+A-1030,Set GEN-03 on pad 3,SITE-YARD-GEN,2027-03-09,2027-03-11,A-1010,not_started
+A-1100,Transformer pads TX-1 / TX-2,SITE-YARD-TX,2027-02-01,2027-02-10,,complete
+A-1110,Set TX-1 on pad,SITE-YARD-TX,2027-02-24,2027-02-26,A-1100,complete
+A-1120,Set TX-2 on pad,SITE-YARD-TX,2027-03-04,2027-03-06,A-1100,in_progress
+A-1200,"MV switchgear room 110 ready (walls, epoxy, housekeeping pads)",L1-ELEC-110,2027-02-01,2027-02-17,,complete
+A-1210,Set MV switchgear SWGR-MV-1,L1-ELEC-110,2027-03-01,2027-03-04,A-1200,in_progress
+A-1300,Main electrical room 111 ready,L1-ELEC-111,2027-02-01,2027-02-19,,complete
+A-1310,Set LV switchboards SWBD-1A / SWBD-1B,L1-ELEC-111,2027-03-02,2027-03-06,A-1300,in_progress
+A-1320,Set transfer switches ATS-1 / ATS-2,L1-ELEC-111,2027-02-26,2027-03-03,A-1300,in_progress
+A-1400,Data Hall 101 raised floor and ceiling grid,L1-DH-101,2027-01-18,2027-02-19,,complete
+A-1410,Set CRAH units Data Hall 101,L1-DH-101,2027-03-02,2027-03-05,A-1400,in_progress
+A-1420,Set PDUs Data Hall 101,L1-DH-101,2027-03-02,2027-03-05,A-1400,in_progress
+A-1430,"Install busway BUS-1A, Data Hall 101",L1-DH-101,2027-03-08,2027-03-12,A-1400;A-1420,not_started
+A-1500,Data Hall 102 raised floor and ceiling grid,L1-DH-102,2027-01-25,2027-02-26,,complete
+A-1510,Set CRAH units Data Hall 102,L1-DH-102,2027-03-03,2027-03-09,A-1500,in_progress
+A-1520,Set PDUs Data Hall 102,L1-DH-102,2027-03-08,2027-03-10,A-1500,not_started
+A-1530,"Install busway BUS-1B, Data Hall 102",L1-DH-102,2027-03-11,2027-03-16,A-1500;A-1520,not_started
+A-1600,UPS Room A 201 ready,L2-UPS-201,2027-01-25,2027-02-12,,complete
+A-1601,UPS Room B 202 ready,L2-UPS-202,2027-01-25,2027-02-12,,complete
+A-1602,"Battery rooms 203 / 204 ready (ventilation, fire suppression)",L2-BATT-203,2027-02-15,2027-03-12,,in_progress
+A-1610,Set UPS-2A,L2-UPS-201,2027-03-01,2027-03-03,A-1600,in_progress
+A-1620,Set UPS-2B,L2-UPS-202,2027-03-08,2027-03-10,A-1601,not_started
+A-1630,Set battery cabinet BATT-2A,L2-BATT-203,2027-03-15,2027-03-17,A-1602,not_started
+A-1631,Set battery cabinet BATT-2B,L2-BATT-204,2027-03-15,2027-03-17,A-1602,not_started
+A-1700,"Pump room 301 ready (pads, drains)",L3-MECH-301,2027-01-11,2027-02-05,,complete
+A-1710,Set chilled / condenser water pumps,L3-MECH-301,2027-03-01,2027-03-09,A-1700,in_progress
+A-1800,Chiller plant 401 slab and dunnage steel,L4-MECH-401,2027-01-11,2027-02-26,,complete
+A-1801,Chiller plant 402 dunnage steel release (structural RFI-0147 open),L4-MECH-402,2027-02-15,2027-03-19,,in_progress
+A-1810,Rig and set CH-4A,L4-MECH-401,2027-03-08,2027-03-10,A-1800,not_started
+A-1820,Rig and set CH-4B and CH-4C,L4-MECH-402,2027-03-22,2027-03-26,A-1801,not_started

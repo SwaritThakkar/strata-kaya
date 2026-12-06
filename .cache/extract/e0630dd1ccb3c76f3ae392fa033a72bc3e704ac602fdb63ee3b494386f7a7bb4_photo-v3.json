@@ -1,0 +1,494 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "e0630dd1ccb3c76f3ae392fa033a72bc3e704ac602fdb63ee3b494386f7a7bb4",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "UPS",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.212,
+      0.21,
+      0.463,
+      0.363
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "SCHNEIDER ELECTRIC",
+    "confidence": 0.99,
+    "loc": {
+     "bbox": [
+      0.237,
+      0.227,
+      0.406,
+      0.244
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "GALAXY VX",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.232,
+      0.297,
+      0.301,
+      0.311
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": {
+    "value": "QD2311250081",
+    "confidence": 0.99,
+    "loc": {
+     "bbox": [
+      0.255,
+      0.34,
+      0.334,
+      0.353
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "1250",
+     "unit": "kW",
+     "confidence": 0.99,
+     "loc": {
+      "bbox": [
+       0.303,
+       0.297,
+       0.322,
+       0.311
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480",
+     "unit": "V",
+     "confidence": 0.99,
+     "loc": {
+      "bbox": [
+       0.232,
+       0.318,
+       0.251,
+       0.331
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "PH",
+     "confidence": 0.99,
+     "loc": {
+      "bbox": [
+       0.262,
+       0.318,
+       0.275,
+       0.331
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 0.99,
+     "loc": {
+      "bbox": [
+       0.286,
+       0.318,
+       0.301,
+       0.331
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.0,
+     0.0,
+     0.91,
+     1.0
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "UPS",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.0,
+      0.375,
+      0.143,
+      0.733
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "MGE",
+    "confidence": 0.99,
+    "loc": {
+     "bbox": [
+      0.061,
+      0.613,
+      0.106,
+      0.625
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "EPS 8000A",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.061,
+      0.572,
+      0.106,
+      0.585
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.0,
+     0.375,
+     0.143,
+     0.733
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "SCHNEIDER ELECTRIC",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.237,
+     0.227,
+     0.406,
+     0.244
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EQUIPMENT TAG",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.237,
+     0.253,
+     0.291,
+     0.262
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "UPS-2B",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.307,
+     0.247,
+     0.376,
+     0.276
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "GALAXY VX",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.232,
+     0.297,
+     0.301,
+     0.311
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1250 kW",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.303,
+     0.297,
+     0.322,
+     0.311
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "480 V 3PH 60 Hz",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.232,
+     0.318,
+     0.328,
+     0.331
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "S/N QD2311250081",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.23,
+     0.34,
+     0.334,
+     0.353
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "UPS",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.592,
+     0.405,
+     0.616,
+     0.419
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "MGE",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.526,
+     0.467,
+     0.711,
+     0.543
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "UPS SYSTEMS",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.528,
+     0.556,
+     0.712,
+     0.585
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EPS 8000A",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.061,
+     0.572,
+     0.106,
+     0.585
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "MGE",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.061,
+     0.613,
+     0.106,
+     0.625
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "UPS SYSTEMS",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.061,
+     0.638,
+     0.106,
+     0.646
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 1683,
+ "latency_ms": 6288,
+ "test_fixture": false
+}

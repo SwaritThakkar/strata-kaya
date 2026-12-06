@@ -1,0 +1,418 @@
+{
+ "kind": "nameplate",
+ "prompt_version": "np-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "a3ee41ba9744a6c7a9c6035cea2801996beb6979eb2420831209a89daebb4127",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "3PH PAD-MOUNT",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.444,
+      0.446,
+      0.622,
+      0.467
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "TX-2",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.441,
+      0.392,
+      0.492,
+      0.427
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "EATON",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.359,
+      0.375,
+      0.424,
+      0.393
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": null,
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "2500",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.365,
+       0.483,
+       0.423,
+       0.5
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "rise",
+     "value": "65",
+     "unit": "C",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.444,
+       0.483,
+       0.504,
+       0.5
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "hv",
+     "value": "13800",
+     "unit": "DELTA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.365,
+       0.506,
+       0.465,
+       0.522
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "lv",
+     "value": "480Y/277",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.487,
+       0.506,
+       0.572,
+       0.522
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "imp",
+     "value": "5.75",
+     "unit": "%",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.365,
+       0.529,
+       0.433,
+       0.545
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "fluid",
+     "value": "FR3",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.445,
+       0.529,
+       0.527,
+       0.545
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.98
+  }
+ ],
+ "texts": [
+  {
+   "text": "WARNING",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.381,
+     0.112,
+     0.425,
+     0.122
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "8' CLEARANCE",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.381,
+     0.135,
+     0.426,
+     0.144
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "NEEDED TO SWITCH",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.371,
+     0.15,
+     0.435,
+     0.158
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EATON",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.359,
+     0.375,
+     0.424,
+     0.393
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EQUIPMENT TAG",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.359,
+     0.403,
+     0.423,
+     0.413
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TX-2",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.441,
+     0.392,
+     0.492,
+     0.427
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "COOPER POWER SERIES 3PH PAD-MOUNT",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.365,
+     0.446,
+     0.622,
+     0.467
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "2500 kVA",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.365,
+     0.483,
+     0.423,
+     0.5
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "65C RISE",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.444,
+     0.483,
+     0.504,
+     0.5
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "HV 13800 DELTA",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.365,
+     0.506,
+     0.465,
+     0.522
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "LV 480Y/277",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.487,
+     0.506,
+     0.572,
+     0.522
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "IMP 5.75%",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.365,
+     0.529,
+     0.433,
+     0.545
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "FR3 FLUID",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.445,
+     0.529,
+     0.527,
+     0.545
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1355,
+ "output_tokens": 1483,
+ "latency_ms": 5748,
+ "test_fixture": false
+}

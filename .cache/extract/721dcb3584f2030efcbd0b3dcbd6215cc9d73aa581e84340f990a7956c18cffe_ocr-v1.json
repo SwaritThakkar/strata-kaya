@@ -1,0 +1,751 @@
+{
+ "kind": "ocr",
+ "prompt_version": "ocr-v1",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "721dcb3584f2030efcbd0b3dcbd6215cc9d73aa581e84340f990a7956c18cffe",
+ "items": [],
+ "texts": [
+  {
+   "text": "ARMSTRONG FLUID TECHNOLOGY",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.215,
+     0.058,
+     0.571,
+     0.085
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PACKING LIST",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.615,
+     0.086,
+     0.742,
+     0.115
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipping / Distribution",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.216,
+     0.115,
+     0.324,
+     0.134
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DOCUMENT NO.",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.219,
+     0.175,
+     0.317,
+     0.193
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CUSTOMER PO",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.481,
+     0.175,
+     0.576,
+     0.193
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PS 48-221907",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.219,
+     0.197,
+     0.312,
+     0.217
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "P0-7712-04",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.481,
+     0.197,
+     0.573,
+     0.217
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP DATE",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.219,
+     0.221,
+     0.283,
+     0.239
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CARRIER",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.481,
+     0.221,
+     0.541,
+     0.239
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "05/10/2027",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.219,
+     0.243,
+     0.301,
+     0.263
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Averitt Express",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.481,
+     0.243,
+     0.614,
+     0.263
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP TO",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.219,
+     0.278,
+     0.273,
+     0.296
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ST. BRENDAN RMC JOBSITE",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.219,
+     0.3,
+     0.403,
+     0.318
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1800 Wexford Prairie Drive, Larch Falis, MN 55999",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.219,
+     0.322,
+     0.535,
+     0.34
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DELIVER TO: EAST SERVICE GATE - CALL PLANT OFFICE",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.219,
+     0.344,
+     0.596,
+     0.362
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "LN",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.221,
+     0.394,
+     0.24,
+     0.412
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DESCRIPTION",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.267,
+     0.394,
+     0.355,
+     0.412
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ORDERED",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.617,
+     0.379,
+     0.679,
+     0.397
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIPPED",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.697,
+     0.379,
+     0.752,
+     0.397
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.221,
+     0.425,
+     0.23,
+     0.443
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Design Envelope 4300 VIL pump TAG PMP-B1-01",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.267,
+     0.425,
+     0.545,
+     0.443
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.633,
+     0.425,
+     0.642,
+     0.443
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.712,
+     0.425,
+     0.721,
+     0.443
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.221,
+     0.468,
+     0.23,
+     0.486
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Design Envelope 4300 VIL pump TAG PMP-B1-02",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.267,
+     0.468,
+     0.545,
+     0.486
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.633,
+     0.468,
+     0.642,
+     0.486
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.712,
+     0.468,
+     0.721,
+     0.486
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.221,
+     0.511,
+     0.23,
+     0.529
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Design Envelope 4300 VIL pump TAG PMP-B1-03",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.267,
+     0.511,
+     0.545,
+     0.529
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.633,
+     0.511,
+     0.642,
+     0.529
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.712,
+     0.511,
+     0.721,
+     0.529
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.221,
+     0.554,
+     0.23,
+     0.572
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Design Envelope 4300 VIL pump TAG PMP-B1-04",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.267,
+     0.554,
+     0.545,
+     0.572
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.633,
+     0.554,
+     0.642,
+     0.572
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.712,
+     0.554,
+     0.721,
+     0.572
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TOTAL PIECES SHIPPED: 4",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.583,
+     0.611,
+     0.752,
+     0.629
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipper certifies the above-named materials are properly classified, packaged and marked.",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.243,
+     0.648,
+     0.634,
+     0.666
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED BY (CONSIGNEE) / EXCEPTIONS",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.258,
+     0.781,
+     0.483,
+     0.799
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "4 skids, all good",
+   "role": "handwriting",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.267,
+     0.818,
+     0.423,
+     0.845
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "east gate 05/10",
+   "role": "handwriting",
+   "confidence": 0.97,
+   "loc": {
+    "bbox": [
+     0.267,
+     0.874,
+     0.403,
+     0.896
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SIGNATURE / DATE",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.258,
+     0.912,
+     0.348,
+     0.93
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED",
+   "role": "signage",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.55,
+     0.883,
+     0.71,
+     0.915
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CUP RECEIVING",
+   "role": "signage",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.55,
+     0.915,
+     0.66,
+     0.933
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1307,
+ "output_tokens": 3143,
+ "latency_ms": 7921,
+ "test_fixture": false
+}

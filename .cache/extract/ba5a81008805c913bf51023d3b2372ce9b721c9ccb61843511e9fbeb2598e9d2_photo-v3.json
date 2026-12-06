@@ -1,0 +1,1524 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "ba5a81008805c913bf51023d3b2372ce9b721c9ccb61843511e9fbeb2598e9d2",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.475,
+      0.785,
+      0.825,
+      0.995
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.525,
+      0.665,
+      0.815,
+      0.775
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.545,
+      0.555,
+      0.815,
+      0.655
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.565,
+      0.455,
+      0.81,
+      0.545
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.585,
+      0.365,
+      0.805,
+      0.445
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.605,
+      0.285,
+      0.8,
+      0.355
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.625,
+      0.215,
+      0.795,
+      0.275
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.645,
+      0.155,
+      0.79,
+      0.205
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.665,
+      0.105,
+      0.785,
+      0.145
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.685,
+      0.065,
+      0.78,
+      0.095
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.705,
+      0.035,
+      0.775,
+      0.065
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "battery energy storage system container",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.725,
+      0.015,
+      0.77,
+      0.035
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.325,
+      0.885,
+      0.455,
+      0.995
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.385,
+      0.775,
+      0.475,
+      0.875
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.425,
+      0.645,
+      0.505,
+      0.745
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.455,
+      0.555,
+      0.525,
+      0.635
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.475,
+      0.465,
+      0.545,
+      0.545
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.495,
+      0.385,
+      0.565,
+      0.455
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.515,
+      0.315,
+      0.585,
+      0.375
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.535,
+      0.255,
+      0.605,
+      0.305
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.555,
+      0.205,
+      0.625,
+      0.245
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.575,
+      0.165,
+      0.645,
+      0.195
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.595,
+      0.135,
+      0.665,
+      0.155
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "inverter/transformer unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.615,
+      0.105,
+      0.685,
+      0.125
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "cooling unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.015,
+      0.885,
+      0.225,
+      0.995
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "cooling unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.095,
+      0.715,
+      0.325,
+      0.875
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "cooling unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.155,
+      0.565,
+      0.375,
+      0.705
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "cooling unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.215,
+      0.435,
+      0.415,
+      0.555
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "cooling unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.265,
+      0.325,
+      0.455,
+      0.425
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "cooling unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.305,
+      0.235,
+      0.485,
+      0.315
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "cooling unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.345,
+      0.165,
+      0.515,
+      0.225
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "cooling unit",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.385,
+      0.115,
+      0.545,
+      0.155
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 2.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.2,
+    "page": null
+   },
+   "confidence": 0.9
+  }
+ ],
+ "texts": [],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 3493,
+ "latency_ms": 9476,
+ "test_fixture": false
+}

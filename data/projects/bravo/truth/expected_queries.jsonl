@@ -1,0 +1,8 @@
+{"query_tool":"where_is","args":{"query":"CHLR-B1-02","as_of":"2027-05-10T18:00:00-05:00"},"expected":{"code":"LOCATED","entity_tag":"CHLR-B1-02","room_id":"SITE-STG-2","evidence_capture_ids":["cap_b03"]}}
+{"query_tool":"where_is","args":{"query":"CHLR-B1-02","as_of":"2027-05-13T17:00:00-05:00"},"expected":{"code":"LOCATED","entity_tag":"CHLR-B1-02","room_id":"CUP-B1-104","evidence_capture_ids":["cap_b12"],"history_room_ids":["SITE-STG-2","CUP-B1-104"]}}
+{"query_tool":"where_is","args":{"query":"AHU-R1-03","as_of":"2027-05-13T17:00:00-05:00"},"expected":{"code":"LOCATED","entity_tag":"AHU-R1-03","room_id":"CUP-R1-202","evidence_capture_ids":["cap_b08"]}}
+{"query_tool":"where_is","args":{"query":"ERW-R1-04","as_of":"2027-05-13T17:00:00-05:00"},"expected":{"status":"no_match","note":"only seen as an unmatched BOL line (cap_b07); not a project entity"}}
+{"query_tool":"what_was_decided","args":{"topic":"AHU-R1-03"},"expected":{"decisions":[{"subject_tag":"AHU-R1-03","change":"relocate","from_room_id":"CUP-R1-201","to_room_id":"CUP-R1-202","by_role":"facilities_manager","capture_id":"cap_b04","active":true}]}}
+{"query_tool":"verify_location","args":{"room_id":"CUP-B1-104","as_of":"2027-05-12T18:00:00-05:00"},"expected":{"finding_codes":["VERIFIED_MATCH","WRONG_LOCATION"],"subject_tags":["CHLR-B1-01","PMP-B1-03"]}}
+{"query_tool":"verify_location","args":{"room_id":"CUP-R1-202","as_of":"2027-05-12T18:00:00-05:00"},"expected":{"finding_codes":["DECISION_NOT_IN_SYSTEM"],"subject_tags":["AHU-R1-03"],"not_codes":["WRONG_LOCATION"]}}
+{"query_tool":"site_snapshot","args":{"as_of":"2027-05-11T18:00:00-05:00","room_id":"CUP-R1-202"},"expected":{"observed_equipment_tags":[]}}

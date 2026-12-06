@@ -1,0 +1,72 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "6aef03da4782f03bae9ba45617768610858321fd61313470eac5c7178fe70e34",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 3.5,
+   "text": "Is generator GEN3 ready to be set on its pad?",
+   "speaker_role": null,
+   "confidence": 0.95
+  }
+ ],
+ "decisions": [
+  {
+   "action": "other",
+   "quote": "Is generator GEN3 ready to be set on its pad?",
+   "subject_mentions": [
+    "generator GEN3"
+   ],
+   "to_location": "its pad",
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.0,
+    "t_end": 3.5,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "generator GEN3",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.0,
+    "t_end": 3.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "its pad",
+   "kind": "location",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.0,
+    "t_end": 3.5,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 3.5,
+ "warnings": [],
+ "input_tokens": 388,
+ "output_tokens": 312,
+ "latency_ms": 3058,
+ "test_fixture": false
+}

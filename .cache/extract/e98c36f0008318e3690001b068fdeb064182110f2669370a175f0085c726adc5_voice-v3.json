@@ -1,0 +1,117 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "e98c36f0008318e3690001b068fdeb064182110f2669370a175f0085c726adc5",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 2.5,
+   "text": "Quick one for the record, Tuesday.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 2.5,
+   "t_end": 7.8,
+   "text": "The feeder busway in hall 102 isn't hung yet, so the second PDU, PDU 2B.",
+   "speaker_role": null,
+   "confidence": 0.92
+  },
+  {
+   "t_start": 7.8,
+   "t_end": 13.5,
+   "text": "We'll land it in data hall 101 for now, over by column C4, temporary.",
+   "speaker_role": null,
+   "confidence": 0.94
+  },
+  {
+   "t_start": 13.5,
+   "t_end": 17.2,
+   "text": "We'll shift it back when the busway's in.",
+   "speaker_role": null,
+   "confidence": 0.96
+  }
+ ],
+ "decisions": [
+  {
+   "action": "move",
+   "quote": "We'll land it in data hall 101 for now, over by column C4, temporary.",
+   "subject_mentions": [
+    "PDU 2B"
+   ],
+   "to_location": "data hall 101",
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.0,
+   "loc": {
+    "bbox": null,
+    "t_start": 7.8,
+    "t_end": 13.5,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "hall 102",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 3.8,
+    "t_end": 4.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU 2B",
+   "kind": "equipment",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": null,
+    "t_start": 7.8,
+    "t_end": 8.8,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "data hall 101",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 9.8,
+    "t_end": 11.0,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "column C4",
+   "kind": "location",
+   "confidence": 0.97,
+   "loc": {
+    "bbox": null,
+    "t_start": 12.0,
+    "t_end": 13.2,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 17.2,
+ "warnings": [],
+ "input_tokens": 761,
+ "output_tokens": 659,
+ "latency_ms": 4818,
+ "test_fixture": false
+}

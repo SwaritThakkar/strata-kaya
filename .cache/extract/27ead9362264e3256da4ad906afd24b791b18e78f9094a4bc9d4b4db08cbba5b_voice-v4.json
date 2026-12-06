@@ -1,0 +1,72 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "27ead9362264e3256da4ad906afd24b791b18e78f9094a4bc9d4b4db08cbba5b",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 3.2,
+   "text": "We just moved PDU to a to data hall 101.",
+   "speaker_role": null,
+   "confidence": 0.95
+  }
+ ],
+ "decisions": [
+  {
+   "action": "move",
+   "quote": "We just moved PDU to a to data hall 101",
+   "subject_mentions": [
+    "PDU"
+   ],
+   "to_location": "data hall 101",
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.0,
+    "t_end": 3.2,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "PDU",
+   "kind": "equipment",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.6,
+    "t_end": 0.9,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "data hall 101",
+   "kind": "location",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 1.8,
+    "t_end": 3.2,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 3.2,
+ "warnings": [],
+ "input_tokens": 391,
+ "output_tokens": 324,
+ "latency_ms": 2296,
+ "test_fixture": false
+}

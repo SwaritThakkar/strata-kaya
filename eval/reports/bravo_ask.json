@@ -1,0 +1,595 @@
+{
+ "project": "bravo",
+ "provider": "auto",
+ "replay_s": 0.29,
+ "replay_summary": "Replayed 12 capture(s); 8 new finding(s) still active (2 VERIFIED_MATCH, 1 SPEC_MISMATCH, 1 INSTALL_BEFORE_APPROVAL, 1 UNMATCHED_ITEM, 1 DECISION_NOT_IN_SYSTEM, 1 WRONG_LOCATION, 1 AMBIGUOUS_IDENTITY); 8 active in total",
+ "rows": [
+  {
+   "id": "ask_01",
+   "dialog": "d1",
+   "kind": "text",
+   "question": "Where is CHLR-B1-02?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "CHLR-B1-02 is currently located in room CUP-B1-104. It was moved there from the staging area and is in its specified location.",
+   "spoken": "Chiller B one zero two is in room C U P B one one zero four. It was moved there from the staging area and is in its specified location.",
+   "grounded": true,
+   "claims": 2,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CHLR-B1-02",
+    "CUP-B1-104"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/0513/PXL_0513_1100.jpg",
+    "captures/0513/PXL_0513_1100.jpg",
+    "captures/0513/PXL_0513_1100.jpg",
+    "captures/0513/PXL_0513_1100.jpg",
+    "captures/0513/PXL_0513_1100.jpg",
+    "captures/0513/PXL_0513_1100.jpg",
+    "captures/0513/PXL_0513_1100.jpg",
+    "captures/0513/PXL_0513_1100.jpg",
+    "planned/equipment.csv",
+    "planned/drawings/MB-101.svg"
+   ],
+   "expected_sources": [
+    "captures/0513/PXL_0513_1100.jpg"
+   ],
+   "steps": [
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "CHLR-B1-02"
+     }
+    }
+   ],
+   "latency_ms": 5178,
+   "gemini_calls": 2,
+   "gemini_cache_hits": 0,
+   "usd": 0.001598
+  },
+  {
+   "id": "ask_02",
+   "dialog": "d1",
+   "kind": "follow_up",
+   "question": "Where was it on Monday evening?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "On Monday evening, CHLR-B1-02 was located in the staging area, SITE-STG-2. It was observed there earlier that day.",
+   "spoken": "On Monday evening, C H L R B 1 0 2 was located in the staging area, site staging two. It was observed there earlier that day.",
+   "grounded": true,
+   "claims": 2,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CHLR-B1-02",
+    "SITE-STG-2"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/0510/PXL_0510_1140.jpg",
+    "captures/0510/PXL_0510_1140.jpg",
+    "captures/0510/PXL_0510_1140.jpg",
+    "captures/0510/PXL_0510_1140.jpg",
+    "captures/0510/PXL_0510_1140.jpg",
+    "captures/0510/PXL_0510_1140.jpg"
+   ],
+   "expected_sources": [
+    "captures/0510/PXL_0510_1140.jpg"
+   ],
+   "steps": [
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "CHLR-B1-02",
+      "as_of": "2027-05-10T23:59:59-05:00"
+     }
+    }
+   ],
+   "latency_ms": 8289,
+   "gemini_calls": 2,
+   "gemini_cache_hits": 0,
+   "usd": 0.001684
+  },
+  {
+   "id": "ask_03",
+   "dialog": "d2",
+   "kind": "text",
+   "question": "Who decided AHU-R1-03 goes on the south platform?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "Confirm the decision \"O3 goes on the south platform instead\" applies to AHU-R1-03 and moves it to CUP-R1-202.",
+   "answer": "The decision to move AHU-R1-03 to the south platform was made on May 10th. The records haven't caught up with this decision yet, so they still show the original location.",
+   "spoken": "The decision to move A H U R one zero three to the south platform was made on May tenth. The records haven't caught up with this decision yet, so they still show the original location.",
+   "grounded": true,
+   "claims": 2,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "facilities_manager"
+   ],
+   "entities_ok": false,
+   "expect_needs_human": false,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0510/REC_0510_1405.wav",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg"
+   ],
+   "expected_sources": [
+    "captures/0510/REC_0510_1405.wav"
+   ],
+   "steps": [
+    "what_was_decided:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "what_was_decided",
+     "args": {
+      "topic": "AHU-R1-03"
+     }
+    }
+   ],
+   "latency_ms": 7791,
+   "gemini_calls": 2,
+   "gemini_cache_hits": 0,
+   "usd": 0.001665
+  },
+  {
+   "id": "ask_04",
+   "dialog": "d3",
+   "kind": "photo",
+   "question": "Does this generator match what was approved?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "No, the generator EPG-L1-02 does not match the approved specifications. The unit on site is rated for 400V and 50Hz, while the plan requires 480V and 60Hz.",
+   "spoken": "No, the generator EPG L1 02 does not match the approved specifications. The unit on site is rated for 400V and 50Hz, while the plan requires 480V and 60Hz.",
+   "grounded": true,
+   "claims": 1,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "EPG-L1-02"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/0511/PXL_0511_0820.jpg",
+    "captures/0511/PXL_0511_0820.jpg",
+    "captures/0511/PXL_0511_0820.jpg",
+    "planned/equipment.csv",
+    "planned/submittals.csv"
+   ],
+   "expected_sources": [
+    "captures/0511/PXL_0511_0820.jpg"
+   ],
+   "steps": [
+    "verify_location:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "CUP-L1-112"
+     }
+    }
+   ],
+   "latency_ms": 7969,
+   "gemini_calls": 2,
+   "gemini_cache_hits": 1,
+   "usd": 0.001718
+  },
+  {
+   "id": "ask_05",
+   "dialog": "d4",
+   "kind": "photo",
+   "question": "Is this pump in the right room?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "No, PMP-B1-03 is not in the right room. It is currently located in CUP-B1-104, but it is scheduled for CUP-B1-106.",
+   "spoken": "No, that pump is in the wrong room. It is currently located in C U P B one one zero four, but it is scheduled for C U P B one zero six.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "PMP-B1-03",
+    "CUP-B1-104"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/0512/PXL_0512_1345.jpg",
+    "planned/rooms.csv",
+    "planned/drawings/MB-101.svg"
+   ],
+   "expected_sources": [
+    "captures/0512/PXL_0512_1345.jpg"
+   ],
+   "steps": [
+    "verify_location:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "CUP-B1-106"
+     }
+    }
+   ],
+   "latency_ms": 7985,
+   "gemini_calls": 2,
+   "gemini_cache_hits": 1,
+   "usd": 0.001671
+  },
+  {
+   "id": "ask_06",
+   "dialog": "d5",
+   "kind": "audio",
+   "question": "Which transfer switch in the essential electrical room is still waiting on its approval?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "Which one is 'Cummins transfer switches': ATS-CR-1 or ATS-EQ-1 or ATS-LS-1? Check the tag or nameplate.",
+   "answer": "The transfer switch ATS-CR-1 in room CUP-L1-114 is currently waiting on its submittal approval. It was installed before the approval was finalized.",
+   "spoken": "The transfer switch ATS CR 1 in room Essential Electrical Room is currently waiting on its submittal approval. It was installed before the approval was finalized.",
+   "grounded": true,
+   "claims": 2,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "ATS-CR-1"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "truth/ask_audio/q1.wav",
+    "captures/0511/PXL_0511_1010.jpg",
+    "captures/0511/PXL_0511_1010.jpg",
+    "captures/0511/PXL_0511_1010.jpg",
+    "captures/0511/PXL_0511_1010.jpg",
+    "captures/0511/PXL_0511_1010.jpg",
+    "planned/submittals.csv"
+   ],
+   "expected_sources": [
+    "captures/0511/PXL_0511_1010.jpg"
+   ],
+   "steps": [
+    "verify_location:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "CUP-L1-114"
+     }
+    }
+   ],
+   "latency_ms": 10623,
+   "gemini_calls": 2,
+   "gemini_cache_hits": 1,
+   "usd": 0.001683
+  },
+  {
+   "id": "ask_07",
+   "dialog": "d6",
+   "kind": "audio",
+   "question": "Where did the third rooftop air handler end up?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "Confidence is low; please confirm on site before acting.",
+   "answer": "The third rooftop air handler, AHU-R1-03, is installed in room CUP-R1-202. It was moved there and confirmed as of yesterday morning.",
+   "spoken": "The third rooftop air handler, A H U R one zero three, is installed in room C U P R one two zero two. It was moved there and confirmed as of yesterday morning.",
+   "grounded": true,
+   "claims": 2,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "AHU-R1-03",
+    "CUP-R1-202"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "truth/ask_audio/q2.wav",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0512/PXL_0512_0900.jpg"
+   ],
+   "expected_sources": [
+    "captures/0512/PXL_0512_0900.jpg",
+    "captures/0510/REC_0510_1405.wav"
+   ],
+   "steps": [
+    "resolve_reference:needs_human",
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "third rooftop air handler",
+      "room_hint": null,
+      "context_entities": []
+     }
+    },
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "AHU-R1-03"
+     }
+    }
+   ],
+   "latency_ms": 5675,
+   "gemini_calls": 2,
+   "gemini_cache_hits": 1,
+   "usd": 0.001636
+  },
+  {
+   "id": "ask_08",
+   "dialog": "d7",
+   "kind": "unanswerable",
+   "question": "Where is the energy recovery wheel ERW-R1-04?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "'ERW-R1-04' is not in the project records. Can someone check the tag on the unit or send a nameplate photo?",
+   "answer": "I couldn't find any record of an energy recovery wheel with the tag ERW-R1-04 in our project system. Please double-check the tag and let me know if you'd like me to look for something else.",
+   "spoken": "I could not find any record of an energy recovery wheel with that tag in our system. Please double check the tag and let me know if you would like me to look for something else.",
+   "grounded": true,
+   "claims": 1,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": true,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [
+    "resolve_reference:no_match"
+   ],
+   "step_args": [
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "ERW-R1-04",
+      "room_hint": null,
+      "context_entities": []
+     }
+    }
+   ],
+   "latency_ms": 17590,
+   "gemini_calls": 1,
+   "gemini_cache_hits": 0,
+   "usd": 0.000849
+  },
+  {
+   "id": "ask_09",
+   "dialog": "d8",
+   "kind": "clarify",
+   "question": "Which transfer switch is chattering on test?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "I couldn't find this in the site records. Which equipment tag or room do you mean?",
+   "answer": "The site records do not show any information about a chattering transfer switch.",
+   "spoken": "I'm sorry, the site records don't show any information about a chattering transfer switch.",
+   "grounded": true,
+   "claims": 0,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": true,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [
+    "what_was_decided:no_match",
+    "get_changes:ok",
+    "graph_context:no_match"
+   ],
+   "step_args": [
+    {
+     "tool": "what_was_decided",
+     "args": {
+      "topic": "transfer switch"
+     }
+    },
+    {
+     "tool": "get_changes",
+     "args": {
+      "cursor": "latest"
+     }
+    },
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "transfer switch"
+      ]
+     }
+    }
+   ],
+   "latency_ms": 13047,
+   "gemini_calls": 4,
+   "gemini_cache_hits": 0,
+   "usd": 0.00302
+  },
+  {
+   "id": "ask_10",
+   "dialog": "d9",
+   "kind": "text",
+   "question": "What came in at the east gate on 10 May?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "The site records don't show any specific deliveries at the east gate on 10 May.",
+   "spoken": "The site records don't show any specific deliveries at the east gate on May tenth.",
+   "grounded": true,
+   "claims": 1,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "PO-7712-04",
+    "PMP-B1-01",
+    "PMP-B1-02",
+    "PMP-B1-03",
+    "PMP-B1-04"
+   ],
+   "entities_ok": false,
+   "expect_needs_human": false,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/0510/PXL_0510_0915.jpg",
+    "captures/0510/PXL_0510_0915.jpg",
+    "captures/0510/PXL_0510_0915.jpg",
+    "captures/0510/PXL_0510_0915.jpg",
+    "captures/0510/PXL_0510_0915.jpg",
+    "captures/0510/PXL_0510_0915.jpg",
+    "captures/0510/PXL_0510_0915.jpg",
+    "captures/0510/PXL_0510_0915.jpg",
+    "project.json",
+    "planned/rooms.csv",
+    "planned/drawings/MB-101.svg",
+    "captures/0510/PXL_0510_1140.jpg"
+   ],
+   "expected_sources": [
+    "captures/0510/PXL_0510_0730.jpg"
+   ],
+   "steps": [
+    "site_snapshot:ok",
+    "get_changes:ok",
+    "graph_context:no_match"
+   ],
+   "step_args": [
+    {
+     "tool": "site_snapshot",
+     "args": {
+      "as_of": "2027-05-10T23:59:59-05:00",
+      "layer": "observed"
+     }
+    },
+    {
+     "tool": "get_changes",
+     "args": {
+      "cursor": "2027-05-10T00:00:00-05:00"
+     }
+    },
+    {
+     "tool": "graph_context",
+     "args": {
+      "as_of": "2027-05-10T23:59:59-05:00"
+     }
+    }
+   ],
+   "latency_ms": 16544,
+   "gemini_calls": 4,
+   "gemini_cache_hits": 0,
+   "usd": 0.003396
+  }
+ ],
+ "metrics": {
+  "items": 10,
+  "entity_accuracy": 0.75,
+  "entity_items": 8,
+  "follow_up_resolution": 1.0,
+  "follow_up_items": 1,
+  "grounding_rate": 1.0,
+  "claims_checked": 16,
+  "answers_with_draft_claims_removed": 0,
+  "citation_precision_captures": 0.764,
+  "citation_recall_captures": 0.812,
+  "abstention_precision": 0.4,
+  "abstention_recall": 1.0,
+  "telling_ok": null,
+  "latency_p50_ms": 7985,
+  "latency_p95_ms": 17590,
+  "gemini_calls": 23,
+  "gemini_cache_hits": 4,
+  "usd_total": 0.01892,
+  "usd_per_turn": 0.001892,
+  "planners": {
+   "gemini": 10
+  }
+ }
+}

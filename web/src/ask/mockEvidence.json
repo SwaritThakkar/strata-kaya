@@ -1,0 +1,340 @@
+[
+ {
+  "id": "ev_04ca1b2293c5",
+  "source": "planned/equipment.csv",
+  "source_kind": "csv",
+  "sha256": "a73e496cb92e89814af78ca93eb11a945550529d68b76720662f7e18d4a3f25b",
+  "locator": {
+   "row": 5
+  },
+  "excerpt": "tag=GEN-02, type=generator, manufacturer=Caterpillar, model=3516C, attributes_json={\"standby_ekw\":2500,\"prime_ekw\":2250,\"voltage\":\"480Y/277V\",\"frequency_hz\":60,\"rpm\":1800,\"fuel\":\"diesel\",\"emissions\":\"EPA Tier 2\"}, room_id=SITE-YARD-GEN, submittal_id=SUB-263213-002, po_number=PO-30112, po_line=1, activity_id=A-1020",
+  "extracted_by": "csv"
+ },
+ {
+  "id": "ev_3e910e380f49",
+  "source": "planned/drawings/C-101.svg",
+  "source_kind": "svg",
+  "sha256": "09fa5801d850b911a1a365eba25b3381d6724317f23ff64391f5056c3198a9a5",
+  "locator": {
+   "svg_element_id": "eq-GEN-02"
+  },
+  "excerpt": "symbol GEN-02 on C-101",
+  "extracted_by": "deterministic"
+ },
+ {
+  "id": "ev_6cacb5b20cf9",
+  "source": "planned/schedule.csv",
+  "source_kind": "csv",
+  "sha256": "8a2c115c7505b191c9b080cdba28b874cbffe53521e6469b7fbf1f206bc73dd3",
+  "locator": {
+   "row": 3
+  },
+  "excerpt": "activity_id=A-1020, name=Set GEN-01 and GEN-02 on pads, room_id=SITE-YARD-GEN, start=2027-02-22, finish=2027-03-02, predecessors=A-1000, status=in_progress",
+  "extracted_by": "csv"
+ },
+ {
+  "id": "ev_9bb5a5e293af",
+  "source": "planned/submittals.csv",
+  "source_kind": "csv",
+  "sha256": "1ab7f0c2c814b0800f5cf96408403e0b5114c1224165134353c2b54b20132f0b",
+  "locator": {
+   "row": 5
+  },
+  "excerpt": "submittal_id=SUB-263213-002, tag=GEN-02, rev=0, status=approved, date=2026-10-30, attributes_json={\"standby_ekw\":2500,\"prime_ekw\":2250,\"voltage\":\"480Y/277V\",\"frequency_hz\":60,\"rpm\":1800,\"fuel\":\"diesel\",\"emissions\":\"EPA Tier 2\",\"manufacturer\":\"Caterpillar\",\"model\":\"3516C\"}",
+  "extracted_by": "csv"
+ },
+ {
+  "id": "ev_066fa5c98d60",
+  "source": "captures/day07/IMG_4280.jpg",
+  "source_kind": "image",
+  "sha256": "cb46b2f7a4d0537bd2d503797cd5ecba5978cb7237bce8fe57ac53115dbdbe45",
+  "locator": {
+   "bbox": [
+    0.405,
+    0.389,
+    0.476,
+    0.427
+   ]
+  },
+  "excerpt": "tag: CH-4B",
+  "extracted_by": "gemini-3.1-flash-lite"
+ },
+ {
+  "id": "ev_9aebc00abd07",
+  "source": "captures/day07/IMG_4280.jpg",
+  "source_kind": "image",
+  "sha256": "cb46b2f7a4d0537bd2d503797cd5ecba5978cb7237bce8fe57ac53115dbdbe45",
+  "locator": {
+   "bbox": [
+    0.365,
+    0.527,
+    0.466,
+    0.543
+   ]
+  },
+  "excerpt": "serial: L27C01452",
+  "extracted_by": "gemini-3.1-flash-lite"
+ },
+ {
+  "id": "ev_4bf740651ea4",
+  "source": "captures/day07/IMG_4280.jpg",
+  "source_kind": "image",
+  "sha256": "cb46b2f7a4d0537bd2d503797cd5ecba5978cb7237bce8fe57ac53115dbdbe45",
+  "locator": {
+   "bbox": [
+    0.329,
+    0.477,
+    0.397,
+    0.492
+   ]
+  },
+  "excerpt": "tonnage: 1000 TONS",
+  "extracted_by": "gemini-3.1-flash-lite"
+ },
+ {
+  "id": "ev_a5be516a54d6",
+  "source": "captures/day04/MEET_0304_1000.wav",
+  "source_kind": "audio",
+  "sha256": "8f044ae5f361a90cea2450b75ce890ddcacd3b8cc331176c3b3d62fc442e9187",
+  "locator": {
+   "t_start": 0.56,
+   "t_end": 1.01
+  },
+  "excerpt": "CH4B sets in mechanical 302, level three, instead of 402.",
+  "extracted_by": "gemini-3.1-flash-lite"
+ },
+ {
+  "id": "ev_9b32eec7ffc7",
+  "source": "planned/drawings/M-401.svg",
+  "source_kind": "svg",
+  "sha256": "b9a8e02b51d38f4812c0aca2e21ef6c07e7b3d20744dad3a0db55fefc8f80cea",
+  "locator": {
+   "svg_element_id": "eq-CH-4B"
+  },
+  "excerpt": "symbol CH-4B on M-401",
+  "extracted_by": "deterministic"
+ },
+ {
+  "id": "ev_04354511d530",
+  "source": "planned/drawings/M-301.svg",
+  "source_kind": "svg",
+  "sha256": "001973aa486de5ee874fc988edbf04947d40933dc11cae8871a8cec736a54894",
+  "locator": {
+   "svg_element_id": "rm-L3-MECH-302"
+  },
+  "excerpt": "room L3-MECH-302 on M-301",
+  "extracted_by": "deterministic"
+ },
+ {
+  "id": "ev_ae7617d1af5b",
+  "source": "planned/equipment.csv",
+  "source_kind": "csv",
+  "sha256": "a73e496cb92e89814af78ca93eb11a945550529d68b76720662f7e18d4a3f25b",
+  "locator": {
+   "row": 2
+  },
+  "excerpt": "tag=CH-4B, type=chiller, manufacturer=Trane, model=CenTraVac CVHF, attributes_json={\"capacity_tons\":1000,\"voltage\":\"4160V/3ph/60Hz\",\"refrigerant\":\"R-514A\",\"compressor\":\"2-stage centrifugal\",\"chw_supply_f\":54,\"chw_return_f\":66}, room_id=L4-MECH-402, submittal_id=SUB-236416-002, po_number=PO-30111, po_line=1, activity_id=A-1820",
+  "extracted_by": "csv"
+ },
+ {
+  "id": "ev_1593209def86",
+  "source": "planned/schedule.csv",
+  "source_kind": "csv",
+  "sha256": "8a2c115c7505b191c9b080cdba28b874cbffe53521e6469b7fbf1f206bc73dd3",
+  "locator": {
+   "row": 33
+  },
+  "excerpt": "activity_id=A-1820, name=Rig and set CH-4B and CH-4C, room_id=L4-MECH-402, start=2027-03-22, finish=2027-03-26, predecessors=A-1801, status=not_started",
+  "extracted_by": "csv"
+ },
+ {
+  "id": "ev_0b1fa41bda01",
+  "source": "planned/submittals.csv",
+  "source_kind": "csv",
+  "sha256": "1ab7f0c2c814b0800f5cf96408403e0b5114c1224165134353c2b54b20132f0b",
+  "locator": {
+   "row": 2
+  },
+  "excerpt": "submittal_id=SUB-236416-002, tag=CH-4B, rev=1, status=approved, date=2026-11-20, attributes_json={\"capacity_tons\":1000,\"voltage\":\"4160V/3ph/60Hz\",\"refrigerant\":\"R-514A\",\"compressor\":\"2-stage centrifugal\",\"chw_supply_f\":54,\"chw_return_f\":66,\"manufacturer\":\"Trane\",\"model\":\"CenTraVac CVHF\"}",
+  "extracted_by": "csv"
+ },
+ {
+  "id": "ev_4adcbfe9b3f6",
+  "source": "captures/day04/MEET_0304_1000.wav",
+  "source_kind": "audio",
+  "sha256": "8f044ae5f361a90cea2450b75ce890ddcacd3b8cc331176c3b3d62fc442e9187",
+  "locator": {
+   "t_start": 1.38,
+   "t_end": 1.42
+  },
+  "excerpt": "scratch what we said Tuesday about the second PDU by the column.",
+  "extracted_by": "gemini-3.1-flash-lite"
+ },
+ {
+  "id": "ev_0003ff3a05c8",
+  "source": "captures/day02/VN_0302_0930.wav",
+  "source_kind": "audio",
+  "sha256": "e98c36f0008318e3690001b068fdeb064182110f2669370a175f0085c726adc5",
+  "locator": {
+   "t_start": 0.0
+  },
+  "excerpt": "voice capture VN_0302_0930.wav",
+  "extracted_by": "deterministic"
+ },
+ {
+  "id": "ev_243b1ae957e2",
+  "source": "captures/day09/IMG_4338.jpg",
+  "source_kind": "image",
+  "sha256": "7a569a8b6955a90d833f06a88a4326cea14650ff443e2774ec72505cb175d3b0",
+  "locator": {
+   "bbox": [
+    0.12,
+    0.305,
+    0.5,
+    0.385
+   ]
+  },
+  "excerpt": "CH-4B -> MECH 302",
+  "extracted_by": "gemini-3.1-flash-lite"
+ },
+ {
+  "id": "ev_f0377f2eadc7",
+  "source": "captures/day02/IMG_4133.jpg",
+  "source_kind": "image",
+  "sha256": "fe81e6d7ea3e1c1d147d5119ce14e73675ead94dcd05eb0d3a5d488e1ecba835",
+  "locator": {
+   "bbox": [
+    0.265,
+    0.435,
+    0.605,
+    0.449
+   ]
+  },
+  "excerpt": "item",
+  "extracted_by": "gemini-3.1-flash-lite"
+ },
+ {
+  "id": "ev_14e2a5362cec",
+  "source": "captures/day02/IMG_4133.jpg",
+  "source_kind": "image",
+  "sha256": "fe81e6d7ea3e1c1d147d5119ce14e73675ead94dcd05eb0d3a5d488e1ecba835",
+  "locator": {
+   "bbox": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  "excerpt": "slip capture IMG_4133.jpg",
+  "extracted_by": "deterministic"
+ },
+ {
+  "id": "ev_7ce6eedf06f5",
+  "source": "planned/po_lines.csv",
+  "source_kind": "csv",
+  "sha256": "8b77ecd3fef5cd04d0fb997fcfd8022c5f61240ef986a27c2cf7583e2a57921c",
+  "locator": {
+   "row": 9
+  },
+  "excerpt": "po_number=PO-30119, line=1, vendor=Vertiv Corporation, description=Chilled-water CRAH, 115 kW net sensible, downflow, EC fans, manufacturer=Vertiv, model=Liebert CW CW114, qty=6, uom=ea, tags=CRAH-101-01;CRAH-101-02;CRAH-101-03;CRAH-102-01;CRAH-102-02;CRAH-102-03, required_on_site=2027-03-02, status=open",
+  "extracted_by": "csv"
+ },
+ {
+  "id": "ev_f49e59dfacd4",
+  "source": "planned/deliveries.csv",
+  "source_kind": "csv",
+  "sha256": "622e1a7a48377720c211a711012aef754995a901de91bc17c938695bf51aed94",
+  "locator": {
+   "row": 8
+  },
+  "excerpt": "delivery_id=DEL-0408, po_number=PO-30119, expected_date=2027-03-02, gate=SITE-GATE-1, status=expected",
+  "extracted_by": "csv"
+ },
+ {
+  "id": "ev_ed3960b55115",
+  "source": "captures/day04/MEET_0304_1000.wav",
+  "source_kind": "audio",
+  "sha256": "8f044ae5f361a90cea2450b75ce890ddcacd3b8cc331176c3b3d62fc442e9187",
+  "locator": {
+   "t_start": 2.12,
+   "t_end": 2.14
+  },
+  "excerpt": "We send it back on an RMA, do not set it.",
+  "extracted_by": "gemini-3.1-flash-lite"
+ },
+ {
+  "id": "ev_f4e1a13046b6",
+  "source": "captures/day05/VN_0305_0720.wav",
+  "source_kind": "audio",
+  "sha256": "9a27f4dae3747ce5d73d0e75e9795cc56361e58105a49ccf4e7b155c180bccee",
+  "locator": {
+   "t_start": 2.5,
+   "t_end": 6.5
+  },
+  "excerpt": "we're keeping it",
+  "extracted_by": "gemini-3.1-flash-lite"
+ },
+ {
+  "id": "ev_478804802b6a",
+  "source": "captures/day05/VN_0305_0720.wav",
+  "source_kind": "audio",
+  "sha256": "9a27f4dae3747ce5d73d0e75e9795cc56361e58105a49ccf4e7b155c180bccee",
+  "locator": {
+   "t_start": 12.5,
+   "t_end": 13.5
+  },
+  "excerpt": "Not shipping it back",
+  "extracted_by": "gemini-3.1-flash-lite"
+ },
+ {
+  "id": "ev_bf5f4a2dd4a7",
+  "source": "captures/day02/IMG_4135.jpg",
+  "source_kind": "image",
+  "sha256": "fa4b79daadb28396869cd964c8bbaa0aa694dd6afc03a60acb33ba043e0031f6",
+  "locator": {
+   "bbox": [
+    0.63,
+    0.348,
+    0.769,
+    0.378
+   ]
+  },
+  "excerpt": "tag: CRAH-102-02",
+  "extracted_by": "gemini-3.1-flash-lite"
+ },
+ {
+  "id": "ev_772d1928443a",
+  "source": "planned/equipment.csv",
+  "source_kind": "csv",
+  "sha256": "a73e496cb92e89814af78ca93eb11a945550529d68b76720662f7e18d4a3f25b",
+  "locator": {
+   "row": 18
+  },
+  "excerpt": "tag=CRAH-102-02, type=crah, manufacturer=Vertiv, model=Liebert CW CW114, attributes_json={\"net_sensible_kw\":115,\"total_kw\":132,\"airflow_cfm\":17300,\"voltage\":\"460V/3ph/60Hz\",\"airflow\":\"downflow\",\"fan\":\"EC plug\",\"weight_lb\":1925}, room_id=L1-DH-102, submittal_id=SUB-238123-005, po_number=PO-30119, po_line=1, activity_id=A-1510",
+  "extracted_by": "csv"
+ },
+ {
+  "id": "ev_67d5c4c1e01f",
+  "source": "planned/drawings/A-101.svg",
+  "source_kind": "svg",
+  "sha256": "e25759d2e26ec344ed75a95798cc7fea1b336f6f2cc13ee18f2cdc22a76bd4b4",
+  "locator": {
+   "svg_element_id": "eq-CRAH-102-02"
+  },
+  "excerpt": "symbol CRAH-102-02 on A-101",
+  "extracted_by": "deterministic"
+ },
+ {
+  "id": "ev_78da809cfaa3",
+  "source": "captures/day04/MEET_0304_1000.wav",
+  "source_kind": "audio",
+  "sha256": "8f044ae5f361a90cea2450b75ce890ddcacd3b8cc331176c3b3d62fc442e9187",
+  "locator": {
+   "t_start": 1.52,
+   "t_end": 1.56
+  },
+  "excerpt": "PDU 2B stays in data hall 102, like the drawing.",
+  "extracted_by": "gemini-3.1-flash-lite"
+ }
+]

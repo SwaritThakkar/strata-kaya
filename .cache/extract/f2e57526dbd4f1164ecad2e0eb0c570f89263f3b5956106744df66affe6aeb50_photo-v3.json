@@ -1,0 +1,205 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "f2e57526dbd4f1164ecad2e0eb0c570f89263f3b5956106744df66affe6aeb50",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "generator",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.214,
+      0.256,
+      0.244,
+      0.302
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "GEN-03",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.532,
+      0.364,
+      0.585,
+      0.392
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "CAT",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.516,
+      0.398,
+      0.534,
+      0.407
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "3516C",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.536,
+      0.398,
+      0.564,
+      0.408
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "ekw",
+     "value": "2500",
+     "unit": "ekW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.566,
+       0.398,
+       0.596,
+       0.408
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.214,
+     0.256,
+     0.975,
+     0.65
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "GEN-03",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.532,
+     0.364,
+     0.585,
+     0.392
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CAT 3516C 2500 ekW",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.516,
+     0.398,
+     0.596,
+     0.408
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PAD 3 - CURING",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.194,
+     0.766,
+     0.322,
+     0.792
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "NO LOADS UNTIL 03/08",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.194,
+     0.795,
+     0.297,
+     0.807
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 668,
+ "latency_ms": 4358,
+ "test_fixture": false
+}

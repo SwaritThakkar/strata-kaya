@@ -1,0 +1,319 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "4a94262d3a3b8932323acba6e5af7a6fb1a2d3418ffcbde15b3fcf1c51cbbb4b",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "UPS",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.636,
+      0.542,
+      0.882,
+      0.705
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "SCHNEIDER ELECTRIC",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.652,
+      0.563,
+      0.871,
+      0.583
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "GALAXY VX UPS 1250kW",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.652,
+      0.583,
+      0.793,
+      0.603
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "1250",
+     "unit": "kW",
+     "confidence": 0.98,
+     "loc": {
+      "bbox": [
+       0.753,
+       0.583,
+       0.793,
+       0.603
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "crated",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.636,
+      0.542,
+      0.882,
+      0.705
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.636,
+     0.542,
+     0.882,
+     0.705
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "WH-BAY-03",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.789,
+     0.033,
+     0.887,
+     0.055
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "BAY 03",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.789,
+     0.063,
+     0.825,
+     0.074
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SCHNEIDER ELECTRIC",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.652,
+     0.563,
+     0.871,
+     0.583
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "GALAXY VX UPS 1250kW",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.652,
+     0.583,
+     0.793,
+     0.603
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TAG: UPS-2B",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.652,
+     0.603,
+     0.732,
+     0.623
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PO 30123 LN 1",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.652,
+     0.623,
+     0.727,
+     0.643
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "HANDLE WITH CARE",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.652,
+     0.643,
+     0.766,
+     0.663
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L",
+   "role": "signage",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.103,
+     0.183,
+     0.155,
+     0.245
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "K",
+   "role": "signage",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.166,
+     0.275,
+     0.203,
+     0.325
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "E",
+   "role": "signage",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.506,
+     0.275,
+     0.541,
+     0.322
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": {
+  "po_number": {
+   "value": "30123",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.652,
+     0.623,
+     0.727,
+     0.643
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "delivery_id": null,
+  "vendor": null,
+  "date": null,
+  "signature_present": null,
+  "notes": null
+ },
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 1096,
+ "latency_ms": 4663,
+ "test_fixture": false
+}

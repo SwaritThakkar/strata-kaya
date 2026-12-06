@@ -1,0 +1,171 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "68d7877591b303dc1d38647de69e45eb664c48fd814d8466243a87da0c31072e",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "switchboard",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.0,
+      0.0,
+      0.8,
+      1.0
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 46.2,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "SWBD-1A",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.127,
+      0.135,
+      0.208,
+      0.167
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 46.2,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [
+    {
+     "name": "amps",
+     "value": "4000",
+     "unit": "A",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.127,
+       0.187,
+       0.157,
+       0.205
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 46.2,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.16,
+       0.187,
+       0.215,
+       0.205
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 46.2,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 46.2,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 46.2,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "SWBD-1A",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.127,
+     0.135,
+     0.208,
+     0.167
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 46.2,
+    "page": null
+   }
+  },
+  {
+   "text": "4000A 480Y/277V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.127,
+     0.187,
+     0.215,
+     0.205
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 46.2,
+    "page": null
+   }
+  },
+  {
+   "text": "SIEMENS-ALLIS",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.297,
+     0.212,
+     0.337,
+     0.222
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 46.2,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 537,
+ "latency_ms": 3926,
+ "test_fixture": false
+}

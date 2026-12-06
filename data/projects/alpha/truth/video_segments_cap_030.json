@@ -1,0 +1,79 @@
+{
+ "capture_id": "cap_030",
+ "file": "captures/day09/WALK_0309_0900.mp4",
+ "duration": 88.0,
+ "segments": [
+  {
+   "segment": 1,
+   "t_start": 0.0,
+   "t_end": 16.0,
+   "narration_t_start": 0.6,
+   "narration_t_end": 9.8,
+   "narration": "Tuesday morning walk. Generator yard. GEN one and GEN two are on their pads. GEN three is out on pad three, still behind the barriers.",
+   "background_photo": "gen_dc",
+   "truth_note": "GEN-01/02/03 re-observed; no new findings",
+   "room_id": "SITE-YARD-GEN",
+   "tags": [
+    "GEN-01",
+    "GEN-02",
+    "GEN-03"
+   ]
+  },
+  {
+   "segment": 2,
+   "t_start": 16.0,
+   "t_end": 33.0,
+   "narration_t_start": 16.6,
+   "narration_t_end": 24.76,
+   "narration": "Transformer yard. TX one is finally set on its pad. Nameplate says three thousand K V A. That one's good now.",
+   "background_photo": "tx_2024",
+   "truth_note": "VERIFIED_MATCH TX-1",
+   "room_id": "SITE-YARD-TX",
+   "tags": [
+    "TX-1"
+   ]
+  },
+  {
+   "segment": 3,
+   "t_start": 33.0,
+   "t_end": 50.0,
+   "narration_t_start": 33.6,
+   "narration_t_end": 39.28,
+   "narration": "Main electrical room one eleven. Switchboard one A, landed and ready for terminations.",
+   "background_photo": "swgr",
+   "truth_note": "SWBD-1A re-observed",
+   "room_id": "L1-ELEC-111",
+   "tags": [
+    "SWBD-1A"
+   ]
+  },
+  {
+   "segment": 4,
+   "t_start": 50.0,
+   "t_end": 70.0,
+   "narration_t_start": 50.6,
+   "narration_t_end": 57.1,
+   "narration": "Hall one oh two. This is PDU two B, tag's clear on this one, sitting where the drawing has it.",
+   "background_photo": "pdu",
+   "truth_note": "VERIFIED_MATCH PDU-2B in L1-DH-102",
+   "room_id": "L1-DH-102",
+   "tags": [
+    "PDU-2B"
+   ]
+  },
+  {
+   "segment": 5,
+   "t_start": 70.0,
+   "t_end": 88.0,
+   "narration_t_start": 70.6,
+   "narration_t_end": 76.87,
+   "narration": "And this one in one oh two is still CRAH one oh one dash oh three, the hall one unit. Still needs to move.",
+   "background_photo": "ahu_beem",
+   "truth_note": "WRONG_LOCATION CRAH-101-03 re-observed (already raised on cap_029)",
+   "room_id": "L1-DH-102",
+   "tags": [
+    "CRAH-101-03"
+   ]
+  }
+ ]
+}

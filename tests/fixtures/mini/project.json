@@ -1,0 +1,3 @@
+{"id": "mini", "name": "Mini Test Hall (fixture)", "site_address": "1 Fixture Way, Testville", "timezone": "Asia/Kolkata",
+ "sim_start": "2027-01-04T07:00:00", "sim_end": "2027-01-08T18:00:00",
+ "levels": [{"id": "L3", "name": "Level 3", "drawing": "M-301"}, {"id": "L4", "name": "Level 4", "drawing": "M-401"}, {"id": "SITE", "name": "Site", "drawing": "C-101"}]}

@@ -1,0 +1,1 @@
+{"calls": [{"name": "verify_location", "args": {"room_id": "L1-ELEC-111"}, "sig": "ErcBCrQBAVjVB3tKLFxYovCNuMMvQyE6GzW9jDM3506UzWdS59kURS9I0MlS4VLe/kOQjzLwESNtXFaB9/Q0xeRETZYvBDsY9BLbREpAofosu8Lub7QlgILhhKn/UHNiSg7+VSWc12qt1KBxSRFffJH6zBw6gVqhgOe/3NDTso0LKLDjnOykwRl3pJSwc0ExumgNKCwoRKeB1MKMPw+JtNCAMj5NF04glGEbjHBewfz2Snk08OXzkFAV"}], "text": null, "usage": [2875, 26]}

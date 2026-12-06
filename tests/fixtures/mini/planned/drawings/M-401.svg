@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300">
+  <rect id="rm-401" data-room="L4-MECH-401" x="50" y="50" width="300" height="200" fill="none" stroke="#333"/>
+  <rect id="rm-402" data-room="L4-ELEC-402" x="380" y="50" width="250" height="200" fill="none" stroke="#333"/>
+  <g id="sym-ch-4b" data-tag="CH-4B" transform="translate(190,150)"><rect width="40" height="20"/></g>
+  <rect id="sym-xfmr-2" data-tag="XFMR-2" x="500" y="140" width="30" height="30"/>
+</svg>

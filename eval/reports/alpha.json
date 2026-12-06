@@ -1,0 +1,1044 @@
+{
+  "project_id": "alpha",
+  "provider": "cache",
+  "calibration": [
+    {
+      "bucket": "[0.00, 0.50]",
+      "findings": 2,
+      "correct": 2,
+      "precision": 1.0,
+      "needs_human": 2
+    },
+    {
+      "bucket": "[0.50, 0.70]",
+      "findings": 6,
+      "correct": 6,
+      "precision": 1.0,
+      "needs_human": 6
+    },
+    {
+      "bucket": "[0.70, 0.85]",
+      "findings": 7,
+      "correct": 7,
+      "precision": 1.0,
+      "needs_human": 2
+    },
+    {
+      "bucket": "[0.85, 1.00]",
+      "findings": 11,
+      "correct": 11,
+      "precision": 1.0,
+      "needs_human": 0
+    }
+  ],
+  "replay": {
+    "summary": "Replayed 35 capture(s); 24 new finding(s) still active (10 VERIFIED_MATCH, 3 CONFLICTING_DECISIONS, 2 AMBIGUOUS_IDENTITY, 1 SHORT_SHIPMENT, 1 DAMAGED_ON_ARRIVAL, 1 UNMATCHED_ITEM, 1 OVER_SHIPMENT, 1 INSTALL_BEFORE_APPROVAL, 1 AREA_NOT_READY, 1 SPEC_MISMATCH, 1 DECISION_NOT_IN_SYSTEM, 1 WRONG_LOCATION); 24 active in total",
+    "status": "needs_human"
+  },
+  "extraction_coverage": {
+    "captures": 35,
+    "with_extraction": 35,
+    "missing_cache_captures": [],
+    "complete": true
+  },
+  "findings": {
+    "expected": 24,
+    "predicted": 24,
+    "matched": 24,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "per_code": {
+      "AMBIGUOUS_IDENTITY": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "AREA_NOT_READY": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CONFLICTING_DECISIONS": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DAMAGED_ON_ARRIVAL": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DECISION_NOT_IN_SYSTEM": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "INSTALL_BEFORE_APPROVAL": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "OVER_SHIPMENT": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "SHORT_SHIPMENT": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "SPEC_MISMATCH": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "STALE_RECORD": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "UNMATCHED_ITEM": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "VERIFIED_MATCH": {
+        "expected": 10,
+        "predicted": 10,
+        "matched": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "WRONG_LOCATION": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "false_positives": [],
+    "false_negatives": []
+  },
+  "links": {
+    "expected": 51,
+    "correct": 46,
+    "accuracy": 0.902,
+    "incorrect": [
+      {
+        "capture_id": "cap_007",
+        "mention": "the second PDU",
+        "entity_tag": "PDU-2B",
+        "actual_tag": null,
+        "outcome": null,
+        "correct": false
+      },
+      {
+        "capture_id": "cap_016",
+        "mention": "the big Trane unit",
+        "entity_tag": "CH-4B",
+        "actual_tag": null,
+        "outcome": null,
+        "correct": false
+      },
+      {
+        "capture_id": "cap_016",
+        "mention": "the second PDU by the column",
+        "entity_tag": "PDU-2B",
+        "actual_tag": null,
+        "outcome": null,
+        "correct": false
+      },
+      {
+        "capture_id": "cap_016",
+        "mention": "the dented CRAH",
+        "entity_tag": "CRAH-102-02",
+        "actual_tag": null,
+        "outcome": null,
+        "correct": false
+      },
+      {
+        "capture_id": "cap_018",
+        "mention": "the dinged Liebert",
+        "entity_tag": "CRAH-102-02",
+        "actual_tag": null,
+        "outcome": null,
+        "correct": false
+      }
+    ]
+  },
+  "queries": {
+    "expected": 18,
+    "passed": 15,
+    "accuracy": 0.8333,
+    "checks": [
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "CH-4B",
+          "as_of": "2027-03-01T12:00:00-05:00"
+        },
+        "expected": {
+          "code": "LOCATED",
+          "entity_tag": "CH-4B",
+          "room_id": "WH-BAY-02",
+          "evidence_capture_ids": [
+            "cap_001",
+            "cap_002"
+          ]
+        },
+        "actual": {
+          "status": "ok",
+          "code": "LOCATED",
+          "entity_tag": "CH-4B",
+          "room_id": "WH-BAY-02",
+          "evidence_capture_ids": [
+            "cap_001",
+            "cap_002"
+          ],
+          "history_room_ids": [
+            "L4-MECH-402",
+            "WH-BAY-02"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "CH-4B",
+          "as_of": "2027-03-05T12:00:00-05:00"
+        },
+        "expected": {
+          "code": "LOCATED",
+          "entity_tag": "CH-4B",
+          "room_id": "SITE-LAYDOWN-A",
+          "evidence_capture_ids": [
+            "cap_015"
+          ],
+          "history_room_ids": [
+            "WH-BAY-02",
+            "SITE-LAYDOWN-A"
+          ]
+        },
+        "actual": {
+          "status": "needs_human",
+          "code": "LOCATED",
+          "entity_tag": "CH-4B",
+          "room_id": "SITE-LAYDOWN-A",
+          "evidence_capture_ids": [
+            "cap_015"
+          ],
+          "history_room_ids": [
+            "L3-MECH-302",
+            "L4-MECH-402",
+            "SITE-LAYDOWN-A",
+            "WH-BAY-02"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "CH-4B",
+          "as_of": "2027-03-10T18:00:00-05:00"
+        },
+        "expected": {
+          "code": "LOCATED",
+          "entity_tag": "CH-4B",
+          "room_id": "L3-MECH-302",
+          "evidence_capture_ids": [
+            "cap_025",
+            "cap_035"
+          ],
+          "history_room_ids": [
+            "WH-BAY-02",
+            "SITE-LAYDOWN-A",
+            "L3-MECH-302"
+          ]
+        },
+        "actual": {
+          "status": "ok",
+          "code": "LOCATED",
+          "entity_tag": "CH-4B",
+          "room_id": "L3-MECH-302",
+          "evidence_capture_ids": [
+            "cap_025",
+            "cap_035"
+          ],
+          "history_room_ids": [
+            "L3-MECH-302",
+            "L4-MECH-402",
+            "SITE-LAYDOWN-A",
+            "WH-BAY-02"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "the big Trane unit",
+          "as_of": "2027-03-10T18:00:00-05:00"
+        },
+        "expected": {
+          "status": "needs_human",
+          "candidate_tags": [
+            "CH-4A",
+            "CH-4B",
+            "CH-4C"
+          ],
+          "note": "description alone matches every Trane chiller; a system may also resolve via the 3/4 meeting nickname to CH-4B"
+        },
+        "actual": {
+          "status": "needs_human",
+          "code": "AMBIGUOUS_IDENTITY",
+          "entity_tag": null,
+          "room_id": null,
+          "evidence_capture_ids": [],
+          "history_room_ids": []
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "UPS-2B",
+          "as_of": "2027-03-04T18:00:00-05:00"
+        },
+        "expected": {
+          "code": "LOCATED",
+          "entity_tag": "UPS-2B",
+          "room_id": "WH-BAY-03",
+          "evidence_capture_ids": [
+            "cap_014"
+          ]
+        },
+        "actual": {
+          "status": "ok",
+          "code": "LOCATED",
+          "entity_tag": "UPS-2B",
+          "room_id": "WH-BAY-03",
+          "evidence_capture_ids": [
+            "cap_014"
+          ],
+          "history_room_ids": [
+            "L2-UPS-202",
+            "WH-BAY-03"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "UPS-2B",
+          "as_of": "2027-03-10T18:00:00-05:00"
+        },
+        "expected": {
+          "code": "LOCATED",
+          "entity_tag": "UPS-2B",
+          "room_id": "L2-UPS-202",
+          "evidence_capture_ids": [
+            "cap_034"
+          ],
+          "history_room_ids": [
+            "WH-BAY-03",
+            "L2-UPS-202"
+          ]
+        },
+        "actual": {
+          "status": "ok",
+          "code": "LOCATED",
+          "entity_tag": "UPS-2B",
+          "room_id": "L2-UPS-202",
+          "evidence_capture_ids": [
+            "cap_034"
+          ],
+          "history_room_ids": [
+            "L2-UPS-202",
+            "WH-BAY-03"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "TX-1",
+          "as_of": "2027-03-06T12:00:00-05:00"
+        },
+        "expected": {
+          "code": "LOCATED",
+          "entity_tag": "TX-1",
+          "room_id": "SITE-LAYDOWN-A",
+          "evidence_capture_ids": [
+            "cap_019"
+          ]
+        },
+        "actual": {
+          "status": "ok",
+          "code": "LOCATED",
+          "entity_tag": "TX-1",
+          "room_id": "SITE-LAYDOWN-A",
+          "evidence_capture_ids": [
+            "cap_019"
+          ],
+          "history_room_ids": [
+            "SITE-LAYDOWN-A",
+            "SITE-YARD-TX"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "TX-1",
+          "as_of": "2027-03-10T18:00:00-05:00"
+        },
+        "expected": {
+          "code": "LOCATED",
+          "entity_tag": "TX-1",
+          "room_id": "SITE-YARD-TX",
+          "evidence_capture_ids": [
+            "cap_030"
+          ],
+          "history_room_ids": [
+            "SITE-LAYDOWN-A",
+            "SITE-YARD-TX"
+          ]
+        },
+        "actual": {
+          "status": "ok",
+          "code": "LOCATED",
+          "entity_tag": "TX-1",
+          "room_id": "SITE-YARD-TX",
+          "evidence_capture_ids": [
+            "cap_030"
+          ],
+          "history_room_ids": [
+            "SITE-LAYDOWN-A",
+            "SITE-YARD-TX"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "where_is",
+        "args": {
+          "query": "VFD-CT-3",
+          "as_of": "2027-03-10T18:00:00-05:00"
+        },
+        "expected": {
+          "status": "no_match",
+          "note": "observed in SITE-LAYDOWN-A (cap_009) but not a project entity; a system may report the observation with needs_human, never a planned tag"
+        },
+        "actual": {
+          "status": "no_match",
+          "code": null,
+          "entity_tag": null,
+          "room_id": null,
+          "evidence_capture_ids": [],
+          "history_room_ids": []
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "what_was_decided",
+        "args": {
+          "topic": "CH-4B"
+        },
+        "expected": {
+          "decisions": [
+            {
+              "subject_tag": "CH-4B",
+              "change": "relocate",
+              "from_room_id": "L4-MECH-402",
+              "to_room_id": "L3-MECH-302",
+              "by_role": "superintendent",
+              "capture_id": "cap_016",
+              "active": true
+            }
+          ]
+        },
+        "actual": {
+          "needs_human": false,
+          "finding_codes": [
+            "DECISION_NOT_IN_SYSTEM"
+          ],
+          "decisions": [
+            {
+              "decision_id": "dec:cap_016#d1",
+              "sim_time": "2027-03-04T15:00:00.000000+00:00",
+              "action": "move",
+              "quote": "CH4B sets in mechanical 302, level three, instead of 402.",
+              "speaker_role": null,
+              "subjects": [
+                {
+                  "mention": "CH4B",
+                  "entity_id": "eq:CH-4B",
+                  "outcome": "link",
+                  "confidence": 0.94
+                }
+              ],
+              "to_room": "L3-MECH-302",
+              "to_text": "mechanical 302",
+              "t_start": 54.08,
+              "t_end": 61.0,
+              "capture_id": "cap_016",
+              "evidence_ids": [
+                "ev_4f94a6ca1c4f"
+              ],
+              "superseded_edges": [
+                "e:SPECIFIED_AT:4f7c754c49"
+              ],
+              "conflicts_with": [],
+              "status": "active",
+              "superseded_by": null,
+              "confidence": 0.85
+            },
+            {
+              "decision_id": "dec:cap_032#d1",
+              "sim_time": "2027-03-09T19:30:00.000000+00:00",
+              "action": "move",
+              "quote": "CH-4B -> MECH 302",
+              "speaker_role": null,
+              "subjects": [
+                {
+                  "mention": "CH-4B",
+                  "entity_id": "eq:CH-4B",
+                  "outcome": "link",
+                  "confidence": 0.95
+                }
+              ],
+              "to_room": "L3-MECH-302",
+              "to_text": "MECH 302",
+              "t_start": null,
+              "t_end": null,
+              "capture_id": "cap_032",
+              "evidence_ids": [
+                "ev_a8223e60e5cd"
+              ],
+              "superseded_edges": [],
+              "conflicts_with": [],
+              "status": "active",
+              "superseded_by": null,
+              "confidence": 0.93
+            }
+          ]
+        },
+        "passed": false
+      },
+      {
+        "query_tool": "what_was_decided",
+        "args": {
+          "topic": "PDU-2B"
+        },
+        "expected": {
+          "decisions": [
+            {
+              "subject_tag": "PDU-2B",
+              "change": "relocate",
+              "from_room_id": "L1-DH-102",
+              "to_room_id": "L1-DH-101",
+              "by_role": "superintendent",
+              "capture_id": "cap_007",
+              "active": false,
+              "superseded_by_capture_id": "cap_016"
+            },
+            {
+              "subject_tag": "PDU-2B",
+              "change": "keep_as_drawn",
+              "to_room_id": "L1-DH-102",
+              "by_role": "superintendent",
+              "capture_id": "cap_016",
+              "active": true
+            }
+          ]
+        },
+        "actual": {
+          "needs_human": false,
+          "finding_codes": [],
+          "decisions": [
+            {
+              "decision_id": "dec:cap_016#d2",
+              "sim_time": "2027-03-04T15:00:00.000000+00:00",
+              "action": "move",
+              "quote": "PDU 2B stays in data hall 102, like the drawing, nobody moves it.",
+              "speaker_role": null,
+              "subjects": [
+                {
+                  "mention": "PDU 2B",
+                  "entity_id": "eq:PDU-2B",
+                  "outcome": "link",
+                  "confidence": 0.93
+                }
+              ],
+              "to_room": "L1-DH-102",
+              "to_text": "data hall 102",
+              "t_start": 44.88,
+              "t_end": 49.58,
+              "capture_id": "cap_016",
+              "evidence_ids": [
+                "ev_ec225fc8325e"
+              ],
+              "superseded_edges": [],
+              "conflicts_with": [],
+              "status": "active",
+              "superseded_by": null,
+              "confidence": 0.93
+            }
+          ]
+        },
+        "passed": false
+      },
+      {
+        "query_tool": "what_was_decided",
+        "args": {
+          "topic": "CRAH-102-02"
+        },
+        "expected": {
+          "needs_human": true,
+          "decisions": [
+            {
+              "subject_tag": "CRAH-102-02",
+              "change": "return_to_vendor",
+              "by_role": "mep_coordinator",
+              "capture_id": "cap_016",
+              "active": true
+            },
+            {
+              "subject_tag": "CRAH-102-02",
+              "change": "keep_and_install",
+              "to_room_id": "L1-DH-102",
+              "by_role": "mechanical_foreman",
+              "capture_id": "cap_018",
+              "active": true
+            }
+          ],
+          "finding_code": "CONFLICTING_DECISIONS"
+        },
+        "actual": {
+          "needs_human": true,
+          "finding_codes": [
+            "CONFLICTING_DECISIONS"
+          ],
+          "decisions": [
+            {
+              "decision_id": "dec:cap_016#d3",
+              "sim_time": "2027-03-04T15:00:00.000000+00:00",
+              "action": "cancel",
+              "quote": "We send it back on an RMA, do not set it.",
+              "speaker_role": null,
+              "subjects": [
+                {
+                  "mention": "Liebert 102-02",
+                  "entity_id": "eq:CRAH-102-02",
+                  "outcome": "tentative",
+                  "confidence": 0.8
+                }
+              ],
+              "to_room": null,
+              "to_text": null,
+              "t_start": 2.88,
+              "t_end": 5.58,
+              "capture_id": "cap_016",
+              "evidence_ids": [
+                "ev_e5019b98fff7"
+              ],
+              "superseded_edges": [
+                "e:SCHEDULED_IN:600a311ef0"
+              ],
+              "conflicts_with": [],
+              "status": "superseded",
+              "superseded_by": "dec:cap_018#d1",
+              "confidence": 0.94
+            },
+            {
+              "decision_id": "dec:cap_018#d1",
+              "sim_time": "2027-03-05T12:20:00.000000+00:00",
+              "action": "approve",
+              "quote": "We're keeping it.",
+              "speaker_role": null,
+              "subjects": [
+                {
+                  "mention": "it",
+                  "entity_id": "eq:CRAH-102-02",
+                  "outcome": "tentative",
+                  "confidence": 0.8
+                }
+              ],
+              "to_room": null,
+              "to_text": null,
+              "t_start": 5.48,
+              "t_end": 6.68,
+              "capture_id": "cap_018",
+              "evidence_ids": [
+                "ev_697a8a8d8256"
+              ],
+              "superseded_edges": [
+                "e:SCHEDULED_IN:1b5cb1d81d"
+              ],
+              "conflicts_with": [
+                "dec:cap_016#d3"
+              ],
+              "status": "superseded",
+              "superseded_by": "dec:cap_018#d4",
+              "confidence": 0.98
+            },
+            {
+              "decision_id": "dec:cap_018#d2",
+              "sim_time": "2027-03-05T12:20:00.000000+00:00",
+              "action": "substitute",
+              "quote": "Vertiv's sending a new side panel, we swap it on site",
+              "speaker_role": null,
+              "subjects": [
+                {
+                  "mention": "side panel",
+                  "entity_id": "eq:CRAH-102-02",
+                  "outcome": "tentative",
+                  "confidence": 0.8
+                }
+              ],
+              "to_room": null,
+              "to_text": null,
+              "t_start": 6.98,
+              "t_end": 9.68,
+              "capture_id": "cap_018",
+              "evidence_ids": [
+                "ev_b032bcebcc85"
+              ],
+              "superseded_edges": [],
+              "conflicts_with": [],
+              "status": "active",
+              "superseded_by": null,
+              "confidence": 0.95
+            },
+            {
+              "decision_id": "dec:cap_018#d3",
+              "sim_time": "2027-03-05T12:20:00.000000+00:00",
+              "action": "move",
+              "quote": "we set it in hall 102 on Monday.",
+              "speaker_role": null,
+              "subjects": [
+                {
+                  "mention": "it",
+                  "entity_id": "eq:CRAH-102-02",
+                  "outcome": "tentative",
+                  "confidence": 0.8
+                }
+              ],
+              "to_room": "L1-DH-102",
+              "to_text": "hall 102",
+              "t_start": 10.08,
+              "t_end": 12.28,
+              "capture_id": "cap_018",
+              "evidence_ids": [
+                "ev_b4d9e4493d94"
+              ],
+              "superseded_edges": [],
+              "conflicts_with": [
+                "dec:cap_016#d3"
+              ],
+              "status": "conflicting",
+              "superseded_by": null,
+              "confidence": 0.85
+            },
+            {
+              "decision_id": "dec:cap_018#d4",
+              "sim_time": "2027-03-05T12:20:00.000000+00:00",
+              "action": "approve",
+              "quote": "Not shipping it back",
+              "speaker_role": null,
+              "subjects": [
+                {
+                  "mention": "it",
+                  "entity_id": "eq:CRAH-102-02",
+                  "outcome": "tentative",
+                  "confidence": 0.8
+                }
+              ],
+              "to_room": null,
+              "to_text": null,
+              "t_start": 12.68,
+              "t_end": 13.68,
+              "capture_id": "cap_018",
+              "evidence_ids": [
+                "ev_b1e19e1b6f40"
+              ],
+              "superseded_edges": [
+                "e:SCHEDULED_IN:787de42c50"
+              ],
+              "conflicts_with": [
+                "dec:cap_016#d3"
+              ],
+              "status": "conflicting",
+              "superseded_by": null,
+              "confidence": 0.96
+            }
+          ]
+        },
+        "passed": false
+      },
+      {
+        "query_tool": "what_was_decided",
+        "args": {
+          "room_id": "L3-MECH-302"
+        },
+        "expected": {
+          "decisions": [
+            {
+              "subject_tag": "CH-4B",
+              "change": "relocate",
+              "to_room_id": "L3-MECH-302",
+              "capture_id": "cap_016",
+              "active": true
+            }
+          ]
+        },
+        "actual": {
+          "needs_human": false,
+          "finding_codes": [
+            "DECISION_NOT_IN_SYSTEM"
+          ],
+          "decisions": [
+            {
+              "decision_id": "dec:cap_016#d1",
+              "sim_time": "2027-03-04T15:00:00.000000+00:00",
+              "action": "move",
+              "quote": "CH4B sets in mechanical 302, level three, instead of 402.",
+              "speaker_role": null,
+              "subjects": [
+                {
+                  "mention": "CH4B",
+                  "entity_id": "eq:CH-4B",
+                  "outcome": "link",
+                  "confidence": 0.94
+                }
+              ],
+              "to_room": "L3-MECH-302",
+              "to_text": "mechanical 302",
+              "t_start": 54.08,
+              "t_end": 61.0,
+              "capture_id": "cap_016",
+              "evidence_ids": [
+                "ev_4f94a6ca1c4f"
+              ],
+              "superseded_edges": [
+                "e:SPECIFIED_AT:4f7c754c49"
+              ],
+              "conflicts_with": [],
+              "status": "active",
+              "superseded_by": null,
+              "confidence": 0.85
+            },
+            {
+              "decision_id": "dec:cap_032#d1",
+              "sim_time": "2027-03-09T19:30:00.000000+00:00",
+              "action": "move",
+              "quote": "CH-4B -> MECH 302",
+              "speaker_role": null,
+              "subjects": [
+                {
+                  "mention": "CH-4B",
+                  "entity_id": "eq:CH-4B",
+                  "outcome": "link",
+                  "confidence": 0.95
+                }
+              ],
+              "to_room": "L3-MECH-302",
+              "to_text": "MECH 302",
+              "t_start": null,
+              "t_end": null,
+              "capture_id": "cap_032",
+              "evidence_ids": [
+                "ev_a8223e60e5cd"
+              ],
+              "superseded_edges": [],
+              "conflicts_with": [],
+              "status": "active",
+              "superseded_by": null,
+              "confidence": 0.93
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "verify_location",
+        "args": {
+          "room_id": "L1-DH-102",
+          "as_of": "2027-03-08T18:00:00-05:00"
+        },
+        "expected": {
+          "finding_codes": [
+            "WRONG_LOCATION",
+            "AMBIGUOUS_IDENTITY"
+          ],
+          "subject_tags": [
+            "CRAH-101-03"
+          ]
+        },
+        "actual": {
+          "finding_codes": [
+            "AMBIGUOUS_IDENTITY",
+            "CONFLICTING_DECISIONS",
+            "WRONG_LOCATION"
+          ],
+          "subject_tags": [
+            "CRAH-101-03",
+            "CRAH-102-02"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "verify_location",
+        "args": {
+          "room_id": "L3-MECH-302",
+          "as_of": "2027-03-07T18:00:00-05:00"
+        },
+        "expected": {
+          "finding_codes": [
+            "DECISION_NOT_IN_SYSTEM"
+          ],
+          "subject_tags": [
+            "CH-4B"
+          ],
+          "not_codes": [
+            "WRONG_LOCATION"
+          ]
+        },
+        "actual": {
+          "finding_codes": [
+            "DECISION_NOT_IN_SYSTEM"
+          ],
+          "subject_tags": [
+            "CH-4B"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "verify_location",
+        "args": {
+          "room_id": "L3-MECH-301",
+          "as_of": "2027-03-07T18:00:00-05:00"
+        },
+        "expected": {
+          "finding_codes": [
+            "VERIFIED_MATCH"
+          ],
+          "subject_tags": [
+            "P-CHW-1"
+          ],
+          "not_codes": [
+            "WRONG_LOCATION"
+          ]
+        },
+        "actual": {
+          "finding_codes": [
+            "VERIFIED_MATCH"
+          ],
+          "subject_tags": [
+            "P-CHW-1"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "site_snapshot",
+        "args": {
+          "as_of": "2027-03-03T18:00:00-05:00",
+          "room_id": "L3-MECH-302"
+        },
+        "expected": {
+          "observed_equipment_tags": [],
+          "note": "before the walk, nothing observed in 302"
+        },
+        "actual": {
+          "observed_equipment_tags": []
+        },
+        "passed": true
+      },
+      {
+        "query_tool": "site_snapshot",
+        "args": {
+          "as_of": "2027-03-08T18:00:00-05:00",
+          "room_id": "L3-MECH-302"
+        },
+        "expected": {
+          "observed_equipment_tags": [
+            "CH-4B"
+          ]
+        },
+        "actual": {
+          "observed_equipment_tags": [
+            "CH-4B"
+          ]
+        },
+        "passed": true
+      }
+    ]
+  },
+  "hallucination_audit": {
+    "violations": 0,
+    "bad_entity_ids": [],
+    "missing_evidence": [],
+    "missing_source_files": [],
+    "evidence_without_locator": [],
+    "evidence_checked": 794
+  },
+  "telemetry": {
+    "models": [
+      {
+        "model": "gemini-3.1-flash-lite",
+        "calls": 0,
+        "cache_hits": 35,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0
+      }
+    ],
+    "latency_ms": 1252
+  }
+}

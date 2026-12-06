@@ -1,0 +1,167 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "f7298b998e80077c62fa2fc1c1dabad149342da5dd1c6bcdf4f6fb29e74adfbe",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.98,
+   "t_end": 2.88,
+   "text": "Warehouse updated Monday morning.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 3.34,
+   "t_end": 10.02,
+   "text": "Bay 2 has both Trane Centravac crates, CH-4A and CH-4B, strapped down on cribbing.",
+   "speaker_role": null,
+   "confidence": 0.92
+  },
+  {
+   "t_start": 10.44,
+   "t_end": 14.68,
+   "text": "The third chiller, 4C, is still at the factory, no ship date yet.",
+   "speaker_role": null,
+   "confidence": 0.94
+  },
+  {
+   "t_start": 15.14,
+   "t_end": 17.32,
+   "text": "Nothing else moved out of Bay 2 today.",
+   "speaker_role": null,
+   "confidence": 0.96
+  }
+ ],
+ "decisions": [
+  {
+   "action": "other",
+   "quote": "Bay 2 has both Trane Centravac crates, CH-4A and CH-4B, strapped down on cribbing.",
+   "subject_mentions": [
+    "Trane Centravac crates",
+    "CH-4A",
+    "CH-4B"
+   ],
+   "to_location": null,
+   "from_location": "Bay 2",
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.92,
+   "loc": {
+    "bbox": null,
+    "t_start": 3.34,
+    "t_end": 10.02,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "Warehouse",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.98,
+    "t_end": 1.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Bay 2",
+   "kind": "location",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": null,
+    "t_start": 3.34,
+    "t_end": 3.7,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Trane Centravac crates",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 4.2,
+    "t_end": 5.0,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CH-4A",
+   "kind": "equipment",
+   "confidence": 0.97,
+   "loc": {
+    "bbox": null,
+    "t_start": 6.4,
+    "t_end": 6.8,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CH-4B",
+   "kind": "equipment",
+   "confidence": 0.97,
+   "loc": {
+    "bbox": null,
+    "t_start": 7.6,
+    "t_end": 8.0,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "chiller, 4C",
+   "kind": "equipment",
+   "confidence": 0.96,
+   "loc": {
+    "bbox": null,
+    "t_start": 10.8,
+    "t_end": 11.6,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "factory",
+   "kind": "location",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": null,
+    "t_start": 12.5,
+    "t_end": 13.0,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Bay 2",
+   "kind": "location",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": null,
+    "t_start": 16.4,
+    "t_end": 16.8,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 17.32,
+ "warnings": [],
+ "input_tokens": 767,
+ "output_tokens": 915,
+ "latency_ms": 4356,
+ "test_fixture": false
+}

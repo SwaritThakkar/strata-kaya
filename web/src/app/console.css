@@ -1,0 +1,86 @@
+/* Console-only styles: the sheet drawing and the screen-space overlay. */
+.sheet-drawing svg {
+  display: block;
+  overflow: visible;
+}
+.sheet-drawing #equipment {
+  opacity: 0.55;
+}
+.sheet-drawing .eq-t {
+  display: none;
+}
+.sheet-drawing .room {
+  transition: fill var(--dur-3) var(--ease);
+  vector-effect: non-scaling-stroke;
+  stroke-width: 3px;
+}
+.sheet-drawing .room.yard,
+.sheet-drawing .room.laydown,
+.sheet-drawing .room.gate {
+  stroke-width: 1.5px;
+}
+.sheet-drawing .room.is-lit {
+  fill: rgb(var(--c-ink) / 0.045);
+}
+
+.sheet-overlay .ldr line {
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+  fill: none;
+}
+.sheet-overlay .ldr line.tk {
+  stroke-dasharray: none;
+}
+.sheet-overlay .ldr-conflict line {
+  stroke: var(--conflict);
+}
+.sheet-overlay .ldr-muted line {
+  stroke: var(--ink-3);
+}
+.sheet-overlay .ldr-decision line {
+  stroke: var(--decision);
+  stroke-dasharray: 2 3;
+}
+.sheet-overlay text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.sheet-overlay .lbl {
+  font-weight: 500;
+}
+.sheet-overlay .lbl-ink {
+  fill: var(--ink);
+}
+.sheet-overlay .lbl-muted {
+  fill: var(--ink-2);
+}
+.sheet-overlay .lbl-sub {
+  fill: var(--ink-3);
+  font-family: var(--font-sans);
+}
+.sheet-overlay .stub {
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+.sheet-overlay .stub-conflict {
+  fill: var(--conflict);
+  stroke-width: 0;
+}
+.sheet-overlay .stub-muted {
+  fill: var(--ink-2);
+}
+.sheet-overlay .stub {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+}
+
+/* sigma's own layers sit on a transparent stage */
+.sheet canvas {
+  outline: none;
+}

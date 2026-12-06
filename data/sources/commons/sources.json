@@ -1,0 +1,330 @@
+{
+ "chiller_york": {
+  "title": "File:Chiller.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Chiller.jpg",
+  "author": "P199",
+  "license": "Public domain",
+  "license_url": "",
+  "description": "York International YT centrifugal water cooled chiller"
+ },
+ "chiller_brisbane": {
+  "title": "File:Chiller in a large commercial building, Brisbane.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Chiller_in_a_large_commercial_building,_Brisbane.jpg",
+  "author": "Kgbo",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "description": "Chiller in a large commercial building, Brisbane"
+ },
+ "chillers_rochester": {
+  "title": "File:Chillers in a district cooling.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Chillers_in_a_district_cooling.jpg",
+  "author": "Z22",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "description": "Chillers in a district cooling at University of Rochester in Rochester, New York."
+ },
+ "gen_dc": {
+  "title": "File:Data center backup generators.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Data_center_backup_generators.jpg",
+  "author": "Rsparks3",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "description": "Backup generators and electric power hardware at a data center in Mesa, AZ"
+ },
+ "gen_hospital": {
+  "title": "File:Power generator of a hospital data center.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Power_generator_of_a_hospital_data_center.jpg",
+  "author": "Mikael Häggström",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "description": "Diesel-powered generator of a hospital data center in Minnesota, to be used in case of a power outage."
+ },
+ "gen_cat": {
+  "title": "File:Cat Emergency Gen-Set.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Cat_Emergency_Gen-Set.jpg",
+  "author": "Bryansfiles",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "description": "This is a Caterpillar electric generator set used when there is disruption of utility power.  To get generator set sizing software go to...http://www.cat.com/cda/layout?x=7&amp;m=8703&amp;id=1174702"
+ },
+ "gen_bank": {
+  "title": "File:Una batteria di grossi generatori alimentati a gasolio in un Data Center in via di ultimazione.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Una_batteria_di_grossi_generatori_alimentati_a_gasolio_in_un_Data_Center_in_via_di_ultimazione.jpg",
+  "author": "Lapalmauz",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "description": "A bank of large diesel-powered generators at a nearly completed data center"
+ },
+ "tx_baltimore": {
+  "title": "File:Pad mount substation in Baltimore County, MD.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Pad_mount_substation_in_Baltimore_County,_MD.jpg",
+  "author": "Middle river exports",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "description": "Pad mount substation in Baltimore County, Maryland, United States (front view)"
+ },
+ "tx_2024": {
+  "title": "File:Pad-mounted Transformer Photo 2024.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Pad-mounted_Transformer_Photo_2024.jpg",
+  "author": "Simon-says-elkay",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "description": "2024 United States of America Pad-mounted transformer photo"
+ },
+ "tx_vermont": {
+  "title": "File:Pad-mounted electrical transformer.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Pad-mounted_electrical_transformer.jpg",
+  "author": "Tessa Bury",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "description": "A pad-mounted electrical distribution enclosure labeled “PAD 3” in South Burlington, Vermont, with snow accumulation and visible safety and rating markings."
+ },
+ "swgr": {
+  "title": "File:Electrical switchgear.JPG",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Electrical_switchgear.JPG",
+  "author": "P199",
+  "license": "Public domain",
+  "license_url": "",
+  "description": "Electrical switchgear, main electrical distribution room in a large building"
+ },
+ "ups_mge": {
+  "title": "File:MGE Uninterruptible Power Supply at NERSC.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:MGE_Uninterruptible_Power_Supply_at_NERSC.jpg",
+  "author": "Derrick Coetzee from Berkeley, CA, USA",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "description": "CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work."
+ },
+ "ups_room": {
+  "title": "File:UPS units in the main server room - IMG 0148.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:UPS_units_in_the_main_server_room_-_IMG_0148.jpg",
+  "author": "Jemimus",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "description": "UPS units in the main server room"
+ },
+ "batt": {
+  "title": "File:EPS 6000 Battery Cabinet.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:EPS_6000_Battery_Cabinet.jpg",
+  "author": "Robert.Harker",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "description": "UPS battery cabinet"
+ },
+ "crah": {
+  "title": "File:DHL Netherlands local site computer room air conditioning unit and ductwork - IMG 3295.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:DHL_Netherlands_local_site_computer_room_air_conditioning_unit_and_ductwork_-_IMG_3295.jpg",
+  "author": "Jemimus",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "description": "Pics of one of our local site computer rooms. I couldn't believe the way they \nPics of one of our local site computer rooms. I couldn't believe the way they had set up the air conditioning."
+ },
+ "datahall": {
+  "title": "File:DHL Netherlands local site computer room server racks (2) - IMG 3299.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:DHL_Netherlands_local_site_computer_room_server_racks_(2)_-_IMG_3299.jpg",
+  "author": "Jemimus",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "description": "Pics of one of our local site computer rooms. I couldn't believe the way they \nPics of one of our local site computer rooms. I couldn't believe the way they had set up the air conditioning."
+ },
+ "pdu": {
+  "title": "File:UPS PDU Power Mgmt Module.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:UPS_PDU_Power_Mgmt_Module.jpg",
+  "author": "Robert.Harker",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "description": "UPS PDU Power Mgmt Module"
+ },
+ "ats": {
+  "title": "File:Generator Transfer Switch Full.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Generator_Transfer_Switch_Full.jpg",
+  "author": "Robert.Harker",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "description": "Generator Transfer Switch Full"
+ },
+ "busway": {
+  "title": "File:Sample busbar trunking system.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Sample_busbar_trunking_system.jpg",
+  "author": "Blacky-CS",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "description": "busbar trunking system passing a wall"
+ },
+ "cabtray": {
+  "title": "File:Cabtray 19.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Cabtray_19.jpg",
+  "author": "Leotard",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "description": "Combination of busbar trunking system and wire cable trays"
+ },
+ "warehouse": {
+  "title": "File:Warehouse md17.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Warehouse_md17.jpg",
+  "author": "w:User:Paranoid",
+  "license": "Public domain",
+  "license_url": "",
+  "description": "Warehouse, Green Logistics Co., Kotka, Finland"
+ },
+ "warehouse2": {
+  "title": "File:Pallets for Gustav.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Pallets_for_Gustav.jpg",
+  "author": "Jacinta Quesada/FEMA",
+  "license": "Public domain",
+  "license_url": "",
+  "description": "Carville, LA, August 29, 2008 -- Interior of a warehouse where commodities are lined up on pallets, ready to be distributed. The Staging Site for commodities, water, MRES(Meals Ready to Eat), cots, an"
+ },
+ "laydown": {
+  "title": "File:Storage site - geograph.org.uk - 5944614.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Storage_site_-_geograph.org.uk_-_5944614.jpg",
+  "author": "John Baker",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "description": "Storage site"
+ },
+ "laydown2": {
+  "title": "File:Construction Storage Site in Cape Town CBD.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Construction_Storage_Site_in_Cape_Town_CBD.jpg",
+  "author": "Husskeyy",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "description": "Construction Storage Site in Cape Town CBD"
+ },
+ "dock": {
+  "title": "File:Modern loading dock.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Modern_loading_dock.jpg",
+  "author": "Mark LS",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "description": "A typical loading yard containing multiple loading docks. Modern loading docks are often equipped with a dock leveller, dock shelter, sectional overhead door and traffic light."
+ },
+ "pumps": {
+  "title": "File:Trane AquaStream 3G chiller (8c).jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Trane_AquaStream_3G_chiller_(8c).jpg",
+  "author": "Cjp24",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "description": "Two pumps of a Trane AquaStream 3G air-cooled liquid chiller using R-410A refrigerant; for a temporary ice rink in France."
+ },
+ "chiller_capitol": {
+  "title": "File:Capitol Power Plant Chiller (16654642165).jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Capitol_Power_Plant_Chiller_(16654642165).jpg",
+  "author": "USCapitol",
+  "license": "Public domain",
+  "license_url": "",
+  "description": "Chiller reaching the end of its life expectancy."
+ },
+ "chiller_bgsu": {
+  "title": "File:Chiller Plant Interior.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Chiller_Plant_Interior.jpg",
+  "author": "Mbrickn",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "description": "Interior of the Chiller Plant. Taken from entrance with permission of an on site worker."
+ },
+ "pump_pueblo": {
+  "title": "File:Pueblo Chemical Agent-Destruction Pilot Plant Chiller Pump (8747363729).jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Pueblo_Chemical_Agent-Destruction_Pilot_Plant_Chiller_Pump_(8747363729).jpg",
+  "author": "PEO ACWA",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "description": "A Pueblo Chemical Agent-Destruction Pilot Plant electrician terminates wiring for the Chiller Pump, foregroun. The Chiller Pumps supply chilled water to Air Handling Units which, in turn, will cool th"
+ },
+ "pump_pueblo2": {
+  "title": "File:Pueblo Chemical Agent-Destruction Pilot Plant Chiller Pump (9606585657).jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Pueblo_Chemical_Agent-Destruction_Pilot_Plant_Chiller_Pump_(9606585657).jpg",
+  "author": "PEO ACWA",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "description": "Pueblo Chemical Agent-Destruction Pilot Plant systemization technicians Heather McCrory and Ken Savage test a Chiller pump. Chiller pumps supply chilled water to Air Handling Units, which will cool th"
+ },
+ "ahu_p199": {
+  "title": "File:Air handling unit.JPG",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Air_handling_unit.JPG",
+  "author": "P199",
+  "license": "Public domain",
+  "license_url": "",
+  "description": "Air handling unit (AHU). Typical AHU components:\nSupply duct\nFan compartment\nFlexible connection\nHeating and/or cooling coil\nFilter compartment\nReturn and fresh air duct"
+ },
+ "ahu_beem": {
+  "title": "File:HVAC Air Handler Unit, pic1.JPG",
+  "page_url": "https://commons.wikimedia.org/wiki/File:HVAC_Air_Handler_Unit,_pic1.JPG",
+  "author": "Alf van Beem",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "description": "HVAC Air Handler Unit"
+ },
+ "ahu_brisbane": {
+  "title": "File:Air handling units in large commercial building, Brisbane.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Air_handling_units_in_large_commercial_building,_Brisbane.jpg",
+  "author": "Kgbo",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "description": "Air handling units in large commercial building, Brisbane"
+ },
+ "hall_bluewaters": {
+  "title": "File:Raised floors in Blue Waters computing facility (1).jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Raised_floors_in_Blue_Waters_computing_facility_(1).jpg",
+  "author": "Elizabeth K. Joseph",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "description": "Raised floors in Blue Waters computing facility"
+ },
+ "hall_bluewaters2": {
+  "title": "File:Raised floors in Blue Waters computing facility (2).jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Raised_floors_in_Blue_Waters_computing_facility_(2).jpg",
+  "author": "Elizabeth K. Joseph",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "description": "Raised floors in Blue Waters computing facility"
+ },
+ "hall_cern": {
+  "title": "File:CERN Server 03.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg",
+  "author": "Florian Hirzinger - www.fh-ap.com",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "description": "Server room in CERN (Switzerland)"
+ },
+ "gen_cummins": {
+  "title": "File:Cummins Generator.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Cummins_Generator.jpg",
+  "author": "Mbrickn",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "description": "A Cummins Generator at the Technology Building at Bowling Green State University."
+ },
+ "gen_cummins2": {
+  "title": "File:Cummins generator.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Cummins_generator.jpg",
+  "author": "Daniel Christensen (talk)",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "description": "Cummins generator"
+ },
+ "ats_cummins": {
+  "title": "File:Cummins Onan Transfer Switch Model No. OTPCB-4494345.JPG",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Cummins_Onan_Transfer_Switch_Model_No._OTPCB-4494345.JPG",
+  "author": "StcudorPrewoP",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "description": "This is a Cummins Onan manufactured transfer switch, a necessary component to most power systems."
+ },
+ "rtu_roof": {
+  "title": "File:Rooftop Packaged Units.JPG",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Rooftop_Packaged_Units.JPG",
+  "author": "P199",
+  "license": "Public domain",
+  "license_url": "",
+  "description": "Rooftop packaged air-conditioning and heating units"
+ },
+ "dock2": {
+  "title": "File:Warehouse Loading Dock.JPG",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Warehouse_Loading_Dock.JPG",
+  "author": "Jandrinov at English Wikipedia",
+  "license": "Public domain",
+  "license_url": "",
+  "description": "I took this picture. Jandrinov 02:28, 26 February 2006 (UTC)"
+ }
+}

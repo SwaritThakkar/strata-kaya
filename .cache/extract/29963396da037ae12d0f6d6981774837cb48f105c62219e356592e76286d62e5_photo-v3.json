@@ -1,0 +1,381 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "29963396da037ae12d0f6d6981774837cb48f105c62219e356592e76286d62e5",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "pad-mount transformer",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.173,
+      0.135,
+      0.918,
+      0.985
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "EATON",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.253,
+      0.433,
+      0.31,
+      0.453
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "COOPER POWER SERIES",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.248,
+      0.512,
+      0.38,
+      0.526
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "3000",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.248,
+       0.533,
+       0.302,
+       0.547
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "rise",
+     "value": "65",
+     "unit": "C",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.322,
+       0.533,
+       0.355,
+       0.547
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "13800",
+     "unit": "DELTA",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.248,
+       0.557,
+       0.338,
+       0.571
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277",
+     "unit": "LV",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.353,
+       0.557,
+       0.422,
+       0.571
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "impedance",
+     "value": "5.75",
+     "unit": "%",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.248,
+       0.581,
+       0.307,
+       0.595
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "staged",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.173,
+     0.135,
+     0.918,
+     0.985
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "LAYDOWN A",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.018,
+     0.028,
+     0.125,
+     0.051
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SITE-LAYDOWN-A",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.018,
+     0.058,
+     0.105,
+     0.073
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PED",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.133,
+     0.303,
+     0.174,
+     0.333
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EATON",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.253,
+     0.433,
+     0.31,
+     0.453
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EQUIPMENT TAG",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.253,
+     0.463,
+     0.31,
+     0.473
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TX-1",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.325,
+     0.458,
+     0.373,
+     0.493
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "COOPER POWER SERIES 3PH PAD-MOUNT",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.248,
+     0.512,
+     0.456,
+     0.526
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "3000 kVA 65C RISE",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.248,
+     0.533,
+     0.355,
+     0.547
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "HV 13800 DELTA LV 480Y/277",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.248,
+     0.557,
+     0.422,
+     0.571
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "IMP 5.75% FR3 FLUID",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.248,
+     0.581,
+     0.373,
+     0.595
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "WARNING NOTICE",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.733,
+     0.593,
+     0.808,
+     0.635
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 1365,
+ "latency_ms": 5324,
+ "test_fixture": false
+}

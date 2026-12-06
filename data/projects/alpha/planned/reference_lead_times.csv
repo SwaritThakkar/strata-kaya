@@ -1,0 +1,3 @@
+equipment_class,metric,value_low,value_high,unit,as_of,source_url,note
+transformer (all classes surveyed),average lead time,120,120,weeks,2024,https://www.woodmac.com/news/opinion/supply-shortages-and-an-inflexible-market-give-rise-to-high-power-transformer-lead-times/,"Wood Mackenzie (B. Boucher, 2 Apr 2024): up from about 50 weeks in 2021"
+large power transformer (substation / GSU),lead time range,80,210,weeks,2024,https://www.woodmac.com/news/opinion/supply-shortages-and-an-inflexible-market-give-rise-to-high-power-transformer-lead-times/,"Wood Mackenzie (B. Boucher, 2 Apr 2024)"

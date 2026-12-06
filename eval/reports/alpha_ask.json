@@ -1,0 +1,3289 @@
+{
+ "project": "alpha",
+ "provider": "auto",
+ "replay_s": 1.19,
+ "replay_summary": "Replayed 35 capture(s); 24 new finding(s) still active (10 VERIFIED_MATCH, 3 CONFLICTING_DECISIONS, 2 AMBIGUOUS_IDENTITY, 1 SHORT_SHIPMENT, 1 DAMAGED_ON_ARRIVAL, 1 UNMATCHED_ITEM, 1 OVER_SHIPMENT, 1 INSTALL_BEFORE_APPROVAL, 1 AREA_NOT_READY, 1 SPEC_MISMATCH, 1 DECISION_NOT_IN_SYSTEM, 1 WRONG_LOCATION); 24 active in total",
+ "rows": [
+  {
+   "id": "ask_01",
+   "dialog": "d1",
+   "kind": "text",
+   "question": "Where is CH-4B?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "CH-4B is currently located in L3-MECH-302. It was last observed there today, March 10, at 15:00.",
+   "spoken": "C H dash 4 B is currently located in L 3 M E C H 3 0 2. It was last observed there today, March 10, at 3 PM.",
+   "grounded": true,
+   "claims": 5,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CH-4B",
+    "L3-MECH-302"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg"
+   ],
+   "expected_sources": [
+    "captures/day07/IMG_4280.jpg",
+    "captures/day10/IMG_4366.jpg"
+   ],
+   "steps": [
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "CH-4B"
+     }
+    }
+   ],
+   "latency_ms": 223,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_02",
+   "dialog": "d1",
+   "kind": "follow_up",
+   "question": "Where was it on 5 March?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "Please confirm where CH-4B is; the last sighting is uncertain (0.55).",
+   "answer": "CH-4B was last seen in SITE-LAYDOWN-A. Specified for L3-MECH-302. Open question: Please confirm where CH-4B is; the last sighting is uncertain (0.55).",
+   "spoken": "CH 4B was last seen in Laydown Area A. Specified for Mechanical Room 302. Open question Please confirm where CH 4B is the last sighting is uncertain.",
+   "grounded": false,
+   "claims": 4,
+   "unsupported": 0,
+   "removed_from_draft": [
+    "5/3"
+   ],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CH-4B",
+    "SITE-LAYDOWN-A"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day04/IMG_4196.jpg",
+    "captures/day04/IMG_4196.jpg",
+    "captures/day04/IMG_4196.jpg",
+    "captures/day04/IMG_4196.jpg",
+    "captures/day04/MEET_0304_1000.wav"
+   ],
+   "expected_sources": [
+    "captures/day04/IMG_4196.jpg"
+   ],
+   "steps": [
+    "where_is:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "as_of": "2027-03-05T23:59:59-05:00",
+      "query": "CH-4B"
+     }
+    }
+   ],
+   "latency_ms": 16,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_03",
+   "dialog": "d1",
+   "kind": "follow_up",
+   "question": "Who decided to move it there?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "The decision to move CH-4B to L3-MECH-302 was made on March 4 and confirmed again on March 9. The records haven't caught up with these decisions yet, so they still show the original location of L4-MECH-402.",
+   "spoken": "The decision to move C H 4 B to L 3 M E C H 3 0 2 was made on March 4 and confirmed on March 9. The records haven't caught up with these decisions yet.",
+   "grounded": true,
+   "claims": 5,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "superintendent"
+   ],
+   "entities_ok": false,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day04/MEET_0304_1000.wav",
+    "captures/day09/IMG_4338.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg"
+   ],
+   "expected_sources": [
+    "captures/day04/MEET_0304_1000.wav"
+   ],
+   "steps": [
+    "what_was_decided:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "what_was_decided",
+     "args": {
+      "topic": "CH-4B"
+     }
+    }
+   ],
+   "latency_ms": 40,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_04",
+   "dialog": "d1",
+   "kind": "follow_up",
+   "question": "And where was it on day 1?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "On March 1, CH-4B was located in WH-BAY-02. It was observed there at 08:10 and 08:40 that day.",
+   "spoken": "On March first, C H 4 B was located in warehouse bay zero two. It was observed there at eight ten and eight forty that morning.",
+   "grounded": true,
+   "claims": 7,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "WH-BAY-02"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day01/IMG_4102.jpg",
+    "captures/day01/IMG_4102.jpg",
+    "captures/day01/IMG_4102.jpg",
+    "captures/day01/IMG_4102.jpg",
+    "captures/day01/IMG_4102.jpg",
+    "captures/day01/IMG_4102.jpg",
+    "captures/day01/VN_0301_0840.wav"
+   ],
+   "expected_sources": [
+    "captures/day01/IMG_4102.jpg"
+   ],
+   "steps": [
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "as_of": "2027-03-01T23:59:59-05:00",
+      "query": "CH-4B"
+     }
+    }
+   ],
+   "latency_ms": 12,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_05",
+   "dialog": "d2",
+   "kind": "salience",
+   "question": "Where is the big Trane unit?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "The Trane unit CH-4B is currently located in L3-MECH-302. It was last observed there today, March 10, at 15:00. If you meant CH-4A or CH-4C instead, just say.",
+   "spoken": "The Trane unit C H 4 B is currently located in L 3 M E C H 3 0 2. It was last observed there today, March 10, at 3 PM.",
+   "grounded": true,
+   "claims": 7,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CH-4B"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "resolve_reference:needs_human",
+    "graph_context:ok",
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "big Trane unit",
+      "room_hint": null,
+      "context_entities": []
+     }
+    },
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "CH-4A",
+       "CH-4B",
+       "CH-4C"
+      ],
+      "max_facts": 80
+     }
+    },
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "CH-4B"
+     }
+    }
+   ],
+   "latency_ms": 91,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_06",
+   "dialog": "d2",
+   "kind": "follow_up",
+   "question": "CH-4A",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "The chiller CH-4A is located in L4-MECH-401. It was last observed there on March 9 at 11:00.",
+   "spoken": "The chiller CH 4A is located in Chiller Plant North 401. It was last observed there on March 9 at 11:00.",
+   "grounded": true,
+   "claims": 5,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CH-4A",
+    "L4-MECH-401"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "CH-4A"
+     }
+    }
+   ],
+   "latency_ms": 22,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_07",
+   "dialog": "d2",
+   "kind": "clarify",
+   "question": "and the other one?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "Please confirm where CH-4C is; the last sighting is uncertain (0.50).",
+   "answer": "The chiller CH-4C has not been seen on site yet. It is specified for L4-MECH-402.",
+   "spoken": "The chiller C H 4 C has not been seen on site yet. It is specified for room L 4 M E C H 4 0 2.",
+   "grounded": true,
+   "claims": 2,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CH-4C"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "planned/equipment.csv",
+    "planned/drawings/M-401.svg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "where_is:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "CH-4C"
+     }
+    }
+   ],
+   "latency_ms": 19,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_08",
+   "dialog": "d3",
+   "kind": "text",
+   "question": "What was decided about PDU-2B?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "It was decided on March 4th that PDU-2B stays in L1-DH-102 as originally planned. No one is to move it.",
+   "spoken": "It was decided on March fourth that P D U dash two B stays in L one dash D H dash one zero two as originally planned. No one is to move it.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "PDU-2B",
+    "L1-DH-102"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day04/MEET_0304_1000.wav"
+   ],
+   "expected_sources": [
+    "captures/day09/WALK_0309_0900.mp4"
+   ],
+   "steps": [
+    "what_was_decided:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "what_was_decided",
+     "args": {
+      "topic": "PDU-2B"
+     }
+    }
+   ],
+   "latency_ms": 15,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_09",
+   "dialog": "d3",
+   "kind": "follow_up",
+   "question": "Is it in the right room now?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "Is the unit seen in L1-DH-102 really PDU-2B? Location/identity confidence is 0.72.",
+   "answer": "PDU-2B is in the right room, L1-DH-102. It was last seen installed there on March 9th.",
+   "spoken": "P D U two B is in the right room, L one D H one zero two. It was last seen installed there on March ninth.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "PDU-2B",
+    "L1-DH-102"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4"
+   ],
+   "expected_sources": [
+    "captures/day09/WALK_0309_0900.mp4"
+   ],
+   "steps": [
+    "verify_location:needs_human",
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "L1-DH-102"
+     }
+    },
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "PDU-2B"
+     }
+    }
+   ],
+   "latency_ms": 92,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 3,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_10",
+   "dialog": "d4",
+   "kind": "text",
+   "question": "Where was UPS-2B on 4 March?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "On 4 March, UPS-2B was located in WH-BAY-03. It was observed there in a crated state at 07:30 that morning.",
+   "spoken": "On March fourth, U P S two B was located in warehouse bay zero three. It was observed there in a crated state at seven thirty that morning.",
+   "grounded": true,
+   "claims": 5,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "UPS-2B",
+    "WH-BAY-03"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day04/IMG_4190.jpg",
+    "captures/day04/IMG_4190.jpg",
+    "captures/day04/IMG_4190.jpg",
+    "captures/day04/IMG_4190.jpg",
+    "captures/day04/IMG_4190.jpg",
+    "captures/day04/IMG_4190.jpg",
+    "captures/day04/IMG_4190.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "as_of": "2027-03-04T23:59:59-05:00",
+      "query": "UPS-2B"
+     }
+    }
+   ],
+   "latency_ms": 14,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_11",
+   "dialog": "d4",
+   "kind": "follow_up",
+   "question": "Where is it now?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "UPS-2B is currently located in L2-UPS-202. It was observed installed there today, 10 March, at 13:20.",
+   "spoken": "UPS 2B is currently located in UPS Room B 202. It was observed installed there today, 10 March, at 13:20.",
+   "grounded": true,
+   "claims": 5,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "UPS-2B",
+    "L2-UPS-202"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg"
+   ],
+   "expected_sources": [
+    "captures/day10/IMG_4360.jpg"
+   ],
+   "steps": [
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "UPS-2B"
+     }
+    }
+   ],
+   "latency_ms": 22,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_12",
+   "dialog": "d5",
+   "kind": "text",
+   "question": "Where was TX-1 on 6 March?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "TX-1 was last seen in SITE-LAYDOWN-A. Specified for SITE-YARD-TX.",
+   "spoken": "TX 1 was last seen in Laydown Area A. Specified for Transformer Yard.",
+   "grounded": false,
+   "claims": 1,
+   "unsupported": 0,
+   "removed_from_draft": [
+    "6/3"
+   ],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "TX-1",
+    "SITE-LAYDOWN-A"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day05/IMG_4230.jpg",
+    "captures/day05/IMG_4230.jpg",
+    "captures/day05/IMG_4230.jpg",
+    "captures/day05/IMG_4230.jpg",
+    "captures/day05/IMG_4230.jpg",
+    "captures/day05/IMG_4230.jpg"
+   ],
+   "expected_sources": [
+    "captures/day05/IMG_4230.jpg"
+   ],
+   "steps": [
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "as_of": "2027-03-06T23:59:59-05:00",
+      "query": "TX-1"
+     }
+    }
+   ],
+   "latency_ms": 15,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_13",
+   "dialog": "d5",
+   "kind": "follow_up",
+   "question": "Where is it now?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "TX-1 is currently located in SITE-YARD-TX. It was last observed there on March 9th at 09:00.",
+   "spoken": "T X dash 1 is currently located in the transformer yard. It was last observed there on March 9th at 9 AM.",
+   "grounded": true,
+   "claims": 4,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "TX-1",
+    "SITE-YARD-TX"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4"
+   ],
+   "expected_sources": [
+    "captures/day09/WALK_0309_0900.mp4"
+   ],
+   "steps": [
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "TX-1"
+     }
+    }
+   ],
+   "latency_ms": 23,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_14",
+   "dialog": "d6",
+   "kind": "text",
+   "question": "What is in L1-DH-102 that should not be there?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "Is the unit seen in L1-DH-102 really PDU-2B? Location/identity confidence is 0.72.",
+   "answer": "CRAH-101-03 is currently in L1-DH-102, but it is not planned for that room. The records show it was not expected there.",
+   "spoken": "C R A H one zero one dash zero three is currently in L one D H one zero two, but it is not planned for that room. The records show it was not expected there.",
+   "grounded": true,
+   "claims": 2,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CRAH-101-03"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [
+    "verify_location:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "L1-DH-102"
+     }
+    }
+   ],
+   "latency_ms": 32,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_15",
+   "dialog": "d7",
+   "kind": "text",
+   "question": "Is the right chiller in L3-MECH-302?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "Yes, CH-4B is in L3-MECH-302. A site decision moved it there from L4-MECH-402, though the official records haven't caught up yet.",
+   "spoken": "Yes, CH 4B is in Mechanical Room 302. A site decision moved it there from Chiller Plant South 402, though the official records haven't caught up yet.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CH-4B",
+    "L3-MECH-302"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg"
+   ],
+   "expected_sources": [
+    "captures/day07/IMG_4280.jpg",
+    "captures/day10/IMG_4366.jpg"
+   ],
+   "steps": [
+    "verify_location:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "L3-MECH-302"
+     }
+    }
+   ],
+   "latency_ms": 28,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_16",
+   "dialog": "d8",
+   "kind": "text",
+   "question": "What is in L3-MECH-301?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "Pump Room 301 (L3-MECH-301) currently contains P-CHW-1. The other planned units, P-CHW-2, P-CW-1, and P-CW-2, have not been seen in the room yet.",
+   "spoken": "Pump Room 301 currently contains P C H W 1. The other planned units, P C H W 2, P C W 1, and P C W 2, have not been seen in the room yet.",
+   "grounded": true,
+   "claims": 6,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "P-CHW-1"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "planned/rooms.csv",
+    "planned/drawings/M-301.svg",
+    "captures/day07/IMG_4286.jpg",
+    "captures/day07/IMG_4286.jpg",
+    "captures/day07/IMG_4286.jpg",
+    "captures/day07/IMG_4286.jpg",
+    "captures/day07/IMG_4286.jpg",
+    "captures/day07/IMG_4286.jpg",
+    "captures/day07/IMG_4286.jpg",
+    "captures/day07/IMG_4286.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "verify_location:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "L3-MECH-301"
+     }
+    }
+   ],
+   "latency_ms": 48,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_17",
+   "dialog": "d9",
+   "kind": "text",
+   "question": "Which equipment was set before its submittal was approved?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "SWBD-1B was installed before its submittal was approved. The records show submittal SUB-262413-002 rev 1 is currently marked as revise and resubmit.",
+   "spoken": "S W B D 1 B was installed before its submittal was approved. The records show the submittal is currently marked as revise and resubmit.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "SWBD-1B"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "planned/submittals.csv"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "get_changes:ok",
+    "site_snapshot:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "get_changes",
+     "args": {
+      "cursor": ""
+     }
+    },
+    {
+     "tool": "site_snapshot",
+     "args": {
+      "layer": "observed"
+     }
+    }
+   ],
+   "latency_ms": 158,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 3,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_18",
+   "dialog": "d10",
+   "kind": "text",
+   "question": "What's wrong with TX-2?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "TX-2 has a specification mismatch because its observed capacity is 2500 kVA instead of the planned 3000 kVA. Installation is currently on hold pending a spec check and an RFI regarding this deviation.",
+   "spoken": "T X dash 2 has a capacity mismatch. It is rated for 2500 k V A instead of the planned 3000. Installation is on hold while we review the spec and process an R F I.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "TX-2",
+    "2500"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day06/IMG_4263.jpg",
+    "planned/equipment.csv",
+    "planned/submittals.csv"
+   ],
+   "expected_sources": [
+    "captures/day06/IMG_4263.jpg"
+   ],
+   "steps": [
+    "verify_location:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "SITE-YARD-TX"
+     }
+    }
+   ],
+   "latency_ms": 29,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_19",
+   "dialog": "d11",
+   "kind": "text",
+   "question": "Was any delivery short?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "Yes, there is a short shipment on PO-30119 line 1. We received 5 of the 6 units ordered for the CRAH-101 and CRAH-102 series. One unit is currently missing from that delivery.",
+   "spoken": "Yes, there is a short shipment on P O three zero one one nine line one. We received five of the six units ordered for the C R A H units. One unit is currently missing.",
+   "grounded": true,
+   "claims": 6,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "PO-30119"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day02/IMG_4133.jpg",
+    "captures/day02/IMG_4133.jpg",
+    "captures/day02/IMG_4133.jpg",
+    "planned/po_lines.csv"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "get_changes:ok",
+    "site_snapshot:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "get_changes",
+     "args": {
+      "limit": 50
+     }
+    },
+    {
+     "tool": "site_snapshot",
+     "args": {
+      "layer": "observed"
+     }
+    }
+   ],
+   "latency_ms": 158,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 3,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_20",
+   "dialog": "d12",
+   "kind": "photo",
+   "question": "Is this in the right room?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "Yes, CH-4B is in the right room, L3-MECH-302. Although the original plans specified L4-MECH-402, a site decision moved it here, and the records haven't caught up yet.",
+   "spoken": "Yes, CH 4B is in the right room, Mechanical Room 302. Although the original plans specified Chiller Plant South 402, a site decision moved it here, and the records haven't caught up yet.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CH-4B",
+    "L3-MECH-302"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg"
+   ],
+   "expected_sources": [
+    "captures/day07/IMG_4280.jpg"
+   ],
+   "steps": [
+    "verify_location:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "L3-MECH-302"
+     }
+    }
+   ],
+   "latency_ms": 52,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 3,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_21",
+   "dialog": "d13",
+   "kind": "photo",
+   "question": "What is this unit and does it match the order?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "TX-2 is a 2500 kVA Eaton three-phase pad-mounted transformer. It does not match the order, which specifies a 3000 kVA unit.",
+   "spoken": "T X dash 2 is a twenty-five hundred k V A Eaton transformer. It does not match the order, which calls for a three thousand k V A unit.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "TX-2"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day06/IMG_4263.jpg",
+    "planned/equipment.csv",
+    "planned/drawings/C-101.svg",
+    "captures/day06/IMG_4263.jpg",
+    "planned/submittals.csv"
+   ],
+   "expected_sources": [
+    "captures/day06/IMG_4263.jpg"
+   ],
+   "steps": [
+    "verify_location:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "SITE-YARD-TX"
+     }
+    }
+   ],
+   "latency_ms": 30,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 3,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_22",
+   "dialog": "d14",
+   "kind": "photo",
+   "question": "Which unit is this and where does it belong?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "Please confirm where CRAH-102-02 is; the last sighting is uncertain (0.65).",
+   "answer": "The unit in L1-DOCK-120 is CRAH-102-02, which is currently marked as damaged. It is specified for installation in L1-DH-102.",
+   "spoken": "The unit in L1 DOCK 120 is C R A H 1 0 2 0 2, which is currently marked as damaged. It is specified for installation in L1 D H 1 0 2.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CRAH-102-02"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day02/IMG_4135.jpg",
+    "planned/equipment.csv",
+    "planned/drawings/A-101.svg"
+   ],
+   "expected_sources": [
+    "captures/day02/IMG_4135.jpg"
+   ],
+   "steps": [
+    "where_is:needs_human",
+    "graph_context:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "CRAH-102-02",
+      "as_of": null
+     }
+    },
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "CRAH-102-02"
+      ],
+      "as_of": null,
+      "max_facts": 12
+     }
+    }
+   ],
+   "latency_ms": 31,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_23",
+   "dialog": "d15",
+   "kind": "photo",
+   "question": "What is this drive?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "I couldn't find this in the site records. Which equipment tag or room do you mean?",
+   "answer": "That is an ABB ACH580 VFD drive currently staged in SITE-LAYDOWN-A. The site records do not show a planned item matching this unit.",
+   "spoken": "That is an A B B A C H five eighty V F D drive currently staged in laydown A. The site records do not show a planned item matching this unit.",
+   "grounded": true,
+   "claims": 1,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": true,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day02/IMG_4150.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "resolve_reference:no_match",
+    "resolve_reference:no_match"
+   ],
+   "step_args": [
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "ACH580",
+      "room_hint": null
+     }
+    },
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "drive",
+      "room_hint": null,
+      "context_entities": []
+     }
+    }
+   ],
+   "latency_ms": 21,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_24",
+   "dialog": "d16",
+   "kind": "photo",
+   "question": "Is this UPS where it should be?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "Yes, UPS-2B is correctly installed in room L2-UPS-202. It matches the planned specifications for that location.",
+   "spoken": "Yes, UPS 2B is correctly installed in room UPS Room B 202. It matches the planned specifications for that location.",
+   "grounded": true,
+   "claims": 2,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "UPS-2B",
+    "L2-UPS-202"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg"
+   ],
+   "expected_sources": [
+    "captures/day10/IMG_4360.jpg"
+   ],
+   "steps": [
+    "verify_location:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "L2-UPS-202"
+     }
+    }
+   ],
+   "latency_ms": 30,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 3,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_25",
+   "dialog": "d17",
+   "kind": "audio",
+   "question": "Where is TX1 right now?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "TX-1 is currently located in SITE-YARD-TX. It was last seen there on March 9th at 09:00.",
+   "spoken": "T X dash 1 is currently located in the transformer yard. It was last seen there yesterday morning at nine.",
+   "grounded": true,
+   "claims": 4,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "TX-1",
+    "SITE-YARD-TX"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "truth/ask_audio/q1.wav",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4"
+   ],
+   "expected_sources": [
+    "captures/day09/WALK_0309_0900.mp4"
+   ],
+   "steps": [
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "TX-1"
+     }
+    }
+   ],
+   "latency_ms": 26,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 3,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_26",
+   "dialog": "d18",
+   "kind": "audio",
+   "question": "What was decided about CH4B?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "It was decided to move CH-4B from L4-MECH-402 to L3-MECH-302. The records haven't caught up with this decision yet.",
+   "spoken": "It was decided to move C H 4 B from L 4 M E C H 4 0 2 to L 3 M E C H 3 0 2. The records haven't caught up with this decision yet.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CH-4B",
+    "L3-MECH-302"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "truth/ask_audio/q2.wav",
+    "captures/day04/MEET_0304_1000.wav",
+    "captures/day09/IMG_4338.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg"
+   ],
+   "expected_sources": [
+    "captures/day04/MEET_0304_1000.wav"
+   ],
+   "steps": [
+    "what_was_decided:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "what_was_decided",
+     "args": {
+      "topic": "CH-4B"
+     }
+    }
+   ],
+   "latency_ms": 38,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 3,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_27",
+   "dialog": "d19",
+   "kind": "audio",
+   "question": "Is generator GEN3 ready to be set on its pad?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "Is the unit seen in SITE-YARD-GEN really GEN-01? Location/identity confidence is 0.55.",
+   "answer": "GEN-03 is not ready to be set on its pad in SITE-YARD-GEN. The pad pour and cure for GEN-03 is still in progress, and the area is not yet ready. Records indicate we should hold off on setting the unit.",
+   "spoken": "G E N zero three is not ready to be set on its pad in the generator yard. The pad work is still in progress, so we need to hold off on setting the unit.",
+   "grounded": true,
+   "claims": 2,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "GEN-03"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "truth/ask_audio/q3.wav",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "planned/schedule.csv",
+    "planned/schedule.csv"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "resolve_reference:ok",
+    "verify_location:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "GEN3",
+      "room_hint": null,
+      "context_entities": []
+     }
+    },
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "SITE-YARD-GEN"
+     }
+    }
+   ],
+   "latency_ms": 37,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 3,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_28",
+   "dialog": "d20",
+   "kind": "audio",
+   "question": "What time does the concrete truck arrive tomorrow?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "I couldn't find this in the site records. Which equipment tag or room do you mean?",
+   "answer": "The site records do not show a scheduled arrival time for a concrete truck tomorrow.",
+   "spoken": "I checked the records, but there is no scheduled arrival time for a concrete truck tomorrow.",
+   "grounded": true,
+   "claims": 0,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": true,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "truth/ask_audio/q4.wav"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "get_changes:ok",
+    "what_was_decided:no_match"
+   ],
+   "step_args": [
+    {
+     "tool": "get_changes",
+     "args": {
+      "cursor": "2027-03-10T20:00:00+00:00"
+     }
+    },
+    {
+     "tool": "what_was_decided",
+     "args": {
+      "topic": "concrete",
+      "since": "2027-03-11T00:00:00Z"
+     }
+    }
+   ],
+   "latency_ms": 25,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 4,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_29",
+   "dialog": "d21",
+   "kind": "unanswerable",
+   "question": "What is the electrical foreman's phone number?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "I couldn't find this in the site records. Which equipment tag or room do you mean?",
+   "answer": "The site records do not contain the electrical foreman's phone number.",
+   "spoken": "I'm sorry, but the site records do not have the electrical foreman's phone number listed.",
+   "grounded": true,
+   "claims": 0,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": true,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [
+    "what_was_decided:no_match"
+   ],
+   "step_args": [
+    {
+     "tool": "what_was_decided",
+     "args": {
+      "topic": "electrical foreman"
+     }
+    }
+   ],
+   "latency_ms": 9940,
+   "gemini_calls": 2,
+   "gemini_cache_hits": 0,
+   "usd": 0.001516
+  },
+  {
+   "id": "ask_30",
+   "dialog": "d22",
+   "kind": "unanswerable",
+   "question": "Where is CH-9Z?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "'CH-9Z' is not in the project records. Can someone check the tag on the unit or send a nameplate photo?",
+   "answer": "I couldn't find any record of a unit tagged CH-9Z on this project. The closest tags we have are CH-4A, CH-4B, and CH-4C.",
+   "spoken": "I could not find any record of a unit tagged C H 9 Z on this project. The closest tags we have are C H 4 A, C H 4 B, and C H 4 C.",
+   "grounded": true,
+   "claims": 4,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": true,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [
+    "resolve_reference:no_match"
+   ],
+   "step_args": [
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "CH-9Z",
+      "room_hint": null,
+      "context_entities": []
+     }
+    }
+   ],
+   "latency_ms": 14,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_31",
+   "dialog": "d23",
+   "kind": "unanswerable",
+   "question": "Who supplied the cooling towers and when do they arrive?",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "I couldn't find this in the site records. Which equipment tag or room do you mean?",
+   "answer": "The site records do not contain any information regarding cooling towers or their supplier.",
+   "spoken": "I've checked the site records, but there is no information about cooling towers or who is supplying them.",
+   "grounded": true,
+   "claims": 0,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": true,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [
+    "resolve_reference:no_match"
+   ],
+   "step_args": [
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "cooling towers",
+      "room_hint": null,
+      "context_entities": []
+     }
+    }
+   ],
+   "latency_ms": 16,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_34",
+   "dialog": "d25",
+   "kind": "casual",
+   "question": "hey where did that big chiller end up?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "CH-4B is currently located in L3-MECH-302. It was moved there following a site decision. If you meant CH-4A or CH-4C instead, just say.",
+   "spoken": "C H 4 B is currently located in room L 3 M E C H 3 0 2. It was moved there following a site decision.",
+   "grounded": true,
+   "claims": 4,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CH-4B",
+    "L3-MECH-302"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day07/IMG_4280.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg"
+   ],
+   "expected_sources": [
+    "captures/day07/IMG_4280.jpg",
+    "captures/day10/IMG_4366.jpg"
+   ],
+   "steps": [
+    "resolve_reference:needs_human",
+    "graph_context:ok",
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "big chiller",
+      "room_hint": null,
+      "context_entities": []
+     }
+    },
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "CH-4A",
+       "CH-4B",
+       "CH-4C"
+      ],
+      "max_facts": 80
+     }
+    },
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "CH-4B"
+     }
+    }
+   ],
+   "latency_ms": 46,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_35",
+   "dialog": "d25",
+   "kind": "follow_up",
+   "question": "and the other two?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "CH-4A is verified in place in L4-MECH-401. CH-4C is still pending and scheduled for installation in L4-MECH-402 between March 22 and March 26.",
+   "spoken": "CH 4A is verified in place in Chiller Plant North 401. CH 4C is still pending and scheduled for installation in Chiller Plant South 402 between March 22 and March 26.",
+   "grounded": true,
+   "claims": 6,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CH-4A",
+    "CH-4C"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "planned/equipment.csv",
+    "planned/drawings/M-401.svg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "planned/equipment.csv",
+    "planned/drawings/M-401.svg",
+    "planned/schedule.csv"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "graph_context:ok",
+    "graph_context:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "CH-4A",
+       "CH-4C"
+      ],
+      "max_facts": 80
+     }
+    },
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "eq:CH-4A",
+       "eq:CH-4C"
+      ]
+     }
+    }
+   ],
+   "latency_ms": 26,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_36",
+   "dialog": "d26",
+   "kind": "aggregate",
+   "question": "anything I should worry about on level 1 today?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "You should prioritize moving CRAH-101-03 from L1-DH-102 to L1-DH-101 and addressing the unapproved installation of SWBD-1B. Additionally, there is damage reported on CRAH-102-02 and conflicting decisions regarding that unit.",
+   "spoken": "You should prioritize moving CRAH 101 03 from Data Hall 102 to Data Hall 101 and addressing the unapproved installation of SWBD 1B. Additionally, there is damage reported on CRAH 102 02 and conflicting decisions regarding that unit.",
+   "grounded": true,
+   "claims": 5,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CRAH-101-03",
+    "SWBD-1B"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "site_snapshot:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "site_snapshot",
+     "args": {
+      "as_of": "2027-03-10T20:00:00+00:00",
+      "max_nodes": 1
+     }
+    }
+   ],
+   "latency_ms": 137,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_37",
+   "dialog": "d27",
+   "kind": "group",
+   "question": "did the generator stuff ever get sorted?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "GEN-01 and GEN-02 are ready, but GEN-03 is still pending because SITE-YARD-GEN is not yet prepared for it. No decisions have been made to change the status of these units.",
+   "spoken": "GEN 01 and GEN 02 are ready, but GEN 03 is still pending because Generator Yard is not yet prepared for it. No decisions have been made to change the status of these units.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "GEN-01",
+    "GEN-02",
+    "GEN-03"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "planned/equipment.csv",
+    "planned/drawings/C-101.svg",
+    "captures/day01/IMG_4121.jpg",
+    "captures/day01/IMG_4121.jpg",
+    "captures/day01/IMG_4121.jpg",
+    "captures/day01/IMG_4121.jpg",
+    "captures/day01/IMG_4121.jpg",
+    "captures/day01/IMG_4121.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "graph_context:ok",
+    "what_was_decided:no_match"
+   ],
+   "step_args": [
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "GEN-01",
+       "GEN-02",
+       "GEN-03"
+      ],
+      "max_facts": 80
+     }
+    },
+    {
+     "tool": "what_was_decided",
+     "args": {
+      "room_id": "SITE-YARD-GEN",
+      "topic": "generator"
+     }
+    }
+   ],
+   "latency_ms": 27,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_38",
+   "dialog": "d28",
+   "kind": "smalltalk",
+   "question": "hi there",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "Hi! I can tell you where any piece of equipment is, what's in a room, what was decided on site, or what needs attention today. What do you need?",
+   "spoken": "Hi! I can tell you where any piece of equipment is, what's in a room, what was decided on site, or what needs attention today. What do you need?",
+   "grounded": true,
+   "claims": 0,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "rules",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [],
+   "step_args": [],
+   "latency_ms": 1,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 0,
+   "usd": 0
+  },
+  {
+   "id": "ask_39",
+   "dialog": "d28",
+   "kind": "smalltalk",
+   "question": "thanks, that's all",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "Anytime. Shout if anything else comes up on site.",
+   "spoken": "Anytime. Shout if anything else comes up on site.",
+   "grounded": true,
+   "claims": 0,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "rules",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [],
+   "step_args": [],
+   "latency_ms": 0,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 0,
+   "usd": 0
+  },
+  {
+   "id": "ask_40",
+   "dialog": "d29",
+   "kind": "typo",
+   "question": "wheres the genrator thats not ready yet?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "GEN-03 is located in SITE-YARD-GEN, but the area is not ready for it yet. The pad pour and cure for SITE-YARD-GEN is still in progress. If you meant GEN-01 or GEN-02 instead, just say.",
+   "spoken": "G E N zero three is in the generator yard, but the area is not ready yet. The pad pour and cure for the yard is still in progress.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "GEN-03"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "planned/schedule.csv",
+    "planned/schedule.csv",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "resolve_reference:needs_human",
+    "graph_context:ok",
+    "graph_context:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "generator",
+      "room_hint": null,
+      "context_entities": []
+     }
+    },
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "GEN-01",
+       "GEN-02",
+       "GEN-03"
+      ],
+      "max_facts": 80
+     }
+    },
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "GEN-03"
+      ]
+     }
+    }
+   ],
+   "latency_ms": 36,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_41",
+   "dialog": "d30",
+   "kind": "aggregate",
+   "question": "whats going on in the yard?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "There are 5 open items in the yards and laydown. Key issues include a kva mismatch for TX-2, a short shipment on PO-30119, and SITE-YARD-GEN not being ready for GEN-03. Additionally, there is an over shipment on PO-30125.",
+   "spoken": "There are 5 open items in the yards and laydown. Key issues include a kva mismatch for TX 2, a short shipment on PO 30119, and Generator Yard not being ready for GEN 03.",
+   "grounded": true,
+   "claims": 5,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "TX-2",
+    "GEN-03"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day06/IMG_4263.jpg",
+    "planned/equipment.csv",
+    "planned/submittals.csv",
+    "captures/day02/IMG_4133.jpg",
+    "captures/day02/IMG_4133.jpg",
+    "captures/day02/IMG_4133.jpg",
+    "planned/po_lines.csv",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg",
+    "captures/day06/IMG_4258.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "site_snapshot:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "site_snapshot",
+     "args": {
+      "as_of": "2027-03-10T20:00:00+00:00",
+      "max_nodes": 1
+     }
+    }
+   ],
+   "latency_ms": 138,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_42",
+   "dialog": "d31",
+   "kind": "multi_part",
+   "question": "Where is UPS-2B and what was decided about PDU-2B?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "UPS-2B is installed in L2-UPS-202. It was decided that PDU-2B stays in L1-DH-102 as originally planned.",
+   "spoken": "U P S two B is installed in L two U P S two zero two. It was decided that P D U two B stays in L one D H one zero two as originally planned.",
+   "grounded": true,
+   "claims": 4,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "UPS-2B",
+    "L2-UPS-202",
+    "PDU-2B"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg",
+    "captures/day10/IMG_4360.jpg"
+   ],
+   "expected_sources": [
+    "captures/day10/IMG_4360.jpg"
+   ],
+   "steps": [
+    "where_is:ok",
+    "what_was_decided:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "UPS-2B"
+     }
+    },
+    {
+     "tool": "what_was_decided",
+     "args": {
+      "topic": "PDU-2B"
+     }
+    }
+   ],
+   "latency_ms": 33,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_43",
+   "dialog": "d32",
+   "kind": "casual",
+   "question": "is TX-2 ok?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "TX-2 is not okay; it has a spec mismatch in SITE-YARD-TX. The observed 2500 kVA rating does not match the planned 3000 kVA, and there is a hold on its installation pending a spec check.",
+   "spoken": "T X dash 2 is not okay. It has a spec mismatch in the transformer yard. The observed rating is lower than planned, and there is a hold on its installation pending a spec check.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "TX-2"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day06/IMG_4263.jpg",
+    "planned/equipment.csv",
+    "planned/submittals.csv"
+   ],
+   "expected_sources": [
+    "captures/day06/IMG_4263.jpg"
+   ],
+   "steps": [
+    "verify_location:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "SITE-YARD-TX"
+     }
+    }
+   ],
+   "latency_ms": 29,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_44",
+   "dialog": "d32",
+   "kind": "follow_up",
+   "question": "why?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "TX-2 is flagged because its observed 2500 kVA rating does not match the 3000 kVA specified in the approved submittal SUB-261200-002. We have a hold on the installation pending a spec check.",
+   "spoken": "T X dash 2 is flagged because its observed 2500 k V A rating does not match the 3000 k V A specified. We have a hold on the installation pending a spec check.",
+   "grounded": true,
+   "claims": 4,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "2500",
+    "3000"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day06/IMG_4263.jpg",
+    "planned/equipment.csv",
+    "planned/submittals.csv"
+   ],
+   "expected_sources": [
+    "captures/day06/IMG_4263.jpg"
+   ],
+   "steps": [
+    "explain_finding:ok",
+    "explain_finding:no_match",
+    "graph_context:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "explain_finding",
+     "args": {
+      "finding_id": "fd_efb081b82e6b94a0"
+     }
+    },
+    {
+     "tool": "explain_finding",
+     "args": {
+      "finding_id": "fd_tx2_spec_mismatch"
+     }
+    },
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "TX-2"
+      ]
+     }
+    }
+   ],
+   "latency_ms": 60,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 3,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_45",
+   "dialog": "d32",
+   "kind": "follow_up",
+   "question": "what should I do?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "You should hold the installation of TX-2 and submit an RFI regarding the spec deviation. The unit's observed 2500 kVA rating does not match the 3000 kVA specified in the approved submittal.",
+   "spoken": "Hold the installation of T X dash 2 and submit an R F I for the spec deviation. The observed twenty-five hundred k V A rating does not match the three thousand k V A specified in the submittal.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "RFI"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": true,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day06/IMG_4263.jpg",
+    "planned/equipment.csv",
+    "planned/submittals.csv"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "explain_finding:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "explain_finding",
+     "args": {
+      "finding_id": "fd_efb081b82e6b94a0"
+     }
+    }
+   ],
+   "latency_ms": 25,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_46",
+   "dialog": "d33",
+   "kind": "aggregate",
+   "question": "what changed yesterday?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "Yesterday, three new items were added to the project, bringing the total to 15 open items. The recent verifications include CH-4A in L4-MECH-401, TX-1 in SITE-YARD-TX, and PDU-2B in L1-DH-102.",
+   "spoken": "Yesterday, three new items were added to the project, bringing the total to 15 open items. The recent verifications include CH 4A in Chiller Plant North 401, TX 1 in Transformer Yard, and PDU 2B in Data Hall 102.",
+   "grounded": true,
+   "claims": 6,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "TX-1",
+    "PDU-2B"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "captures/day09/IMG_4330.jpg",
+    "planned/equipment.csv",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4",
+    "captures/day09/WALK_0309_0900.mp4"
+   ],
+   "expected_sources": [
+    "captures/day09/WALK_0309_0900.mp4"
+   ],
+   "steps": [
+    "site_snapshot:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "site_snapshot",
+     "args": {
+      "as_of": "2027-03-10T00:00:00-05:00",
+      "max_nodes": 1
+     }
+    }
+   ],
+   "latency_ms": 132,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_47",
+   "dialog": "d34",
+   "kind": "casual",
+   "question": "Good morning! Is the right UPS in L2-UPS-201?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "Yes, the correct unit, UPS-2A, is installed in L2-UPS-201. It is a verified match according to the current site records.",
+   "spoken": "Yes, the correct unit, UPS 2A, is installed in UPS Room A 201. It is a verified match according to the current site records.",
+   "grounded": true,
+   "claims": 2,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "UPS-2A"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day03/IMG_4166.jpg",
+    "captures/day03/IMG_4166.jpg",
+    "captures/day03/IMG_4166.jpg",
+    "captures/day03/IMG_4166.jpg",
+    "captures/day03/IMG_4166.jpg",
+    "captures/day03/IMG_4166.jpg",
+    "captures/day03/IMG_4166.jpg",
+    "captures/day03/IMG_4166.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "verify_location:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "verify_location",
+     "args": {
+      "room_id": "L2-UPS-201"
+     }
+    }
+   ],
+   "latency_ms": 28,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_48",
+   "dialog": "d35",
+   "kind": "describe",
+   "question": "what is L1-ELEC-111",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "L1-ELEC-111 is Main Electrical Room 111, containing SWBD-1A, SWBD-1B, and ATS-1. SWBD-1A is verified, SWBD-1B was installed before submittal approval, and the identity of ATS-1 is currently unconfirmed.",
+   "spoken": "Main Electrical Room 111 is Main Electrical Room 111, containing SWBD 1A, SWBD 1B, and ATS 1. SWBD 1A is verified, SWBD 1B was installed before submittal approval, and the identity of ATS 1 is currently unconfirmed.",
+   "grounded": true,
+   "claims": 8,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "L1-ELEC-111",
+    "SWBD-1B"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "planned/rooms.csv",
+    "planned/drawings/A-101.svg",
+    "planned/submittals.csv",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "planned/equipment.csv",
+    "planned/drawings/A-101.svg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "graph_context:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "graph_context",
+     "args": {
+      "room_id": "L1-ELEC-111"
+     }
+    }
+   ],
+   "latency_ms": 20,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_49",
+   "dialog": "d36",
+   "kind": "salience",
+   "question": "where is the chiller",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "CH-4B is currently located in L3-MECH-302. It was last observed there today, March 10, at 15:00. If you meant CH-4A or CH-4C instead, just say.",
+   "spoken": "C H 4 B is currently located in L 3 M E C H 3 0 2. It was last observed there today, March 10, at 3 PM.",
+   "grounded": true,
+   "claims": 7,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CH-4B"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg",
+    "captures/day10/IMG_4366.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "resolve_reference:needs_human",
+    "graph_context:ok",
+    "where_is:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "chiller",
+      "room_hint": null,
+      "context_entities": []
+     }
+    },
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "CH-4A",
+       "CH-4B",
+       "CH-4C"
+      ],
+      "max_facts": 80
+     }
+    },
+    {
+     "tool": "where_is",
+     "args": {
+      "query": "CH-4B"
+     }
+    }
+   ],
+   "latency_ms": 46,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 2,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_50",
+   "dialog": "d37",
+   "kind": "describe",
+   "question": "tell me about PO-30119",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "PO-30119 covers 6 Vertiv Liebert CW114 chilled-water CRAH units, but only 5 have been received so far. These units are for CRAH-101-01, CRAH-101-02, CRAH-101-03, CRAH-102-01, CRAH-102-02, and CRAH-102-03.",
+   "spoken": "PO-30119 covers 6 Vertiv Liebert C W 114 chilled-water units, but only 5 have been received. They are for C R A H 101 01 through 03 and C R A H 102 01 through 03.",
+   "grounded": true,
+   "claims": 10,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "PO-30119",
+    "6"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "planned/po_lines.csv",
+    "captures/day02/IMG_4133.jpg",
+    "captures/day02/IMG_4133.jpg",
+    "captures/day02/IMG_4133.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "site_snapshot:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "site_snapshot",
+     "args": {
+      "max_nodes": 1
+     }
+    }
+   ],
+   "latency_ms": 120,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_51",
+   "dialog": "d38",
+   "kind": "project",
+   "question": "what's this project?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "This is Project Alpha - Hyperscale Data Center, Building 1, currently tracking 33 units across 20 areas. There are 14 open items as of March 10, including critical issues with CRAH-101-03 and SWBD-1B.",
+   "spoken": "This is Project Alpha Hyperscale Data Center, Building 1, currently tracking 33 units across 20 areas. There are 14 open items as of March 10, including critical issues with CRAH 101 03 and SWBD 1B.",
+   "grounded": true,
+   "claims": 7,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "Project Alpha"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "project.json",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "site_snapshot:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "site_snapshot",
+     "args": {
+      "as_of": "2027-03-10T20:00:00+00:00",
+      "max_nodes": 1
+     }
+    }
+   ],
+   "latency_ms": 142,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_52",
+   "dialog": "d39",
+   "kind": "count",
+   "question": "how many generators are there?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "There are 3 generators planned for SITE-YARD-GEN: GEN-01, GEN-02, and GEN-03. GEN-01 is verified in place, GEN-02 is ready, and SITE-YARD-GEN is not yet ready for GEN-03.",
+   "spoken": "There are 3 generators planned for Generator Yard GEN 01, GEN 02, and GEN 03. GEN 01 is verified in place, GEN 02 is ready, and Generator Yard is not yet ready for GEN 03.",
+   "grounded": true,
+   "claims": 7,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "GEN-01",
+    "GEN-02",
+    "GEN-03"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "planned/equipment.csv",
+    "planned/drawings/C-101.svg",
+    "planned/equipment.csv",
+    "planned/drawings/C-101.svg",
+    "planned/equipment.csv",
+    "planned/drawings/C-101.svg",
+    "captures/day01/IMG_4121.jpg",
+    "captures/day01/IMG_4121.jpg",
+    "captures/day01/IMG_4121.jpg",
+    "captures/day01/IMG_4121.jpg",
+    "captures/day01/IMG_4121.jpg",
+    "captures/day01/IMG_4121.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "graph_context:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "graph_context",
+     "args": {
+      "entities": [
+       "GEN-01",
+       "GEN-02",
+       "GEN-03"
+      ],
+      "max_facts": 80
+     }
+    }
+   ],
+   "latency_ms": 21,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_53",
+   "dialog": "d40",
+   "kind": "project",
+   "question": "what's on level 2?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "Level 2 contains rooms L2-BATT-203, L2-BATT-204, L2-UPS-201, and L2-UPS-202, with BATT-2A, BATT-2B, UPS-2A, and UPS-2B planned for those spaces. There are no open items on Level 2 as of today.",
+   "spoken": "Level two has battery and U P S rooms, with four units planned. There are no open issues on that level right now.",
+   "grounded": true,
+   "claims": 10,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "UPS-2A",
+    "UPS-2B"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [
+    "site_snapshot:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "site_snapshot",
+     "args": {
+      "as_of": "2027-03-10T20:00:00+00:00",
+      "max_nodes": 1
+     }
+    }
+   ],
+   "latency_ms": 116,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_54",
+   "dialog": "d41",
+   "kind": "aggregate",
+   "question": "what's open on the whole site?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "There are 14 open items on the site. Critical issues include CRAH-101-03 being in L1-DH-102 instead of L1-DH-101 and SWBD-1B installed before approval. High priority items are damage to CRAH-102-02 and a kva mismatch for TX-2.",
+   "spoken": "There are 14 open items on the site. Critical issues include CRAH 101 03 being in Data Hall 102 instead of Data Hall 101 and SWBD 1B installed before approval.",
+   "grounded": true,
+   "claims": 7,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "CRAH-101-03"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day08/IMG_4312.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg",
+    "captures/day05/IMG_4236.jpg"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "site_snapshot:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "site_snapshot",
+     "args": {
+      "as_of": "2027-03-10T20:00:00+00:00",
+      "max_nodes": 1
+     }
+    }
+   ],
+   "latency_ms": 117,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_55",
+   "dialog": "d42",
+   "kind": "describe",
+   "question": "what is DEL-0408?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "DEL-0408 is a delivery under PO-30119 that was expected at SITE-GATE-1 on 2027-03-02. Its current status is listed as expected.",
+   "spoken": "Delivery D E L zero four zero eight is under purchase order thirty thousand one hundred nineteen. It was expected at site gate one on March second, and it is still marked as expected.",
+   "grounded": true,
+   "claims": 4,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [
+    "DEL-0408",
+    "PO-30119"
+   ],
+   "entities_ok": true,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [
+    "planned/deliveries.csv"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "site_snapshot:needs_human"
+   ],
+   "step_args": [
+    {
+     "tool": "site_snapshot",
+     "args": {
+      "max_nodes": 1
+     }
+    }
+   ],
+   "latency_ms": 148,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_56",
+   "dialog": "d43",
+   "kind": "unanswerable",
+   "question": "tell me about CH-9Z",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "'CH-9Z' is not in the project records. Can someone check the tag on the unit or send a nameplate photo?",
+   "answer": "I couldn't find any record for CH-9Z in the project. The closest tags I have are CH-4A, CH-4B, and CH-4C.",
+   "spoken": "I could not find any record for C H 9 Z in the project. The closest tags I have are C H 4 A, C H 4 B, and C H 4 C.",
+   "grounded": true,
+   "claims": 4,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "gemini",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": true,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [
+    "resolve_reference:no_match"
+   ],
+   "step_args": [
+    {
+     "tool": "resolve_reference",
+     "args": {
+      "text": "CH-9Z",
+      "room_hint": null,
+      "context_entities": []
+     }
+    }
+   ],
+   "latency_ms": 13,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_57",
+   "dialog": "d44",
+   "kind": "general",
+   "question": "what's a submittal?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "General knowledge, not from this project's records: A submittal is a document or sample provided by a contractor to the design team for approval before materials are purchased or installed. It ensures that the products meet the project specifications and design intent. You typically review these to confirm you are using the correct materials for the job.",
+   "spoken": "General knowledge, not from this project's records A submittal is a document or sample provided by a contractor to the design team for approval before materials are purchased or installed.",
+   "grounded": true,
+   "claims": 0,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "rules",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": false,
+   "expect_general": true,
+   "general_ok": true,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [],
+   "step_args": [],
+   "latency_ms": 1,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_58",
+   "dialog": "d45",
+   "kind": "general",
+   "question": "why does a transformer need a concrete pad?",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "General knowledge, not from this project's records: A concrete pad provides a stable, level foundation to prevent the heavy transformer from settling or shifting over time. It also keeps the equipment elevated above ground moisture to prevent corrosion and electrical hazards. Additionally, the pad acts as a fire barrier and helps dissipate heat generated during operation.",
+   "spoken": "General knowledge, not from this project's records A concrete pad provides a stable, level foundation to prevent the heavy transformer from settling or shifting over time.",
+   "grounded": true,
+   "claims": 0,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "rules",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": false,
+   "expect_general": true,
+   "general_ok": true,
+   "follow_up": false,
+   "telling": null,
+   "draft": false,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [],
+   "step_args": [],
+   "latency_ms": 1,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  },
+  {
+   "id": "ask_32",
+   "dialog": "d24",
+   "kind": "telling",
+   "question": "We just moved PDU-2A to Data Hall 101",
+   "status": "needs_human",
+   "needs_human": true,
+   "human_question": "Confirm logging this capture to the site record?",
+   "answer": "I can log this as a voice capture in L1-DH-101: \"We just moved PDU-2A to Data Hall 101\". Say confirm to add it to the site record, or cancel.",
+   "spoken": "I can log this as a voice capture in Data Hall 101 We just moved PDU 2A to Data Hall 101. Say confirm to add it to the site record, or cancel.",
+   "grounded": true,
+   "claims": 3,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "rules",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": true,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": "draft",
+   "draft": true,
+   "ingested": false,
+   "cited_sources": [],
+   "expected_sources": [],
+   "steps": [],
+   "step_args": [],
+   "latency_ms": 991,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 0,
+   "usd": 0
+  },
+  {
+   "id": "ask_33",
+   "dialog": "d24",
+   "kind": "telling",
+   "question": "confirm",
+   "status": "ok",
+   "needs_human": false,
+   "human_question": null,
+   "answer": "Capture up_27ead9362264 in L1-DH-101 (location confidence 0.90): no findings.",
+   "spoken": "Capture up 27ead9362264 in Data Hall 101 no findings.",
+   "grounded": true,
+   "claims": 2,
+   "unsupported": 0,
+   "removed_from_draft": [],
+   "planner": "confirm",
+   "notes": [],
+   "entities_expected": [],
+   "entities_ok": null,
+   "expect_needs_human": false,
+   "expect_general": false,
+   "general_ok": null,
+   "follow_up": false,
+   "telling": "ingested",
+   "draft": false,
+   "ingested": true,
+   "cited_sources": [
+    "captures/uploads/tell_7d6c40e3687b1051.aiff",
+    "captures/uploads/tell_7d6c40e3687b1051.aiff",
+    "captures/uploads/tell_7d6c40e3687b1051.aiff"
+   ],
+   "expected_sources": [],
+   "steps": [
+    "ingest_capture:ok"
+   ],
+   "step_args": [
+    {
+     "tool": "ingest_capture",
+     "args": {
+      "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/data/projects/alpha/captures/uploads/tell_7d6c40e3687b1051.aiff",
+      "kind": "voice",
+      "location_hint": "L1-DH-101",
+      "note": "We just moved PDU-2A to Data Hall 101",
+      "sim_time": "2027-03-10T20:00:00+00:00"
+     }
+    }
+   ],
+   "latency_ms": 85,
+   "gemini_calls": 0,
+   "gemini_cache_hits": 1,
+   "usd": 0.0
+  }
+ ],
+ "metrics": {
+  "items": 58,
+  "entity_accuracy": 0.978,
+  "entity_items": 46,
+  "follow_up_resolution": 0.909,
+  "follow_up_items": 11,
+  "grounding_rate": 1.0,
+  "claims_checked": 221,
+  "answers_with_draft_claims_removed": 2,
+  "citation_precision_captures": 0.828,
+  "citation_recall_captures": 0.909,
+  "abstention_precision": 0.538,
+  "abstention_recall": 1.0,
+  "general_knowledge_ok": "2/2",
+  "telling_ok": true,
+  "latency_p50_ms": 30,
+  "latency_p95_ms": 158,
+  "gemini_calls": 2,
+  "gemini_cache_hits": 104,
+  "usd_total": 0.00152,
+  "usd_per_turn": 2.6e-05,
+  "planners": {
+   "gemini": 52,
+   "rules": 5,
+   "confirm": 1
+  }
+ }
+}

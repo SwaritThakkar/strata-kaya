@@ -1,0 +1,433 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "0e33ed27d8a62b2a74a403d3335dbb3ae1175fa4a7244ad9563e9038ed8afdba",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "pump",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.058,
+      0.485,
+      0.295,
+      0.625
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "BELL & GOSSETT",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.085,
+      0.505,
+      0.203,
+      0.523
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "e-1510",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.118,
+      0.57,
+      0.155,
+      0.582
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "flow",
+     "value": "1500",
+     "unit": "GPM",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.085,
+       0.59,
+       0.115,
+       0.6
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "head",
+     "value": "90",
+     "unit": "FT",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.135,
+       0.59,
+       0.155,
+       0.6
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "power",
+     "value": "50",
+     "unit": "HP",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.085,
+       0.605,
+       0.105,
+       0.615
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 0.95,
+     "loc": {
+      "bbox": [
+       0.11,
+       0.605,
+       0.135,
+       0.615
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "staged",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.058,
+     0.485,
+     0.295,
+     0.625
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "pump",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.705,
+      0.545,
+      0.775,
+      0.655
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "staged",
+    "confidence": 0.7,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.705,
+     0.545,
+     0.775,
+     0.655
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "pump",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.765,
+      0.545,
+      0.965,
+      0.725
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "staged",
+    "confidence": 0.7,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.765,
+     0.545,
+     0.965,
+     0.725
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "BELL & GOSSETT",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.085,
+     0.505,
+     0.203,
+     0.523
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EQUIPMENT TAG",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.085,
+     0.53,
+     0.155,
+     0.54
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "P-CHW-1",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.165,
+     0.525,
+     0.245,
+     0.555
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SERIES e-1510",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.085,
+     0.57,
+     0.155,
+     0.582
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "END SUCTION",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.165,
+     0.57,
+     0.225,
+     0.582
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1500 GPM @ 90 FT",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.085,
+     0.59,
+     0.155,
+     0.6
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "50 HP 460V",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.085,
+     0.605,
+     0.135,
+     0.615
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L3-MECH-301",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.635,
+     0.165,
+     0.745,
+     0.195
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PUMP ROOM",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.635,
+     0.2,
+     0.695,
+     0.215
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 1375,
+ "latency_ms": 5722,
+ "test_fixture": false
+}

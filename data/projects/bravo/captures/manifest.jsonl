@@ -1,0 +1,12 @@
+{"capture_id":"cap_b01","sim_time":"2027-05-10T07:30:00-05:00","kind":"slip","file":"captures/0510/PXL_0510_0730.jpg","device_id":"tab-recv-02","location_hint":"SITE-GATE-E","hint_source":"qr_door_tag","note":"pumps in"}
+{"capture_id":"cap_b02","sim_time":"2027-05-10T09:15:00-05:00","kind":"nameplate","file":"captures/0510/PXL_0510_0915.jpg","device_id":"phone-fm-01","location_hint":"CUP-B1-104","hint_source":"qr_door_tag","note":null}
+{"capture_id":"cap_b03","sim_time":"2027-05-10T11:40:00-05:00","kind":"photo","file":"captures/0510/PXL_0510_1140.jpg","device_id":"phone-fm-01","location_hint":null,"hint_source":null,"note":"crate by the dock"}
+{"capture_id":"cap_b04","sim_time":"2027-05-10T14:05:00-05:00","kind":"voice","file":"captures/0510/REC_0510_1405.wav","device_id":"phone-fm-01","location_hint":null,"hint_source":null,"note":null}
+{"capture_id":"cap_b05","sim_time":"2027-05-11T08:20:00-05:00","kind":"nameplate","file":"captures/0511/PXL_0511_0820.jpg","device_id":"phone-ct-04","location_hint":"CUP-L1-112","hint_source":"ble_beacon","note":null}
+{"capture_id":"cap_b06","sim_time":"2027-05-11T10:10:00-05:00","kind":"photo","file":"captures/0511/PXL_0511_1010.jpg","device_id":"phone-ct-04","location_hint":"CUP-L1-114","hint_source":"qr_door_tag","note":null}
+{"capture_id":"cap_b07","sim_time":"2027-05-11T13:30:00-05:00","kind":"slip","file":"captures/0511/PXL_0511_1330.jpg","device_id":"tab-recv-02","location_hint":"SITE-GATE-E","hint_source":"qr_door_tag","note":null}
+{"capture_id":"cap_b08","sim_time":"2027-05-12T09:00:00-05:00","kind":"photo","file":"captures/0512/PXL_0512_0900.jpg","device_id":"phone-fm-01","location_hint":"CUP-R1-202","hint_source":"ble_beacon","note":"crane day"}
+{"capture_id":"cap_b09","sim_time":"2027-05-12T10:30:00-05:00","kind":"photo","file":"captures/0512/PXL_0512_1030.jpg","device_id":"phone-fm-01","location_hint":"CUP-R1-201","hint_source":"qr_door_tag","note":null}
+{"capture_id":"cap_b10","sim_time":"2027-05-12T13:45:00-05:00","kind":"photo","file":"captures/0512/PXL_0512_1345.jpg","device_id":"phone-ct-04","location_hint":"CUP-B1-106","hint_source":"ble_beacon","note":null}
+{"capture_id":"cap_b11","sim_time":"2027-05-13T07:50:00-05:00","kind":"voice","file":"captures/0513/REC_0513_0750.wav","device_id":"phone-ct-04","location_hint":null,"hint_source":null,"note":null}
+{"capture_id":"cap_b12","sim_time":"2027-05-13T11:00:00-05:00","kind":"nameplate","file":"captures/0513/PXL_0513_1100.jpg","device_id":"phone-fm-01","location_hint":"CUP-B1-104","hint_source":"qr_door_tag","note":null}

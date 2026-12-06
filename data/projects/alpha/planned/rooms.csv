@@ -1,0 +1,21 @@
+room_id,level_id,name,kind,drawing_sheet,svg_element_id,x,y
+L1-DH-101,L1,Data Hall 101,room,A-101,rm-L1-DH-101,365.0,285.0
+L1-DH-102,L1,Data Hall 102,room,A-101,rm-L1-DH-102,365.0,615.0
+L1-ELEC-110,L1,MV Switchgear Room 110,room,A-101,rm-L1-ELEC-110,740.0,230.0
+L1-ELEC-111,L1,Main Electrical Room 111,room,A-101,rm-L1-ELEC-111,740.0,450.0
+L1-DOCK-120,L1,Loading Dock 120,room,A-101,rm-L1-DOCK-120,1040.0,285.0
+L2-UPS-201,L2,UPS Room A 201,room,E-201,rm-L2-UPS-201,290.0,285.0
+L2-UPS-202,L2,UPS Room B 202,room,E-201,rm-L2-UPS-202,590.0,285.0
+L2-BATT-203,L2,Battery Room A 203,room,E-201,rm-L2-BATT-203,290.0,560.0
+L2-BATT-204,L2,Battery Room B 204,room,E-201,rm-L2-BATT-204,590.0,560.0
+L3-MECH-301,L3,Pump Room 301,room,M-301,rm-L3-MECH-301,365.0,340.0
+L3-MECH-302,L3,Mechanical Room 302,room,M-301,rm-L3-MECH-302,815.0,340.0
+L4-MECH-401,L4,Chiller Plant North 401,room,M-401,rm-L4-MECH-401,365.0,395.0
+L4-MECH-402,L4,Chiller Plant South 402,room,M-401,rm-L4-MECH-402,890.0,395.0
+SITE-YARD-GEN,SITE,Generator Yard,yard,C-101,rm-SITE-YARD-GEN,365.0,285.0
+SITE-YARD-TX,SITE,Transformer Yard,yard,C-101,rm-SITE-YARD-TX,740.0,230.0
+SITE-LAYDOWN-A,SITE,Laydown Area A,laydown,C-101,rm-SITE-LAYDOWN-A,365.0,725.0
+SITE-GATE-1,SITE,Gate 1,gate,C-101,rm-SITE-GATE-1,1115.0,835.0
+WH-BAY-01,WH,Warehouse Bay 01 (Receiving),warehouse,W-101,rm-WH-BAY-01,290.0,395.0
+WH-BAY-02,WH,Warehouse Bay 02,warehouse,W-101,rm-WH-BAY-02,590.0,395.0
+WH-BAY-03,WH,Warehouse Bay 03,warehouse,W-101,rm-WH-BAY-03,890.0,395.0

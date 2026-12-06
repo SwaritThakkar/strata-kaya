@@ -1,0 +1,221 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "d2a6cbd64933ae1aca89e3332af9796020d6ac15c537f8b7e329ea534d31f644",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "Air Handling Unit",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.0,
+      0.205,
+      0.995,
+      0.915
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "AHU-R1-03",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.335,
+      0.535,
+      0.485,
+      0.575
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "DAIKIN",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.31,
+      0.595,
+      0.375,
+      0.615
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "SKYLINE",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.38,
+      0.595,
+      0.445,
+      0.615
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "cfm",
+     "value": "18,000",
+     "unit": "CFM",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.45,
+       0.595,
+       0.515,
+       0.615
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": {
+    "value": "rust on base frame",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": [
+      0.63,
+      0.75,
+      0.78,
+      0.785
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.0,
+     0.205,
+     0.995,
+     0.915
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "ROOF SOUTH",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.805,
+     0.07,
+     0.915,
+     0.095
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CUP-R1-202",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.805,
+     0.105,
+     0.865,
+     0.12
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "AHU-R1-03",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.335,
+     0.535,
+     0.485,
+     0.575
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DAIKIN SKYLINE 18,000 CFM",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.31,
+     0.595,
+     0.515,
+     0.615
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 809,
+ "latency_ms": 4521,
+ "test_fixture": false
+}

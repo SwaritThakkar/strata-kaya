@@ -1,0 +1,4 @@
+delivery_id,po_number,expected_date,gate,status
+DL-01,PO-7001,2027-01-04,GATE-1,expected
+DL-02,PO-7003,2027-01-04,GATE-1,expected
+DL-03,PO-7002,2027-01-06,GATE-1,expected

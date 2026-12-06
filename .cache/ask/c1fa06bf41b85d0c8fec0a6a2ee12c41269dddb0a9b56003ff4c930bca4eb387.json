@@ -1,0 +1,1 @@
+{"calls": [{"name": "explain_finding", "args": {"finding_id": "fd_001"}, "sig": "ErcBCrQBAVjVB3sIMDKDr5zO8lZ/kTjbe5z5+eqj5ff5oDNr45uLygfhbLDn5ao2q8PisP1fOloIbND0+Cl1Pxqql3lGcWl25pNWFbA+B7RLbZfrDaKTT9kaRDC/M0vjKYDrVnkbePjJ4FgRGoDJuW82uvB8fDKrOlCXdhZo9ftsArDRi7x0pansbKQU2+JS0lfSA8tLftDcxIiJtVuPi3VgnR29eu13OUP9EUm1sSQyTabhdZWncQix"}], "text": null, "usage": [3400, 22]}

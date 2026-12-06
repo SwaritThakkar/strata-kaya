@@ -1,0 +1,157 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "e057442af6b76c54165c172aeb8a0ac5851733f4215165fedb2bad938fcb30ca",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 1.0,
+   "t_end": 3.0,
+   "text": "Note for the file.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 3.0,
+   "t_end": 9.5,
+   "text": "Monday afternoon, the roof curb on the north platform for the third skyline unit came in 4 inches short.",
+   "speaker_role": null,
+   "confidence": 0.98
+  },
+  {
+   "t_start": 9.5,
+   "t_end": 12.5,
+   "text": "We agreed with the owner's rep the HUR1.",
+   "speaker_role": null,
+   "confidence": 0.92
+  },
+  {
+   "t_start": 13.0,
+   "t_end": 15.5,
+   "text": "O3 goes on the south platform instead.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 15.5,
+   "t_end": 17.5,
+   "text": "The south curb is already flashed.",
+   "speaker_role": null,
+   "confidence": 0.97
+  },
+  {
+   "t_start": 17.5,
+   "t_end": 20.0,
+   "text": "Somebody please get this into the drawings.",
+   "speaker_role": null,
+   "confidence": 0.95
+  }
+ ],
+ "decisions": [
+  {
+   "action": "substitute",
+   "quote": "O3 goes on the south platform instead",
+   "subject_mentions": [
+    "O3"
+   ],
+   "to_location": "south platform",
+   "from_location": null,
+   "override_words": [
+    "instead"
+   ],
+   "speaker_role": null,
+   "confidence": 0.96,
+   "loc": {
+    "bbox": null,
+    "t_start": 13.0,
+    "t_end": 15.5,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "north platform",
+   "kind": "location",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": null,
+    "t_start": 4.5,
+    "t_end": 5.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "third skyline unit",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 6.0,
+    "t_end": 7.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "HUR1",
+   "kind": "equipment",
+   "confidence": 0.92,
+   "loc": {
+    "bbox": null,
+    "t_start": 11.5,
+    "t_end": 12.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "O3",
+   "kind": "equipment",
+   "confidence": 0.96,
+   "loc": {
+    "bbox": null,
+    "t_start": 13.0,
+    "t_end": 13.5,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "south platform",
+   "kind": "location",
+   "confidence": 0.96,
+   "loc": {
+    "bbox": null,
+    "t_start": 14.0,
+    "t_end": 15.0,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "south curb",
+   "kind": "location",
+   "confidence": 0.97,
+   "loc": {
+    "bbox": null,
+    "t_start": 16.0,
+    "t_end": 16.5,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 20.0,
+ "warnings": [],
+ "input_tokens": 834,
+ "output_tokens": 853,
+ "latency_ms": 4221,
+ "test_fixture": false
+}

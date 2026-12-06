@@ -1,0 +1,734 @@
+{
+ "kind": "ocr",
+ "prompt_version": "ocr-v1",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "955dd5e6da5ea6f56374ff4aa6827b6b271f867379ffd1aaef44477d6010ef93",
+ "items": [],
+ "texts": [
+  {
+   "text": "DAIKIN APPLIED",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.135,
+     0.423,
+     0.156
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipping / Distribution",
+   "role": "signage",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.163,
+     0.369,
+     0.177
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "STRAIGHT BILL OF LADING",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.541,
+     0.123,
+     0.741,
+     0.143
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DOCUMENT NO.",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.224,
+     0.347,
+     0.237
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "BOL 7741-55820",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.241,
+     0.37,
+     0.258
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CUSTOMER PO",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.513,
+     0.207,
+     0.595,
+     0.22
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PO-7712-09",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.513,
+     0.224,
+     0.595,
+     0.241
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP DATE",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.268,
+     0.323,
+     0.281
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "05/11/2027",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.285,
+     0.335,
+     0.302
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CARRIER",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.513,
+     0.251,
+     0.567,
+     0.264
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Lowboy - Daikin dedicated",
+   "role": "other",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.513,
+     0.268,
+     0.685,
+     0.285
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIP TO",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.323,
+     0.313,
+     0.336
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ST. BRENDAN RMC JOBSITE",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.34,
+     0.435,
+     0.357
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1800 Wexford Prairie Drive, Larch Falls, MN 55999",
+   "role": "other",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.357,
+     0.558,
+     0.374
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DELIVER TO: EAST SERVICE GATE - CALL PLANT OFFICE",
+   "role": "other",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.374,
+     0.611,
+     0.391
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "LN",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.426,
+     0.279,
+     0.439
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DESCRIPTION",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.299,
+     0.426,
+     0.373,
+     0.439
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ORDERED",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.626,
+     0.408,
+     0.682,
+     0.421
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SHIPPED",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.697,
+     0.404,
+     0.745,
+     0.417
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.268,
+     0.457,
+     0.277,
+     0.47
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Skyline outdoor air handler UNIT AHU-R1-01",
+   "role": "other",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.297,
+     0.451,
+     0.535,
+     0.468
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.634,
+     0.447,
+     0.643,
+     0.46
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.705,
+     0.447,
+     0.714,
+     0.46
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.268,
+     0.491,
+     0.277,
+     0.504
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Skyline outdoor air handler UNIT AHU-R1-02",
+   "role": "other",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.297,
+     0.485,
+     0.535,
+     0.502
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.634,
+     0.481,
+     0.643,
+     0.494
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.705,
+     0.481,
+     0.714,
+     0.494
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.268,
+     0.525,
+     0.277,
+     0.538
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Skyline outdoor air handler UNIT AHU-R1-03",
+   "role": "other",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.297,
+     0.519,
+     0.535,
+     0.536
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.634,
+     0.515,
+     0.643,
+     0.528
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.705,
+     0.515,
+     0.714,
+     0.528
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "2",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.268,
+     0.559,
+     0.277,
+     0.572
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Energy recovery wheel section UNIT ERW-R1-04",
+   "role": "other",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.297,
+     0.553,
+     0.545,
+     0.57
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.705,
+     0.549,
+     0.714,
+     0.562
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TOTAL PIECES SHIPPED: 4",
+   "role": "other",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.565,
+     0.587,
+     0.704,
+     0.604
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "Shipper certifies the above-named materials are properly classified, packaged and marked.",
+   "role": "other",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.624,
+     0.625,
+     0.641
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED BY (CONSIGNEE) / EXCEPTIONS",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.717,
+     0.484,
+     0.73
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "3 AHUs + 1 extra wheel section?? not on our PO",
+   "role": "handwriting",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.745,
+     0.717,
+     0.762
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "east gate 05/11",
+   "role": "handwriting",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.785,
+     0.402,
+     0.802
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "RECEIVED",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.545,
+     0.775,
+     0.685,
+     0.815
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CUP RECEIVING",
+   "role": "signage",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.545,
+     0.815,
+     0.645,
+     0.832
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SIGNATURE / DATE",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.265,
+     0.845,
+     0.355,
+     0.858
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1307,
+ "output_tokens": 3042,
+ "latency_ms": 7401,
+ "test_fixture": false
+}

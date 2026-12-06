@@ -1,0 +1,220 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "e824248aadd230206f05cf822b70a088f8dabf7f8340a20dd717a621ad8e564c",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "CRAH unit",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.0,
+      0.031,
+      0.95,
+      0.95
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 72.6,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "VERTIV / LIEBERT",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.241,
+      0.338,
+      0.378,
+      0.368
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 72.6,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "CW114",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.278,
+      0.435,
+      0.314,
+      0.455
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 72.6,
+     "page": null
+    }
+   },
+   "serial": {
+    "value": "2412-CW-60409",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.256,
+      0.465,
+      0.355,
+      0.485
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 72.6,
+     "page": null
+    }
+   },
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 72.6,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.0,
+     0.031,
+     0.95,
+     0.95
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 72.6,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "VERTIV / LIEBERT",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.241,
+     0.338,
+     0.378,
+     0.368
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 72.6,
+    "page": null
+   }
+  },
+  {
+   "text": "EQUIPMENT TAG",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.241,
+     0.373,
+     0.305,
+     0.385
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 72.6,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-03",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.312,
+     0.368,
+     0.467,
+     0.415
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 72.6,
+    "page": null
+   }
+  },
+  {
+   "text": "MODEL CW114",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.241,
+     0.435,
+     0.314,
+     0.455
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 72.6,
+    "page": null
+   }
+  },
+  {
+   "text": "DOWNFLOW",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.325,
+     0.435,
+     0.38,
+     0.455
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 72.6,
+    "page": null
+   }
+  },
+  {
+   "text": "S/N 2412-CW-60409",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.241,
+     0.465,
+     0.355,
+     0.485
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 72.6,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 802,
+ "latency_ms": 3653,
+ "test_fixture": false
+}

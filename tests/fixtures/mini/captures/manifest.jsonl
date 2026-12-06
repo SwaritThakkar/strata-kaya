@@ -1,0 +1,8 @@
+{"capture_id": "c01", "sim_time": "2027-01-04T09:00:00", "kind": "slip", "file": "c01_slip.jpg", "device_id": "dev-gate", "location_hint": "GATE-1", "hint_source": "qr_door_tag", "note": null}
+{"capture_id": "c02", "sim_time": "2027-01-04T10:00:00", "kind": "photo", "file": "c02_yard.jpg", "device_id": "dev-sup", "location_hint": "YARD-N", "hint_source": "ble_beacon", "note": null}
+{"capture_id": "c03", "sim_time": "2027-01-05T08:00:00", "kind": "voice", "file": "c03_voice.wav", "device_id": "dev-sup", "location_hint": null, "hint_source": null, "note": null}
+{"capture_id": "c04", "sim_time": "2027-01-05T14:00:00", "kind": "photo", "file": "c04_mech301.jpg", "device_id": "dev-sup", "location_hint": "L3-ELEC-302", "hint_source": "ble_beacon", "note": null}
+{"capture_id": "c05", "sim_time": "2027-01-06T10:00:00", "kind": "nameplate", "file": "c05_nameplate.jpg", "device_id": "dev-pe", "location_hint": "L4-ELEC-402", "hint_source": "qr_door_tag", "note": "transformer set on pad and terminated"}
+{"capture_id": "c06", "sim_time": "2027-01-06T11:00:00", "kind": "photo", "file": "c06_elec302.jpg", "device_id": "dev-pe", "location_hint": null, "hint_source": null, "note": null}
+{"capture_id": "c07", "sim_time": "2027-01-07T09:00:00", "kind": "voice", "file": "c07_voice.wav", "device_id": "dev-pe", "location_hint": null, "hint_source": null, "note": null}
+{"capture_id": "c08", "sim_time": "2027-01-07T15:00:00", "kind": "video", "file": "c08_walk.mp4", "device_id": "dev-sup", "location_hint": null, "hint_source": null, "note": null}

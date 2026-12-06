@@ -1,0 +1,1 @@
+{"calls": [{"name": "explain_finding", "args": {"finding_id": "fd_spec_mismatch_tx2"}, "sig": "ErcBCrQBAVjVB3vwklBG5anPe+pnomtB4iHy/FXxln0FNobAC+NJg6n381QaQjkhHEONUb7JL9AX+KTPj2WcH1LfBqMOB/06Q1Oa80ezzAvTdvWJM3xt61wX30azxMzpAyWUFmzwvI6Xd2mBZdDXQ6/tp2+Fmh+RMiqBI65NkdvFsIrur56hdkF/7T+CWOtHm3dNN8mPTtLdIvkXYuNYmxMetr1SM2npKSxjqBBBZDoi4BxCOXVt1BD0"}], "text": null, "usage": [2923, 26]}

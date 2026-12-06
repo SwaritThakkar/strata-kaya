@@ -1,0 +1,10 @@
+room_id,level_id,name,kind,drawing_sheet,svg_element_id,x,y
+CUP-B1-104,B1,Chiller Hall,room,MB-101,rm-CUP-B1-104,440.0,340.0
+CUP-B1-106,B1,Pump Room,room,MB-101,rm-CUP-B1-106,890.0,340.0
+CUP-L1-112,L1,Generator Room,room,EL-101,rm-CUP-L1-112,365.0,340.0
+CUP-L1-114,L1,Essential Electrical Room,room,EL-101,rm-CUP-L1-114,740.0,285.0
+CUP-L1-120,L1,Receiving Dock,room,EL-101,rm-CUP-L1-120,1040.0,285.0
+CUP-R1-201,R1,Roof AHU Platform North,yard,MR-201,rm-CUP-R1-201,665.0,230.0
+CUP-R1-202,R1,Roof AHU Platform South,yard,MR-201,rm-CUP-R1-202,665.0,560.0
+SITE-STG-2,SITE,Staging Area 2,laydown,CS-001,rm-SITE-STG-2,365.0,725.0
+SITE-GATE-E,SITE,East Service Gate,gate,CS-001,rm-SITE-GATE-E,1040.0,780.0

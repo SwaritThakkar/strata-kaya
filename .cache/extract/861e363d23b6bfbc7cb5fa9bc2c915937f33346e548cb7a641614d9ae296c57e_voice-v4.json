@@ -1,0 +1,40 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "861e363d23b6bfbc7cb5fa9bc2c915937f33346e548cb7a641614d9ae296c57e",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 1.8,
+   "text": "Where is TX1 right now?",
+   "speaker_role": null,
+   "confidence": 0.98
+  }
+ ],
+ "decisions": [],
+ "mentions": [
+  {
+   "text": "TX1",
+   "kind": "equipment",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.0,
+    "t_end": 1.8,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 1.8,
+ "warnings": [],
+ "input_tokens": 350,
+ "output_tokens": 150,
+ "latency_ms": 3328,
+ "test_fixture": false
+}

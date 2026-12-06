@@ -1,0 +1,1 @@
+{"calls": [{"name": "verify_location", "args": {"room_id": "SITE-YARD-TX"}, "sig": "ErcBCrQBAVjVB3ueUN/C2juCfIUTfwlDrVvPkA8otM2xWooxkScQ2zomoTKiM+KKs3O3k8gXEqgKmtPtYd1q6ftDyWLGNNfg0VQ85gg9vLs67jPyU6gKa3BuT1UgpbIk6b63Utc86z9HDwoJW/vgXUzZW3y/kKtZxLQI9aYPbn8zc6ndu9viw86XqWIAPhFlmsUFaK2YhuYnwmw5qqeeSMu6891L0v4V5XeaeOEMy7qFKaYnv+iPJREE"}], "text": null, "usage": [3002, 23]}

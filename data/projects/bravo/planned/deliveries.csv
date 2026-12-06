@@ -1,0 +1,6 @@
+delivery_id,po_number,expected_date,gate,status
+DLV-5101,PO-7712-01,2027-05-03,SITE-GATE-E,received
+DLV-5102,PO-7712-04,2027-05-10,SITE-GATE-E,expected
+DLV-5103,PO-7712-06,2027-05-05,SITE-GATE-E,received
+DLV-5104,PO-7712-07,2027-05-06,SITE-GATE-E,received
+DLV-5105,PO-7712-09,2027-05-11,SITE-GATE-E,expected

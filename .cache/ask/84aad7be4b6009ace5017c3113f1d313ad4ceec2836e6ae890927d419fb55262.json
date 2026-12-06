@@ -1,0 +1,1 @@
+{"calls": [{"name": "verify_location", "args": {"room_id": "CUP-L1-112"}, "sig": "ErcBCrQBAVjVB3s/qYoz86NyQ7nIucQINpHukoeNsTZJNr+IRnxRsPsrFdVVprbkK6xx9SLgH4AGjiAGkqOLVVJ1SYCKPBucCRDAmD1eaIHjYS373JbtJpRQjaGmMWqIJFfkLpvu/egkkR3SNBjXQmWvkpH7PzRM1xChyT0xfjiwspWYal6NNu3synq4pLCPHHKo8ZTwiGJPOSJcP4Swtd7d2w1nb7sZ4KwfXMLKqneBlrjRO1lRfZmq"}], "text": null, "usage": [2725, 26]}

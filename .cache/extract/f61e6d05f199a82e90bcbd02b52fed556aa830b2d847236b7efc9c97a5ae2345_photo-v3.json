@@ -1,0 +1,293 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "f61e6d05f199a82e90bcbd02b52fed556aa830b2d847236b7efc9c97a5ae2345",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "Power Distribution Unit",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.268,
+      0.0,
+      0.765,
+      0.268
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 59.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": {
+    "value": "LIEBERT",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.406,
+      0.12,
+      0.486,
+      0.144
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 59.4,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "PPC",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.492,
+      0.12,
+      0.526,
+      0.144
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 59.4,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "500",
+     "unit": "kVA",
+     "confidence": 0.98,
+     "loc": {
+      "bbox": [
+       0.532,
+       0.12,
+       0.576,
+       0.144
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 59.4,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 59.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.268,
+     0.0,
+     0.765,
+     0.268
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 59.4,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "Digital Meter",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.342,
+      0.435,
+      0.668,
+      1.0
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 59.4,
+     "page": null
+    }
+   },
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 59.4,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.342,
+     0.435,
+     0.668,
+     1.0
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 59.4,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "PDU-2B",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.44,
+     0.012,
+     0.573,
+     0.088
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 59.4,
+    "page": null
+   }
+  },
+  {
+   "text": "LIEBERT PPC 500kVA",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.406,
+     0.12,
+     0.576,
+     0.144
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 59.4,
+    "page": null
+   }
+  },
+  {
+   "text": "ALARM",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.696,
+     0.096,
+     0.735,
+     0.12
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 59.4,
+    "page": null
+   }
+  },
+  {
+   "text": "XFMR OVERTEMP",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.446,
+     0.196,
+     0.505,
+     0.236
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 59.4,
+    "page": null
+   }
+  },
+  {
+   "text": "JT PACKARD",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.132,
+     0.452,
+     0.225,
+     0.472
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 59.4,
+    "page": null
+   }
+  },
+  {
+   "text": "Emergency Service",
+   "role": "label",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": [
+     0.12,
+     0.536,
+     0.266,
+     0.588
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 59.4,
+    "page": null
+   }
+  },
+  {
+   "text": "System ID S35245",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.13,
+     0.94,
+     0.288,
+     0.98
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 59.4,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 906,
+ "latency_ms": 8612,
+ "test_fixture": false
+}

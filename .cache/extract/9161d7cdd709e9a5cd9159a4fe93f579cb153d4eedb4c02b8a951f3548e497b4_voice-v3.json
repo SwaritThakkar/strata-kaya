@@ -1,0 +1,93 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "9161d7cdd709e9a5cd9159a4fe93f579cb153d4eedb4c02b8a951f3548e497b4",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 1.15,
+   "t_end": 1.75,
+   "text": "Heads up.",
+   "speaker_role": null,
+   "confidence": 0.98
+  },
+  {
+   "t_start": 1.75,
+   "t_end": 7.85,
+   "text": "One of the lab unit units in data hall 101 is weeping at the condensate pan, there's water on the tiles.",
+   "speaker_role": null,
+   "confidence": 0.95
+  },
+  {
+   "t_start": 8.15,
+   "t_end": 10.75,
+   "text": "I didn't grab the tag, I was on my way out.",
+   "speaker_role": null,
+   "confidence": 0.96
+  },
+  {
+   "t_start": 11.15,
+   "t_end": 14.15,
+   "text": "Somebody check it before they close the floor tomorrow.",
+   "speaker_role": null,
+   "confidence": 0.97
+  }
+ ],
+ "decisions": [
+  {
+   "action": "other",
+   "quote": "Somebody check it before they close the floor tomorrow.",
+   "subject_mentions": [
+    "lab unit"
+   ],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.0,
+   "loc": {
+    "bbox": null,
+    "t_start": 11.15,
+    "t_end": 14.15,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "text": "data hall 101",
+   "kind": "location",
+   "confidence": 0.99,
+   "loc": {
+    "bbox": null,
+    "t_start": 3.15,
+    "t_end": 4.05,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "lab unit",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 2.35,
+    "t_end": 2.75,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 14.5,
+ "warnings": [],
+ "input_tokens": 700,
+ "output_tokens": 503,
+ "latency_ms": 2869,
+ "test_fixture": false
+}

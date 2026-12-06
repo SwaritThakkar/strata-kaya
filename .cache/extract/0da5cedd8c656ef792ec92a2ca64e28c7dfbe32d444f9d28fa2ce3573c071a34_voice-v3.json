@@ -1,0 +1,40 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "0da5cedd8c656ef792ec92a2ca64e28c7dfbe32d444f9d28fa2ce3573c071a34",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 2.5,
+   "text": "What time does the concrete truck arrive tomorrow?",
+   "speaker_role": null,
+   "confidence": 0.98
+  }
+ ],
+ "decisions": [],
+ "mentions": [
+  {
+   "text": "concrete truck",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.5,
+    "t_end": 1.0,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 2.5,
+ "warnings": [],
+ "input_tokens": 371,
+ "output_tokens": 152,
+ "latency_ms": 4584,
+ "test_fixture": false
+}

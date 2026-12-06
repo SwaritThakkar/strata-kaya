@@ -1,0 +1,5 @@
+tag,type,manufacturer,model,attributes_json,room_id,submittal_id,po_number,po_line,activity_id
+CH-3A,chiller,Trane,CVHF-400,"{""tonnage"": 400, ""voltage"": 480}",L3-MECH-301,SUB-101,PO-7001,1,A-301
+CH-4B,chiller,Trane,CVHF-500,"{""tonnage"": 500, ""voltage"": 480}",L4-MECH-401,SUB-102,PO-7001,2,A-401
+XFMR-2,transformer,Eaton,DT-2500,"{""kva"": 2500, ""voltage"": 13800}",L4-ELEC-402,SUB-103,PO-7002,1,A-402
+PNL-L3,panelboard,Square D,NQ-225,"{""amps"": 225, ""voltage"": 208}",L3-ELEC-302,SUB-104,PO-7003,1,A-302

@@ -1,0 +1,31 @@
+{
+ "cap_b04": {
+  "kind": "voice",
+  "file": "captures/0510/REC_0510_1405.wav",
+  "role": "facilities_manager",
+  "voice": "Aman",
+  "t_start": 1.04,
+  "t_end": 20.19,
+  "duration": 20.99,
+  "text": "Note for the file, Monday afternoon. The roof curb on the north platform for the third Skyline unit came in four inches short. We agreed with the owner's rep: A H U, R one, oh three goes on the south platform instead. The south curb is already flashed. Somebody please get this into the drawings.",
+  "decision": {
+   "id": "BD1",
+   "subject_tag": "AHU-R1-03",
+   "change": "relocate",
+   "from_room_id": "CUP-R1-201",
+   "to_room_id": "CUP-R1-202",
+   "by_role": "facilities_manager"
+  }
+ },
+ "cap_b11": {
+  "kind": "voice",
+  "file": "captures/0513/REC_0513_0750.wav",
+  "role": "controls_tech",
+  "voice": "Tara",
+  "t_start": 0.91,
+  "t_end": 15.09,
+  "duration": 15.89,
+  "text": "Thursday, ten to eight. One of the Cummins transfer switches in the essential electrical room is chattering on the weekly test. I did not get the tag number, sorry. Can someone from Cummins look at it before the afternoon test.",
+  "decision": null
+ }
+}

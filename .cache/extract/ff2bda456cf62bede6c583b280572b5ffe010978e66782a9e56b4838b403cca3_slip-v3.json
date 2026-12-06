@@ -1,0 +1,219 @@
+{
+ "kind": "slip",
+ "prompt_version": "slip-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "ff2bda456cf62bede6c583b280572b5ffe010978e66782a9e56b4838b403cca3",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.2,
+      0.422,
+      0.211,
+      0.437
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.233,
+     0.407,
+     0.554,
+     0.447
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": {
+    "value": "2",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.2,
+      0.463,
+      0.211,
+      0.478
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "loc": {
+    "bbox": [
+     0.233,
+     0.447,
+     0.554,
+     0.487
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [],
+ "document": {
+  "po_number": {
+   "value": "PO-30117",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.477,
+     0.135,
+     0.573,
+     0.151
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "delivery_id": {
+   "value": "PL-7736104",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.19,
+     0.197,
+     0.28,
+     0.213
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "vendor": {
+   "value": "EATON CORPORATION",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.197,
+     0.067,
+     0.436,
+     0.097
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "date": {
+   "value": "03/01/2027",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.19,
+     0.242,
+     0.278,
+     0.258
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "signature_present": {
+   "value": "no",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  "notes": {
+   "value": "rec'd 2 of 2, no damage -gate",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.207,
+     0.817,
+     0.522,
+     0.845
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ },
+ "segments": [],
+ "decisions": [
+  {
+   "action": "other",
+   "quote": "rec'd 2 of 2, no damage -gate",
+   "subject_mentions": [],
+   "to_location": null,
+   "from_location": null,
+   "override_words": [],
+   "speaker_role": null,
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.207,
+     0.817,
+     0.522,
+     0.845
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1411,
+ "output_tokens": 643,
+ "latency_ms": 5148,
+ "test_fixture": false
+}

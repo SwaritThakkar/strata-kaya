@@ -1,0 +1,191 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "1ba3df1a5123b743b2098f51c9689d75b4827e16e58d38c463ef8d833b2dc45f",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "chiller",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.273,
+      0.0,
+      1.0,
+      0.999
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "CH-4A",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.363,
+      0.265,
+      0.545,
+      0.335
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "TRANE",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.389,
+      0.353,
+      0.455,
+      0.372
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "CENTRAVAC CVHF 1000T",
+    "confidence": 0.98,
+    "loc": {
+     "bbox": [
+      0.463,
+      0.353,
+      0.618,
+      0.372
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.273,
+      0.0,
+      1.0,
+      0.999
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.273,
+     0.0,
+     1.0,
+     0.999
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  }
+ ],
+ "texts": [
+  {
+   "text": "L4-MECH-401",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.015,
+     0.063,
+     0.119,
+     0.086
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CHILLER PLANT N",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.015,
+     0.096,
+     0.098,
+     0.111
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CH-4A",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.363,
+     0.265,
+     0.545,
+     0.335
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TRANE CENTRAVAC CVHF 1000T",
+   "role": "label",
+   "confidence": 0.98,
+   "loc": {
+    "bbox": [
+     0.389,
+     0.353,
+     0.618,
+     0.372
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1425,
+ "output_tokens": 620,
+ "latency_ms": 4107,
+ "test_fixture": false
+}

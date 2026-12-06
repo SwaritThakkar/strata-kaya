@@ -1,0 +1,40 @@
+{
+ "kind": "voice",
+ "prompt_version": "voice-v4",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "bb078c1d51160aee9f3034ba501499a53bacecb6845e6ebbb04ecb9b71dd03cd",
+ "items": [],
+ "texts": [],
+ "document": null,
+ "segments": [
+  {
+   "t_start": 0.0,
+   "t_end": 2.8,
+   "text": "Where did the third rooftop air handler end up?",
+   "speaker_role": null,
+   "confidence": 0.0
+  }
+ ],
+ "decisions": [],
+ "mentions": [
+  {
+   "text": "third rooftop air handler",
+   "kind": "equipment",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": null,
+    "t_start": 0.5,
+    "t_end": 2.2,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "frames": [],
+ "duration_s": 2.8,
+ "warnings": [],
+ "input_tokens": 374,
+ "output_tokens": 145,
+ "latency_ms": 71630,
+ "test_fixture": false
+}
