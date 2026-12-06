@@ -2,6 +2,7 @@
    The story is a screening room, so it always uses the dark tokens. */
 
 .fm-root .fm,
+.fm-root .fm-close,
 .fm-root .st-nav {
   color-scheme: dark;
   color: rgb(236 236 234);
