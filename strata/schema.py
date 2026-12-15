@@ -81,6 +81,7 @@ class FindingCode(str, Enum):
     area_not_ready = "AREA_NOT_READY"
     conflicting_decisions = "CONFLICTING_DECISIONS"
     stale_record = "STALE_RECORD"  # systems say X, site shows not-X (e.g. "delivered" but still at yard)
+    done_against_rejected_change = "DONE_AGAINST_REJECTED_CHANGE"  # a manager rejected a change; the site did it anyway
     located = "LOCATED"  # answer to where_is
 
 
@@ -255,6 +256,119 @@ class AskAnswer(BaseModel):
     draft_capture: dict[str, Any] | None = None  # a "telling" turn's capture, awaiting the user's confirmation
 
 
+# ---------------------------------------------------------------- workflow (change approval, loops, inbox, brief)
+# Additive types. Workflow tools return them as rows in Envelope.timeline (model_dump(mode="json")).
+
+ROLES = ("project_manager", "superintendent", "receiving_clerk", "rigging_crew", "project_engineer",
+         "mechanical_foreman", "electrical_foreman", "mep_coordinator", "warehouse_lead", "commissioning_agent")
+
+
+class RecordChange(BaseModel):
+    """One record a pending change would update if approved."""
+
+    record: Literal["drawing", "equipment_list", "schedule", "submittal", "po_line"]
+    ref: str | None = None  # sheet, activity id, submittal id, PO line
+    before: str | None = None
+    after: str | None = None
+    text: str  # plain sentence: "Drawing M-401 shows CH-4B in L4-MECH-402; it would move to L3-MECH-302 (M-301)."
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class ChangeRequest(BaseModel):
+    """A spoken / written decision that changes the plan and waits for a manager's approval."""
+
+    id: str  # "chg_" + hash(decision id, subject)
+    decision_id: str
+    action: Literal["move", "cancel", "hold", "restore"]
+    status: Literal["pending", "approved", "rejected", "done_without_approval", "superseded"]
+    subject: EntityRef | None = None
+    subject_tentative: bool = False  # the item named in the recording was matched with low certainty
+    quote: str
+    speaker_role: str | None = None  # None when the recording does not say who spoke
+    said_at: datetime
+    capture_id: str | None = None
+    source_kind: str | None = None  # meeting, voice, video, whiteboard ...
+    audio_evidence_id: str | None = None
+    t_start: float | None = None
+    from_room: str | None = None
+    to_room: str | None = None
+    plain: str  # "Move CH-4B from L4-MECH-402 to L3-MECH-302."
+    record_changes: list[RecordChange] = Field(default_factory=list)
+    notify_roles: list[str] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+    confidence: float
+    answered_by: str | None = None
+    answered_at: datetime | None = None
+    note: str | None = None
+    action_ids: list[str] = Field(default_factory=list)  # drafted actions once answered
+
+
+class LoopEvent(BaseModel):
+    status: str  # sent | acknowledged | replied | done | closed
+    by_role: str | None = None
+    note: str | None = None
+    at: datetime
+    capture_id: str | None = None  # tickets: the proof capture, or the capture that reopened it
+    option_id: str | None = None  # tickets: the chosen option
+
+
+class Loop(BaseModel):
+    """A drafted action tracked until it is done or the graph shows the issue resolved."""
+
+    id: str  # "lp_" + action id
+    action_id: str
+    kind: str  # DraftAction.kind
+    title: str
+    body: str
+    owner_role: str
+    status: Literal["draft", "sent", "acknowledged", "done", "closed"]
+    opened_at: datetime
+    updated_at: datetime
+    closed_at: datetime | None = None
+    close_reason: str | None = None
+    age_days: float
+    escalated: bool
+    severity: Severity
+    finding_id: str | None = None
+    change_id: str | None = None
+    subject: EntityRef | None = None
+    last_note: str | None = None
+    events: list[LoopEvent] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class Notification(BaseModel):
+    """One in-app message in a role's inbox. Strata never sends anything outside the app."""
+
+    id: str
+    role: str
+    kind: Literal["approval_needed", "change_approved", "change_rejected", "loop_sent", "loop_update",
+                  "critical_finding", "ticket_assigned", "ack_overdue", "ticket_escalated", "proof_submitted",
+                  "proof_rejected", "ticket_verified", "ticket_reopened", "step_released", "ready_for_signoff",
+                  "pick_needed", "decision_final", "confirm_promise", "brief", "closeout"]
+    title: str
+    body: str
+    created_at: datetime
+    read: bool = False
+    change_id: str | None = None
+    loop_id: str | None = None
+    finding_id: str | None = None
+    evidence_ids: list[str] = Field(default_factory=list)
+    ticket_id: str | None = None
+    interrupt: bool = False  # alert-fatigue rule: True = interrupt now, False = digest only
+
+
+class BriefLine(BaseModel):
+    section: Literal["new", "approvals", "loops", "deliveries", "verified"]
+    text: str  # plain sentence, no ids
+    severity: Severity | None = None
+    finding_id: str | None = None
+    change_id: str | None = None
+    loop_id: str | None = None
+    entity_ids: list[str] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
 # ---------------------------------------------------------------- envelope
 
 
@@ -298,3 +412,88 @@ class Envelope(BaseModel):
     provenance_hash: str  # sha256 over sorted evidence sha256s + finding ids
 
     model_config = {"populate_by_name": True}
+
+
+# ---------------------------------------------------------------- tickets (B1): one engine every feature uses
+# Stored in the `loops` table (json column carries "source") with events in `loop_events`. State is folded as of t.
+
+TICKET_STATES = ("draft", "assigned", "acknowledged", "in_progress", "proof_submitted", "verified", "closed",
+                 "superseded")
+TICKET_OPEN = ("draft", "assigned", "acknowledged", "in_progress", "proof_submitted")
+
+
+class Party(BaseModel):
+    role: str
+    company: str | None = None  # never invented; only a vendor named in speech
+
+
+class ProofSpec(BaseModel):
+    kind: Literal["photo_serial_room", "photo_room", "document_report", "record_change", "pick", "signed_permit",
+                  "confirm"]
+    tag: str | None = None
+    room_id: str | None = None
+    serial: str | None = None  # from the first sighting
+    states: list[str] = Field(default_factory=list)
+    finding_id: str | None = None
+    change_id: str | None = None
+    report_type: str | None = None  # "cylinder break report", "torque log", "megger report"
+    safety: bool = False
+    text: str = ""  # shown before the work starts
+
+
+class Precheck(BaseModel):
+    passed: bool | None  # None = a document arrived and needs a reader
+    reasons: list[str] = Field(default_factory=list)
+    capture_id: str | None = None
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class TicketOption(BaseModel):
+    id: str
+    label: str
+    cost_driver: str | None = None
+    owner_role: str | None = None
+    effect: str = ""
+
+
+class Ticket(BaseModel):
+    id: str
+    kind: Literal["fix", "prerequisite", "promise", "pick", "records", "inspection", "gate", "proof_request"]
+    source: Literal["finding", "change", "promise", "dependency", "conflict", "closeout"]
+    source_id: str
+    parent_id: str | None = None
+    children: list[str] = Field(default_factory=list)
+    title: str
+    body: str = ""
+    subject: EntityRef | None = None
+    room_id: str | None = None
+    doer: Party
+    accountable: str
+    verifier_role: str
+    proof: ProofSpec
+    precheck: Precheck | None = None
+    need_by: datetime | None = None
+    need_by_basis: str | None = None
+    ack_by: datetime | None = None
+    state: Literal["draft", "assigned", "acknowledged", "in_progress", "proof_submitted", "verified", "closed",
+                   "superseded"] = "draft"
+    escalated: bool = False
+    escalation_level: int = 0
+    depends_on: list[str] = Field(default_factory=list)
+    blocks: list[str] = Field(default_factory=list)
+    waiting_roles: list[str] = Field(default_factory=list)
+    interrupt: bool = False
+    interrupt_reason: str | None = None
+    options: list[TicketOption] = Field(default_factory=list)
+    chosen_option: str | None = None
+    drafts: list[DraftAction] = Field(default_factory=list)
+    events: list[LoopEvent] = Field(default_factory=list)
+    opened_at: datetime
+    updated_at: datetime
+    verified_at: datetime | None = None
+    closed_at: datetime | None = None
+    close_reason: str | None = None
+    reopened_count: int = 0
+    severity: Severity = Severity.medium
+    evidence_ids: list[str] = Field(default_factory=list)
+    proof_evidence_ids: list[str] = Field(default_factory=list)

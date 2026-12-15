@@ -16,6 +16,11 @@ from strata.schema import (
 APPROVED = {"approved", "approved_as_noted"}
 
 
+def change_id(decision_id: str, eq: str) -> str:
+    """Stable id of the change one decision makes to one item (the unit a manager approves or rejects)."""
+    return "chg_" + short_hash(decision_id, eq, n=12)
+
+
 @dataclass
 class Emitted:
     finding: Finding
@@ -61,6 +66,26 @@ class DiffContext:
     def inn(self, nid: str, et: EdgeType) -> list[Edge]:
         return [e for e in self.in_edges.get(nid, []) if e.type == et]
 
+    # ------------------------------------------------------------ manager answers to changes (workflow)
+    @cached_property
+    def answers(self) -> dict[str, dict]:
+        """change_id -> the manager's answer (approved / rejected) valid at t. Empty unless someone answered."""
+        return self.store.change_answers(self.t)
+
+    def verdict_of(self, decision_id: str | None, eq: str) -> str | None:
+        if not self.answers or not decision_id:
+            return None
+        return (self.answers.get(change_id(decision_id, eq)) or {}).get("verdict")
+
+    def _drop_rejected(self, eq: str, es: list[Edge], etype: EdgeType) -> list[Edge]:
+        """Without a rejected decision's edges; back to the planned edge when nothing else is left."""
+        if not self.answers:
+            return es
+        kept = [e for e in es if not (e.layer == Layer.decision and self.verdict_of(e.props.get("decision_id"), eq) == "rejected")]
+        if kept or not es:
+            return kept
+        return [e for e in self.store.edges(src=eq, type=etype, layer=Layer.planned) if e.recorded_at <= self.t][:1]
+
     # ------------------------------------------------------------ equipment facts
     def planned_spec(self, eq: str) -> Edge | None:
         """What the planned records say, regardless of any decision (planned layer never changes)."""
@@ -68,7 +93,7 @@ class DiffContext:
         return es[0] if es else None
 
     def effective_spec(self, eq: str) -> list[Edge]:
-        return self.out(eq, EdgeType.specified_at)
+        return self._drop_rejected(eq, self.out(eq, EdgeType.specified_at), EdgeType.specified_at)
 
     def latest_submittal(self, eq: str, at: datetime | None = None) -> Node | None:
         at = at or self.t
@@ -80,7 +105,7 @@ class DiffContext:
         return max(nodes, key=lambda n: (n.valid_from or n.recorded_at, n.props.get("rev") or ""))
 
     def activity(self, eq: str) -> tuple[Node | None, Edge | None]:
-        es = self.out(eq, EdgeType.scheduled_in)
+        es = self._drop_rejected(eq, self.out(eq, EdgeType.scheduled_in), EdgeType.scheduled_in)
         if not es:
             return None, None
         e = sorted(es, key=lambda x: x.layer != Layer.decision)[0]

@@ -97,6 +97,9 @@ LOC_CONFLICT_PENALTY = 0.15  # confidence *= 1 - penalty * (score of the best di
 # ------------------------------------------------------------------ findings
 NEEDS_HUMAN_BELOW = 0.75  # any finding with confidence below this asks a human
 MIN_FIELD_CONFIDENCE = 0.50  # extracted fields below this are ignored as signals
+UNSCORED_DECISION_CONF = 0.6  # a decision the model left unscored (0.0), corroborated by a transcript segment
+UNSCORED_DECISION_MATCH = 90  # rapidfuzz partial_ratio of the quote against a segment
+UNSCORED_DECISION_ACTIONS = ("move", "hold", "cancel", "substitute", "release")
 DAMAGE_MIN_CONFIDENCE = 0.60
 STAGING_ROOM_KINDS = ("yard", "laydown", "warehouse", "gate")
 # rooms of kind "room" whose name says they are transit / storage space (generic words, no project data)
@@ -170,3 +173,16 @@ def price(model: str, input_tokens: int, output_tokens: int, audio: bool = False
         p = PRICING_USD_PER_M["gemini-3.5-flash-lite"]
     inp = p[1] if audio else p[0]
     return round(input_tokens / 1e6 * inp + output_tokens / 1e6 * p[2], 6)
+
+# ------------------------------------------------------------------ workflow (loops, brief)
+ESCALATE_CRITICAL_DAYS = 1.0  # an open loop on a critical finding is overdue after this many days
+ESCALATE_OTHER_DAYS = 3.0
+
+# ------------------------------------------------------------------ tickets (B1)
+ACK_WORKING_HOURS = 4  # an assigned ticket not acknowledged within this many working hours climbs one level
+WORK_START = "07:00"  # sim working hours, project tz
+SHIFT_END = "18:00"
+NEED_BY_BUFFER_H = 0
+TICKET_ACTIONS = ("assign", "ack", "start", "submit_proof", "verify", "reject_proof", "close_without_proof",
+                  "choose_option", "escalate", "reopen")
+AUTO_ASSIGN_KINDS = ("prerequisite", "pick", "inspection", "proof_request")

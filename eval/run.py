@@ -17,6 +17,8 @@ from typing import Any
 from strata.schema import Finding, NodeType
 from strata.service import Strata
 
+from eval.workflow import run_workflow, workflow_md
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -352,6 +354,9 @@ def main() -> int:
                                     "latency_ms": replay.telemetry.latency_ms}}
         finally:
             service.close()
+    wf = run_workflow(project, args.provider)
+    if wf is not None:
+        report["workflow"] = wf
 
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -379,10 +384,14 @@ def main() -> int:
               "## Telemetry", "", f"Total replay latency: {report['telemetry']['latency_ms']} ms.", ""]
     for model in report["telemetry"]["models"]:
         lines.append(f"- {model['model']}: {model['calls']} call(s), {model['cache_hits']} cache hit(s), ${model['usd']:.6f}")
+    if wf is not None:
+        lines += [""] + workflow_md(wf)
     (out_dir / f"{stem}.md").write_text("\n".join(lines), encoding="utf-8")
     (out_dir / f"{stem}_errors.md").write_text(errors_md, encoding="utf-8")
     print(f"Wrote {out_dir / (stem + '.md')} and {out_dir / (stem + '.json')}")
     print(f"Findings F1 {findings['f1']:.3f}; links {links['accuracy']:.3f}; queries {query_passed}/{len(query_rows)}; audit violations {report['hallucination_audit']['violations']}")
+    if wf is not None:
+        print(f"Workflow checks {wf['passed']}/{wf['total']}")
     return 0
 
 

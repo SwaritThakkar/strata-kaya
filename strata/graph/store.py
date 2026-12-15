@@ -58,6 +58,28 @@ CREATE TABLE IF NOT EXISTS changes (
   ref_id TEXT NOT NULL, payload TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS change_answers (
+  change_id TEXT PRIMARY KEY, decision_id TEXT NOT NULL, subject TEXT NOT NULL, verdict TEXT NOT NULL,
+  by_role TEXT NOT NULL, note TEXT, at TEXT NOT NULL, recorded_wall TEXT NOT NULL, payload TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS loops (
+  id TEXT PRIMARY KEY, action_id TEXT NOT NULL, finding_id TEXT, change_id TEXT, owner_role TEXT NOT NULL,
+  opened_at TEXT NOT NULL, json TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS loop_events (
+  id TEXT PRIMARY KEY, loop_id TEXT NOT NULL, status TEXT NOT NULL, by_role TEXT, note TEXT, at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS loop_events_loop ON loop_events(loop_id);
+CREATE TABLE IF NOT EXISTS notifications (
+  id TEXT PRIMARY KEY, role TEXT NOT NULL, created_at TEXT NOT NULL, json TEXT NOT NULL, read_at TEXT
+);
+CREATE INDEX IF NOT EXISTS notifications_role ON notifications(role);
+CREATE TABLE IF NOT EXISTS step_proofs (
+  id TEXT PRIMARY KEY, step_id TEXT NOT NULL, ticket_id TEXT, by_role TEXT, at TEXT NOT NULL, json TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS promise_confirms (
+  id TEXT PRIMARY KEY, promise_id TEXT NOT NULL, by_role TEXT, at TEXT NOT NULL, json TEXT NOT NULL
+);
 """
 
 _VISIBLE = (
@@ -116,6 +138,15 @@ class GraphStore:
         with self._lock:
             self.conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES(?,?)", (key, value))
             self._commit()
+
+    # ------------------------------------------------------------ change approvals (workflow)
+    def change_answers(self, as_of: datetime | None = None) -> dict[str, dict]:
+        """change_id -> answer row (verdict approved|rejected, by_role, at), valid at or before as_of."""
+        q, args = "SELECT * FROM change_answers", []
+        if as_of is not None:
+            q += " WHERE at <= ?"
+            args.append(iso(as_of))
+        return {r["change_id"]: {**dict(r), "payload": json.loads(r["payload"])} for r in self.conn.execute(q, args)}
 
     # ------------------------------------------------------------ change log
     def log_change(self, sim_time: datetime, kind: str, ref_id: str, payload: dict | None = None) -> int:

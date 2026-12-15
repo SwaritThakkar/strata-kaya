@@ -420,6 +420,13 @@ class CaptureIngestor:
                 entries.append({"kind": "mention", "m": mn, "segs": sg, "room": rid, "room_conf": rc, "res": r})
             decisions = []
             for j, d in enumerate(ex.decisions, start=1):
+                if d.confidence == 0.0 and d.action in config.UNSCORED_DECISION_ACTIONS and d.quote.strip() and any(
+                        fuzz.partial_ratio(d.quote.lower(), sg.text.lower()) >= config.UNSCORED_DECISION_MATCH
+                        for sg in ex.segments) and any(
+                        resolve(Mention(text=sm), profiles).outcome in ("link", "tentative")
+                        for sm in d.subject_mentions if not DEICTIC_RE.match(sm)):
+                    d = d.model_copy(update={"confidence": config.UNSCORED_DECISION_CONF})  # unscored, not zero:
+                    # the model gave no confidence but the transcript holds the quote and the item resolves
                 if d.confidence < config.MIN_FIELD_CONFIDENCE * 0.8:
                     continue
                 sg = segs_of(d.loc, d.quote)

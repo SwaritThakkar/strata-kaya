@@ -55,9 +55,11 @@ def is_staging(node: Node | None) -> bool:
 
 def _spec_claim(ctx: DiffContext, eq: str, edge) -> tuple[str | None, object]:
     rid = edge.dst.split(":", 1)[1] if edge else None
+    approved = bool(edge) and edge.layer == Layer.decision and \
+        ctx.verdict_of(edge.props.get("decision_id"), eq) == "approved"
     return rid, claim(
         f"Specified in {ctx.room_label(rid)}" + (" (planned records)" if edge and edge.layer == Layer.planned else
-                                                 " (per a site decision)"),
+                                                 " (per an approved change)" if approved else " (per a site decision)"),
         {"room": rid}, edge.evidence_ids if edge else [])
 
 
@@ -104,6 +106,8 @@ def _verdict(ctx: DiffContext, eq: str, o: Node):
     if hit:
         planned = ctx.planned_spec(eq)
         if hit[0].layer == Layer.decision and (planned is None or planned.dst != room.id):
+            if ctx.verdict_of(hit[0].props.get("decision_id"), eq) == "approved":
+                return "match", hit[0]  # a manager approved the change: it is the record now
             return "decision_match", hit[0]
         return "match", hit[0]
     if is_staging(room):
@@ -132,9 +136,15 @@ def _blocking_predecessors(ctx: DiffContext, eq: str, o: Node):
         return None, []
     at = o.recorded_at
     blocking = []
+    # an approved change moved the item: work tied to the room it left no longer holds it up
+    eff = ctx.effective_spec(eq) if ctx.answers else []
+    moved_to = eff[0].dst.split(":", 1)[1] if eff and eff[0].layer == Layer.decision and \
+        ctx.verdict_of(eff[0].props.get("decision_id"), eq) == "approved" else None
     for pe in ctx.inn(act.id, EdgeType.precedes):
         pred = ctx.nodes.get(pe.src)
         if pred is None or pred.props.get("status") == "complete":
+            continue
+        if moved_to and pred.props.get("room_id") and pred.props["room_id"] != moved_to:
             continue
         fin = ctx.date(pred.props.get("finish"))
         if fin is None or fin.date() >= at.date():
@@ -229,6 +239,8 @@ def wrong_location(ctx: DiffContext) -> list[Emitted]:
         v, spec = _verdict(ctx, eq, o)
         if v != "wrong" or spec is None:
             continue
+        if _rejected_move(ctx, eq, o.props["room_id"]):
+            continue  # DONE_AGAINST_REJECTED_CHANGE reports it
         tag, rid = _eq_label(ctx, eq), o.props["room_id"]
         exp_room, exp_claim = _spec_claim(ctx, eq, spec)
         dec_claim, dec_nodes = None, []
@@ -276,6 +288,8 @@ def decision_not_in_system(ctx: DiffContext) -> list[Emitted]:
             if e is None or e.type != EdgeType.specified_at:
                 continue  # superseded since, or not a location change
             eq, tag = e.src, _eq_label(ctx, e.src)
+            if ctx.verdict_of(dn.id, eq):
+                continue  # a manager answered it: approved = records updated; rejected = its own rule
             planned = ctx.planned_spec(eq)
             if planned is None or planned.dst == e.dst:
                 continue  # restores / matches the records: nothing stale
@@ -800,6 +814,62 @@ def _stale(ctx, eq, o, dep, key, why, evs, exp_summary, exp_values) -> Emitted:
         capture_ids=[o.props["capture_id"]])
 
 
+# ================================================================== DONE_AGAINST_REJECTED_CHANGE
+
+def _rejected_move(ctx: DiffContext, eq: str, rid: str) -> tuple[dict, Node] | None:
+    """The manager's rejection of a decision that moved eq to rid, if there is one (valid at t)."""
+    for a in ctx.answers.values():
+        if a["verdict"] != "rejected" or a["subject"] != eq:
+            continue
+        dn = ctx.nodes.get(a["decision_id"])
+        if dn is not None and dn.props.get("action") == "move" and dn.props.get("to_room") == rid:
+            return a, dn
+    return None
+
+
+def done_against_rejected_change(ctx: DiffContext) -> list[Emitted]:
+    """A manager rejected a change, and a later capture shows it was done anyway."""
+    if not ctx.answers:
+        return []
+    out = []
+    sightings = _sightings(ctx)
+    for eq, (o, dep, last) in _current_run(ctx).items():
+        rid = o.props["room_id"]
+        hit = _rejected_move(ctx, eq, rid)
+        if not hit:
+            continue
+        a, dn = hit
+        seen = [(x, d) for x, d in sightings.get(eq, []) if x.props["room_id"] == rid and x.recorded_at >= dn.recorded_at]
+        if not seen:
+            continue
+        o, dep = seen[0]
+        tag = _eq_label(ctx, eq)
+        planned = ctx.planned_spec(eq)
+        old_room, exp = _spec_claim(ctx, eq, planned)
+        conf = min(dep.confidence, o.props.get("loc_conf") or 0)
+        role = (a.get("by_role") or "project_manager").replace("_", " ")
+        out.append(ctx.finding(
+            F.done_against_rejected_change, (a["change_id"],), severity=Severity.critical, subject=eq, location=rid,
+            title=f"{tag} was set in {rid} although the change was rejected",
+            explanation=(f"The {role} rejected moving {tag} to {ctx.room_label(rid)}; the records keep it in "
+                         f"{ctx.room_label(old_room)}. A capture now shows {tag} {o.props.get('state', 'unknown')} in {rid}."),
+            expected=exp,
+            decision=claim(f"Rejected by the {role}: \"{dn.props.get('quote')}\"",
+                           {"verdict": "rejected", "to_room": rid, "role": a.get("by_role")}, dn.evidence_ids),
+            observed=claim(f"{tag} seen in {ctx.room_label(rid)} ({o.props.get('state')})",
+                           {"room": rid, "state": o.props.get("state")}, _obs_ev(o) + _loc_ev(ctx, o)),
+            confidence=conf, node_ids=[dn.id, o.id, f"cap:{o.props['capture_id']}"] + ([planned.dst] if planned else []),
+            edge_ids=[dep.id] + ([planned.id] if planned else []),
+            human_question=f"Is the unit in {rid} really {tag}? Location confidence is {conf:.2f}.",
+            force_human=_tentative(o),
+            actions=[("hold_install", f"Stop work on {tag} in {rid}", "superintendent",
+                      f"Moving {tag} to {rid} was rejected. Stop connecting it there until the project manager decides."),
+                     ("notify", f"Decide on {tag}: move it back to {old_room} or approve the change", "project_manager",
+                      f"{tag} was set in {rid} against your rejection. Decide whether it goes back to {old_room}.")],
+            capture_ids=[o.props["capture_id"]]))
+    return out
+
+
 RULES = {
     F.verified_match: verified_match,
     F.wrong_location: wrong_location,
@@ -814,4 +884,5 @@ RULES = {
     F.install_before_approval: install_before_approval,
     F.area_not_ready: area_not_ready,
     F.stale_record: stale_record,
+    F.done_against_rejected_change: done_against_rejected_change,
 }

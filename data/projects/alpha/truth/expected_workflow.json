@@ -1,0 +1,35 @@
+{
+  "notes": "Written from scenarios.md (the 10-day story), not from engine output. Times are end of day, project timezone. A change is a spoken decision that would change the records and has not been done on site yet.",
+  "pending": [
+    {"as_of": "2027-03-02T23:59:00", "mode": "exact", "changes": [{"tag": "PDU-2B", "action": "move", "to_room": "L1-DH-101"}],
+     "why": "D1 (cap_007): the superintendent lands PDU-2B in data hall 101 for now; nothing done yet"},
+    {"as_of": "2027-03-04T23:59:00", "mode": "exact", "changes": [
+      {"tag": "CH-4B", "action": "move", "to_room": "L3-MECH-302"},
+      {"tag": "CRAH-102-02", "action": "cancel", "to_room": null}],
+     "why": "D2 moves CH-4B to 302, D4 sends CRAH-102-02 back on an RMA. D3 only puts PDU-2B back as drawn and D1 was never approved, so the records need no change for it"},
+    {"as_of": "2027-03-06T23:59:00", "mode": "includes", "changes": [{"tag": "CH-4B", "action": "move", "to_room": "L3-MECH-302"}],
+     "why": "nobody answered and CH-4B is not in 302 until day 7, so it stays pending"}
+  ],
+  "answer_at": "2027-03-04T23:59:00",
+  "answer_change": {"tag": "CH-4B", "to_room": "L3-MECH-302"},
+  "approve": {
+    "expect_findings": [{"capture_id": "cap_025", "code": "VERIFIED_MATCH", "subject_tag": "CH-4B", "location_room_id": "L3-MECH-302"}],
+    "forbid_findings": [{"code": "DECISION_NOT_IN_SYSTEM", "subject_tag": "CH-4B"}, {"code": "WRONG_LOCATION", "subject_tag": "CH-4B"}],
+    "notified_roles": ["superintendent", "rigging_crew"],
+    "site_loops_closed_after": "2027-03-07T23:59:00"
+  },
+  "reject": {
+    "expect_findings": [{"capture_id": "cap_025", "code": "DONE_AGAINST_REJECTED_CHANGE", "subject_tag": "CH-4B", "severity": "critical"}],
+    "forbid_findings": [{"code": "VERIFIED_MATCH", "subject_tag": "CH-4B"}, {"code": "WRONG_LOCATION", "subject_tag": "CH-4B"}, {"code": "DECISION_NOT_IN_SYSTEM", "subject_tag": "CH-4B"}],
+    "notified_roles": ["superintendent", "rigging_crew"]
+  },
+  "no_answer": {
+    "expect_findings": [{"capture_id": "cap_025", "code": "DECISION_NOT_IN_SYSTEM", "subject_tag": "CH-4B"}]
+  },
+  "brief": [
+    {"date": "2027-03-04", "new_codes": [["STALE_RECORD", "UPS-2B"]], "delivery_codes": [["OVER_SHIPMENT", null]],
+     "approval_tags": ["CH-4B", "CRAH-102-02"], "verified_tags": []},
+    {"date": "2027-03-07", "new_codes": [["DECISION_NOT_IN_SYSTEM", "CH-4B"]], "delivery_codes": [],
+     "approval_tags": [], "verified_tags": ["P-CHW-1"]}
+  ]
+}

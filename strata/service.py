@@ -25,6 +25,8 @@ from strata.ingest.planned import PlannedLoader
 from strata.ingest.project import capture_path, load_project, read_manifest, rel_to_project
 from strata.resolve.entity import EquipProfile, Mention, resolve
 from strata.resolve.text import alnum
+from strata.tickets import TicketMixin
+from strata.workflow import WorkflowMixin
 from strata.schema import (
     Candidate, CaptureKind, DraftAction, EdgeType, EntityRef, Envelope, Evidence, Finding, FindingCode, GraphDelta,
     GraphSnapshot, Layer, NodeType, Severity, Status, Telemetry,
@@ -33,7 +35,7 @@ from strata.schema import (
 TAG_LIKE = __import__("re").compile(r"^[A-Za-z]{1,6}[- ]?[0-9OIl]{1,4}[A-Za-z]{0,2}$")
 
 
-class Strata:
+class Strata(WorkflowMixin, TicketMixin):
     def __init__(self, project_dir: str | Path, db_path: str | Path | None = None, provider: str = "auto"):
         self.project_dir = Path(project_dir).resolve()
         self.info = load_project(self.project_dir)
@@ -191,6 +193,7 @@ class Strata:
         delta, loc = self.ingestor.ingest(meta, ex)
         self._set_now(sim_time)
         changes = engine.run(self.store, sim_time, self.info.timezone)
+        self._sync_tickets(sim_time)
         self.store.log_change(sim_time, "capture_ingested", f"cap:{capture_id}",
                               {"kind": kind, "file": rel_to_project(self.info, path), "room_id": loc.room_id,
                                "findings_added": [f.id for f in changes["added"]]})
@@ -213,7 +216,8 @@ class Strata:
 
     def ingest_capture(self, file: str, kind: CaptureKind | None = None, sim_time: datetime | None = None,
                        device_id: str | None = None, location_hint: str | None = None,
-                       note: str | None = None) -> Envelope:
+                       note: str | None = None, ticket_id: str | None = None,
+                       by_role: str | None = None) -> Envelope:
         t0 = self._start()
         with self._lock:
             try:
@@ -222,6 +226,13 @@ class Strata:
                 return self._error("ingest_capture", t0, f"file not found: {e}")
             except ProviderError as e:
                 return self._error("ingest_capture", t0, f"extraction unavailable: {e}")
+            if ticket_id:  # the capture is the proof for a ticket: record it as submitted by the doer
+                tk = next((x for x in self._tickets(self.now) if x.id == ticket_id), None)
+                if tk is not None:
+                    cn = self.store.get_node(f"cap:{r['capture_id']}")
+                    with self.store:
+                        self._ticket_event(ticket_id, "submitted", by_role or tk.doer.role, None,
+                                           cn.recorded_at if cn else self.now, capture_id=r["capture_id"])
             return self._ingest_env("ingest_capture", t0, r)
 
     def _ingest_env(self, tool: str, t0: float, r: dict) -> Envelope:
@@ -329,6 +340,8 @@ class Strata:
         expected = {e.src for e in ctx.edges if e.type == EdgeType.specified_at and e.dst == rnode.id}
         planned_here = {e.src for e in self.store.edges(type=EdgeType.specified_at, layer=Layer.planned, dst=rnode.id)
                         if e.recorded_at <= t}
+        if ctx.answers:  # a rejected change sends the item back to its planned room
+            expected = {eq for eq in expected | planned_here if any(x.dst == rnode.id for x in ctx.effective_spec(eq))}
         seen_here = {}
         for o in ctx.by_type(NodeType.observation):
             if o.props.get("room_id") == rid and o.props.get("entity_id") and o.props.get("source") != "slip_line":
