@@ -198,7 +198,7 @@ class DraftAction(BaseModel):
     id: str
     kind: Literal[
         "hold_install", "rfi", "change_order_request", "osd_claim", "notify",
-        "update_record", "request_resubmittal", "verify_on_site"
+        "update_record", "request_resubmittal", "verify_on_site", "move_order"
     ]
     title: str
     to_role: str  # synthetic role, e.g. "project_engineer"
@@ -345,7 +345,8 @@ class Notification(BaseModel):
     kind: Literal["approval_needed", "change_approved", "change_rejected", "loop_sent", "loop_update",
                   "critical_finding", "ticket_assigned", "ack_overdue", "ticket_escalated", "proof_submitted",
                   "proof_rejected", "ticket_verified", "ticket_reopened", "step_released", "ready_for_signoff",
-                  "pick_needed", "decision_final", "confirm_promise", "brief", "closeout"]
+                  "pick_needed", "decision_final", "confirm_promise", "brief", "closeout",
+                  "hold_placed", "hold_lifted"]
     title: str
     body: str
     created_at: datetime
@@ -454,6 +455,7 @@ class TicketOption(BaseModel):
     cost_driver: str | None = None
     owner_role: str | None = None
     effect: str = ""
+    proof_kind: str | None = None  # what proves this option was carried out
 
 
 class Ticket(BaseModel):

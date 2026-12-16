@@ -20,8 +20,8 @@ from datetime import datetime, time, timedelta, timezone
 from strata import config
 from strata.graph.util import from_iso, iso, short_hash
 from strata.schema import (
-    ROLES, TICKET_OPEN, EdgeType, Envelope, Finding, FindingCode, LoopEvent, Party, Precheck, ProofSpec, Severity,
-    Status, Ticket,
+    ROLES, TICKET_OPEN, DraftAction, EdgeType, Envelope, Finding, FindingCode, LoopEvent, Party, Precheck, ProofSpec,
+    Severity, Status, Ticket, TicketOption,
 )
 
 SEV_RANK = {"critical": 0, "high": 1, "medium": 2, "info": 3}
@@ -49,6 +49,13 @@ FINDING_TICKETS: dict[FindingCode, tuple[str, str, str, str, str, str | None]] =
 }
 LADDER = ("superintendent", "project_manager")  # level 1, level 2 (the doer is level 0)
 
+# wrong-room install (B3)
+STAGING_KINDS = ("warehouse", "laydown", "gate")
+HOLD_ROLES = ("mechanical_foreman", "electrical_foreman")
+UNDO_AFTER = {"mechanical_foreman": "drain, cut and re-pull pipe and power",
+              "electrical_foreman": "de-terminate and re-pull the cables"}
+STEP_WORD = {"connected": "connect", "inspected_L2": "L2 inspection", "tested": "test", "anchored": "anchor"}
+
 # event status -> state it moves the ticket to (None = no state change)
 EVENT_STATE = {"assigned": "assigned", "acknowledged": "acknowledged", "started": "in_progress",
                "submitted": "proof_submitted", "verified": "verified", "proof_rejected": "in_progress",
@@ -69,6 +76,28 @@ def _alnum(s: str | None) -> str:
 
 def _who(role: str) -> str:
     return role.replace("_", " ")
+
+
+def wrong_room_gate(state: str | None, room_kind: str | None) -> bool:
+    """A wrong-room sighting is fix work only once the unit looks installed; crated or in-transit never."""
+    return state == "installed" or (state == "staged" and room_kind not in STAGING_KINDS)
+
+
+def _day(t: datetime, tz) -> str:
+    d = t.astimezone(tz)
+    return f"{d:%a} {d.day} {d:%b}"
+
+
+def _stamp(t: datetime, tz) -> str:
+    d = t.astimezone(tz)
+    return f"{d.day} {d:%b} {d:%H:%M}"
+
+
+def _record_name(source: str) -> str:
+    stem = source.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    if "/drawings/" in source:
+        return f"drawing {stem}"
+    return {"equipment": "equipment list", "schedule": "schedule"}.get(stem, stem.replace("_", " "))
 
 
 def _claim_evidence(f: Finding) -> list[str]:
@@ -175,6 +204,8 @@ class TicketMixin:
         if cur.rowcount and tk.kind in config.AUTO_ASSIGN_KINDS:
             self._ticket_event(tk.id, "assigned", None, "assigned automatically", at)
             self._ticket_notify(tk.doer.role, "ticket_assigned", tk, at, self._interrupt(tk, at)[0])
+        if cur.rowcount and self._is_wrong_room(tk):
+            self._hold_notices(tk, at)
         return tk.id
 
     # ================================================================ sources
@@ -250,10 +281,174 @@ class TicketMixin:
                 drafts=self.store.actions_for([a for f in fs for a in f.action_ids])))
         return out
 
+    # ================================================================ wrong-room install (B3)
+    def _room_name(self, rid: str | None) -> str:
+        n = self.store.get_node(f"room:{rid}") if rid else None
+        return (n.props.get("name") or rid) if n else (rid or "an unknown room")
+
+    def _wrong_room_ok(self, f: Finding) -> bool:
+        if f.code != FindingCode.wrong_location or not f.subject or not f.location:
+            return False
+        n = self.store.get_node(f.location.id)
+        return wrong_room_gate((f.observed.values.get("state") if f.observed else None),
+                               n.props.get("kind") if n else None)
+
+    def _detect_swaps(self, findings: list[Finding]) -> list[tuple[Finding, Finding]]:
+        """Two wrong-room units, each sitting in the other's room, same manufacturer and model."""
+        def mm(f):
+            n = self.store.get_node(f.subject.id)
+            return (n.props.get("manufacturer"), n.props.get("model")) if n else (None, None)
+
+        def rooms(f):
+            return f.location.id.removeprefix("room:"), (f.expected.values.get("room") if f.expected else None)
+        fs = [f for f in findings if f.code == FindingCode.wrong_location and f.subject and f.location]
+        out = []
+        for i, a in enumerate(fs):
+            for b in fs[i + 1:]:
+                (ra, sa), (rb, sb) = rooms(a), rooms(b)
+                if ra != rb and sa == rb and sb == ra and mm(a) == mm(b) and mm(a)[1]:
+                    out.append((a, b))
+        return out
+
+    def _wrong_room_source(self, t: datetime) -> list[Ticket]:
+        fs = [f for f in self.store.findings(states=None) if f.detected_at <= t and self._wrong_room_ok(f)]
+        partner: dict[str, Finding] = {}
+        for a, b in self._detect_swaps(fs):
+            partner[a.id], partner[b.id] = b, a
+        return [self._wrong_room_ticket(f, partner.get(f.id), t) for f in fs]
+
+    def _fault_line(self, f: Finding) -> str:
+        """An as-of record line ("who pays" evidence), never a blame word."""
+        tag, spec = f.subject.tag or f.subject.label, f.expected.values.get("room") if f.expected else None
+        names = []
+        for ev in self.store.evidence_many(f.expected.evidence_ids if f.expected else []):
+            names.append(_record_name(ev.source))
+        what = " and ".join(dict.fromkeys(names)) or "the records"
+        tail = "a site decision on record places it there" if f.decision else "no decision on record moves it"
+        d = f.detected_at.astimezone(self._tz())
+        return (f"Install did not match the approved record of {d.day} {d:%b}: {what} "
+                f"place{'s' if len(set(names)) == 1 else ''} {tag} in {spec}; {tail}.")
+
+    def _wrong_room_ticket(self, f: Finding, partner: Finding | None = None, t: datetime | None = None) -> Ticket:
+        tk = self._finding_ticket(f)
+        tag, spec = tk.proof.tag, tk.proof.room_id
+        seen = f.location.id.removeprefix("room:")
+        g = self._deps(t or self.now)
+        nxt = g.downstream_dated(f"st:{tag}:set") if f"st:{tag}:set" in g.steps else None
+        conn = g.steps.get(f"st:{tag}:connected")
+        undo = UNDO_AFTER.get(conn.owner_role if conn else "", "undo the work done on it")
+        if nxt is not None:
+            word = STEP_WORD.get(nxt.name, nxt.name.replace("_", " "))
+            clock = (f"Fix before {_day(self._local(nxt.start, config.WORK_START), self._tz())} ({word}): re-set "
+                     f"only. After it: {undo}.")
+        else:
+            clock = f"Fix before the connection starts: re-set only. After it: {undo}."
+        clock += " Crane: ask the superintendent."
+        opts = [TicketOption(id="move", label=f"Move {tag} to {spec}", cost_driver="re-set", owner_role="rigging_crew",
+                             effect=f"Proof: a photo of {tag} in {spec} showing its serial; the superintendent "
+                                    "accepts it.", proof_kind="photo_serial_room"),
+                TicketOption(id="accept_as_built", label=f"Accept {tag} as built in {seen}",
+                             cost_driver="record changes", owner_role="project_engineer",
+                             effect="The records follow the site (equipment list, drawing, schedule); the engineer "
+                                    "confirms the room still works.", proof_kind="record_change")]
+        if partner is not None:
+            ptag = partner.subject.tag or partner.subject.label
+            opts.append(TicketOption(id="swap", label=f"Swap: re-tag {tag} and {ptag}", cost_driver="re-tag",
+                                     owner_role="project_engineer",
+                                     effect="Both units stay; swap the nameplate records and fix the asset register.",
+                                     proof_kind="document_report"))
+        move = DraftAction(id="da_" + short_hash("move_order", f.id, n=12), kind="move_order",
+                           title=f"Move {tag} from {seen} to {spec}", to_role="rigging_crew",
+                           body=f"Re-set {tag} in {self._room_name(spec)} and send a photo of it there showing serial "
+                                f"{tk.proof.serial or 'on the nameplate'}. Sent only after the project manager "
+                                "approves it.")
+        waiting = list(dict.fromkeys(["commissioning_agent", conn.owner_role if conn else "electrical_foreman"]))
+        return tk.model_copy(update={
+            "room_id": seen, "options": opts, "drafts": [move], "waiting_roles": waiting,
+            "blocks": [s for s in (f"st:{tag}:connected", f"st:{tag}:tested") if s in g.steps],
+            "body": f"{clock} {self._fault_line(f)}"})
+
+    @staticmethod
+    def _is_wrong_room(tk: Ticket) -> bool:
+        return tk.kind == "fix" and any(o.id == "move" for o in tk.options)
+
+    def _hold_notices(self, tk: Ticket, at: datetime, lift: bool = False, again: bool = False) -> None:
+        """In-app DO NOT CONNECT to the trades (idempotent); lifted on verify. Strata sends nothing outside."""
+        tag, room = tk.proof.tag, self._room_name(tk.room_id)
+        for role in HOLD_ROLES:
+            if lift:
+                self._ticket_notify(role, "hold_lifted", tk, at, False, title=f"Hold lifted: {tag}",
+                                    body=f"{tag} is verified in {self._room_name(tk.proof.room_id)}.")
+            else:
+                self._ticket_notify(role, "hold_placed", tk, at, True,
+                                    title=f"DO NOT CONNECT {tag} in {room}" + (" (reopened)" if again else ""),
+                                    body=f"{tag} belongs in {self._room_name(tk.proof.room_id)}. Hold until the move "
+                                         "is proven or the records change.")
+
+    def _wr_sightings(self, tk: Ticket, ctx: dict) -> None:
+        """Re-sightings in the wrong room become ticket events (no new finding, no verify)."""
+        own = set(self._finding_caps(tk.source_id))
+        for e in self.store.edges(type=EdgeType.depicts, dst=tk.subject.id):
+            n = self.store.get_node(e.src)
+            if e.props.get("outcome") != "link" or not n or n.props.get("state") != "installed":
+                continue
+            cid = n.props.get("capture_id")
+            ct = self._cap_time(ctx, cid) if cid and cid not in own else None
+            if ct is None or not (tk.opened_at < ct <= ctx["t"]):
+                continue
+            if any(x.dst == f"room:{tk.room_id}" for x in self.store.edges(type=EdgeType.observed_at, src=n.id)):
+                with self.store:
+                    self._ticket_event(tk.id, "seen", None, f"still in {tk.room_id} ({cid})", ct, capture_id=cid)
+
+    def _accept_as_built(self, tk: Ticket, t: datetime) -> None:
+        """The PM keeps the unit where it is: a records ticket for the engineer, with the impact stated."""
+        f = self.store.get_finding(tk.source_id)
+        tag, seen = tk.proof.tag, tk.room_id
+        eq = self.store.get_node(tk.subject.id)
+        typ = (eq.props.get("type") or "unit") if eq else "unit"
+        peers = [e.src for e in self.store.edges(type=EdgeType.specified_at, dst=f"room:{seen}")
+                 if (n := self.store.get_node(e.src)) and n.props.get("type") == typ and e.src != tk.subject.id]
+        acts = [x for x in dict.fromkeys([eq.props.get("activity_id") if eq else None]
+                                         + [self.store.get_node(p).props.get("activity_id") for p in sorted(peers)]) if x]
+        recs = list(dict.fromkeys(_record_name(ev.source) for ev in
+                                  self.store.evidence_many(f.expected.evidence_ids if f and f.expected else [])))
+        rows = recs + (["schedule " + "/".join(acts)] if acts else [])
+        impact = (f"{self._room_name(seen)} would list {len(peers) + 1} {typ.upper()} units; the engineer must "
+                  "confirm.")
+        rec = Ticket(
+            id=self._ticket_id("finding", tk.source_id, "as_built"), kind="records", source="finding",
+            source_id=tk.source_id, title=f"Records for {tag}: accepted as built in {seen}",
+            body=f"Change {', '.join(rows)} to show {tag} in {seen}. {impact}", subject=tk.subject, room_id=seen,
+            doer=Party(role="project_engineer"), accountable="project_manager", verifier_role="project_manager",
+            proof=ProofSpec(kind="record_change", tag=tag, room_id=seen, finding_id=tk.source_id,
+                            text=f"{', '.join(rows)} updated: {tag} in {seen}."),
+            opened_at=t, updated_at=t, severity=Severity.high, evidence_ids=tk.evidence_ids)
+        self._open_ticket(rec, t)
+        if self._ticket_event(rec.id, "assigned", "project_manager", "accepted as built", t):
+            self._ticket_notify("project_engineer", "ticket_assigned", rec, t, False)
+
+    def _wr_verified(self, tk: Ticket, at: datetime) -> None:
+        tz, tag = self._tz(), tk.proof.tag
+        room = self._room_name(tk.proof.room_id)
+        self._hold_notices(tk, at, lift=True)
+        g = self._deps(at)
+        nxt = next((s for s in g.order if g.steps[s].tag == tag and g.steps[s].itp == "hold"), None)
+        what = f"{g.steps[nxt].cx} inspection" if nxt and g.steps[nxt].cx else "the next step"
+        self._ticket_notify("commissioning_agent", "step_released", tk, at, False,
+                            title=f"{tag} unblocked: {what} can be booked", body=f"{tag} is verified in {room}.")
+        days = ((tk.verified_at or at) - tk.opened_at).total_seconds() / 86400
+        st = g.steps.get(f"st:{tag}:set")
+        plan = (f"; {st.activity_id} planned finish was {st.end.day} {st.end:%b}" if st and st.activity_id and st.end
+                else "")
+        self._ticket_notify("project_manager", "ticket_verified", tk, at, False, title=f"Fixed: {tag} verified in {room}",
+                            body=f"{tag} verified in {room}; open {days:.1f} days ({_stamp(tk.opened_at, tz)} → "
+                                 f"{_stamp(tk.verified_at or at, tz)}){plan}.")
+
     def _sync_tickets(self, t: datetime) -> None:
         """Open a ticket for every blocking finding and conflict known by t (idempotent), plus registered sources."""
         findings = [f for f in self.store.findings(states=None) if f.detected_at <= t]
-        tks = [x for x in (self._finding_ticket(f) for f in findings) if x is not None]
+        tks = [x for x in (self._finding_ticket(f) for f in findings if f.code != FindingCode.wrong_location)
+               if x is not None]
         tks += self._conflict_tickets(findings)
         for src in self._ticket_sources:
             tks += src(self, t)
@@ -396,21 +591,25 @@ class TicketMixin:
     def _fold(self, row, ctx: dict, write: bool = True) -> Ticket:
         t = ctx["t"]
         tk = Ticket.model_validate(json.loads(row["json"]))
+        wrong_room = self._is_wrong_room(tk)
+        if write and wrong_room:
+            self._wr_sightings(tk, ctx)
         evs = self._events(tk.id, t)
         state, since, assigned_at, manual, submitted, chosen = "draft", tk.opened_at, None, 0, None, None
+        chosen_at = None
         verified_at = closed_at = reason = None
         reopened, updated = 0, tk.opened_at
 
         def apply(e: LoopEvent):
             nonlocal state, since, assigned_at, manual, submitted, chosen, verified_at, closed_at, reason, reopened
-            nonlocal updated
+            nonlocal updated, chosen_at
             updated = e.at
             if e.status == "assigned":
                 assigned_at = e.at
             elif e.status == "escalated":
                 manual += 1
             elif e.status == "option_chosen":
-                chosen = e.option_id
+                chosen, chosen_at = e.option_id, e.at
                 if tk.proof.kind == "pick":
                     state, verified_at = "verified", e.at
                 return
@@ -444,6 +643,8 @@ class TicketMixin:
                             self._ticket_notify(role, "ticket_reopened", tk, ct, True,
                                                 title=f"Reopened: {tk.title}",
                                                 body=f"A capture ({cid}) after the verify contradicts the proof.")
+                        if wrong_room:
+                            self._hold_notices(tk, ct, again=True)
                 evs.append(e)
                 apply(e)
         # rule pre-check: never verifies, only moves the ticket to proof_submitted for a person to accept
@@ -469,6 +670,9 @@ class TicketMixin:
                     end = max(ctx["ends"][i] for i in ids)
             if end is not None:
                 state, closed_at, reason = "superseded", end, "The issue no longer shows: records and site agree now."
+        if wrong_room and chosen == "accept_as_built" and state in TICKET_OPEN:
+            state, closed_at = "superseded", chosen_at
+            reason = "Move superseded: the project manager accepted it as built; the records ticket follows."
         ov = self._ticket_overlay(tk, ctx, state, write)
         if ov.get("state"):
             state, closed_at, reason = ov["state"], ov.get("closed_at"), ov.get("close_reason")
@@ -620,6 +824,9 @@ class TicketMixin:
                 return self._error(tool, t0, "Closing without proof needs a short note saying why.")
             if action == "choose_option" and not option_id:
                 return self._error(tool, t0, "Choose an option: pass option_id.")
+            if action == "choose_option" and tk.options and option_id not in {o.id for o in tk.options}:
+                return self._error(tool, t0, f"No option '{option_id}'. Options: "
+                                   f"{', '.join(o.id for o in tk.options)}. Nothing changed.")
             if tk.state not in ACTION_FROM[action]:
                 return self._error(tool, t0, f"Can't {action.replace('_', ' ')}: the ticket is "
                                    f"{tk.state.replace('_', ' ')}. Nothing changed.")
@@ -634,6 +841,8 @@ class TicketMixin:
                 new = self._ticket_event(tk.id, status, by_role, note, t, capture_id=capture_id, option_id=option_id)
                 if new:
                     self._action_notify(tk, action, by_role, note, t)
+                    if action == "choose_option" and option_id == "accept_as_built" and self._is_wrong_room(tk):
+                        self._accept_as_built(tk, t)
             tk = next(x for x in self._tickets(t) if x.id == ticket_id)
             if new and tk.state == "verified":
                 self._release(tk, t)
@@ -665,6 +874,12 @@ class TicketMixin:
                                 body=note or f"Reopened by the {who}.")
 
     def _release(self, tk: Ticket, at: datetime) -> None:
+        if self._is_wrong_room(tk):
+            with self.store:
+                self._wr_verified(tk, at)
+        elif tk.kind == "records" and tk.id == self._ticket_id("finding", tk.source_id, "as_built"):
+            with self.store:
+                self._hold_notices(tk, at, lift=True)
         deps = self._ticket_dependents(tk, at)
         if not deps:
             return

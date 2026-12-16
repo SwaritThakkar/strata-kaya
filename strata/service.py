@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import threading
@@ -37,7 +38,7 @@ TAG_LIKE = __import__("re").compile(r"^[A-Za-z]{1,6}[- ]?[0-9OIl]{1,4}[A-Za-z]{0
 
 
 class Strata(WorkflowMixin, DepsMixin, TicketMixin):
-    _ticket_sources = (DepsMixin._deps_source,)
+    _ticket_sources = (DepsMixin._deps_source, TicketMixin._wrong_room_source)
 
     def __init__(self, project_dir: str | Path, db_path: str | Path | None = None, provider: str = "auto"):
         self.project_dir = Path(project_dir).resolve()
@@ -220,11 +221,13 @@ class Strata(WorkflowMixin, DepsMixin, TicketMixin):
     def ingest_capture(self, file: str, kind: CaptureKind | None = None, sim_time: datetime | None = None,
                        device_id: str | None = None, location_hint: str | None = None,
                        note: str | None = None, ticket_id: str | None = None,
-                       by_role: str | None = None) -> Envelope:
+                       by_role: str | None = None, capture_id: str | None = None,
+                       hint_source: str | None = None) -> Envelope:
         t0 = self._start()
         with self._lock:
             try:
-                r = self._ingest(self._resolve_path(file), kind, sim_time, device_id, location_hint, note)
+                r = self._ingest(self._resolve_path(file), kind, sim_time, device_id, location_hint, note,
+                                 capture_id=capture_id, hint_source=hint_source)
             except FileNotFoundError as e:
                 return self._error("ingest_capture", t0, f"file not found: {e}")
             except ProviderError as e:
@@ -237,6 +240,19 @@ class Strata(WorkflowMixin, DepsMixin, TicketMixin):
                         self._ticket_event(ticket_id, "submitted", by_role or tk.doer.role, None,
                                            cn.recorded_at if cn else self.now, capture_id=r["capture_id"])
             return self._ingest_env("ingest_capture", t0, r)
+
+    def demo_ingest(self, name: str, ticket_id: str | None = None, sim_time: datetime | str | None = None,
+                    by_role: str | None = None) -> Envelope:
+        """Ingest a stage demo capture listed in captures/demo/manifest.jsonl (kept out of the eval manifests)."""
+        p = self.project_dir / "captures" / "demo" / "manifest.jsonl"
+        rows = [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
+        m = next((r for r in rows if name in (r.get("name"), r.get("capture_id"))), None)
+        if m is None:
+            return self._error("demo_ingest", self._start(), f"No demo capture '{name}'.", Status.no_match)
+        return self.ingest_capture(self.project_dir / m["file"], kind=m.get("kind"), sim_time=sim_time or m["sim_time"],
+                                   device_id=m.get("device_id"), location_hint=m.get("location_hint"),
+                                   note=m.get("note"), ticket_id=ticket_id, by_role=by_role,
+                                   capture_id=m["capture_id"], hint_source=m.get("hint_source"))
 
     def _ingest_env(self, tool: str, t0: float, r: dict) -> Envelope:
         cid = r["capture_id"]

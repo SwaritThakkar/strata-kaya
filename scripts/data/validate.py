@@ -214,6 +214,7 @@ def validate(pdir: Path) -> Report:
             r.check((c["location_hint"] is None) == (c["hint_source"] is None), f"{cid}: hint/hint_source mismatch")
         r.check(len(caps) <= 40, f"{len(caps)} captures > 40")
         stray = [p.name for p in (pdir / "captures").rglob("*") if p.is_file() and p.name != "manifest.jsonl"
+                 and p.relative_to(pdir / "captures").parts[0] != "demo"  # stage demo files, own manifest
                  and str(p.relative_to(pdir)) not in {c["file"] for c in caps.values()}]
         r.check(not stray, f"files in captures/ not in manifest: {stray}")
         bad_ext = [c["file"] for c in caps.values() if Path(c["file"]).suffix.lower() not in MEDIA_EXT]

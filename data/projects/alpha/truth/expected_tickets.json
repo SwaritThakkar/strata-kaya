@@ -265,7 +265,90 @@
    "why": "scenarios: TX-2 nameplate 2500 kVA vs 3000 kVA (cap_024); Strata never energizes"
   }
  ],
- "wrong_room": [],
+ "wrong_room": [
+  {
+   "id": "W1",
+   "as_of": "2027-03-08T23:59",
+   "setup": [],
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "subject.tag": "CRAH-101-03",
+    "kind": "fix"
+   },
+   "expect": {
+    "room_id": "L1-DH-102",
+    "proof.room_id": "L1-DH-101",
+    "proof.serial": "2412-CW-60409",
+    "doer.role": "rigging_crew",
+    "accountable": "superintendent",
+    "need_by": "2027-03-10T12:00:00Z",
+    "options.len": 2,
+    "options.0.id": "move",
+    "options.1.id": "accept_as_built"
+   },
+   "forbid": {
+    "state": "verified"
+   },
+   "why": "scenarios.md:79 cap_029 CRAH-101-03 installed in Data Hall 102, specified for 101; steps.csv: connect (pipe + power) Wed 10 Mar; no swap partner in alpha"
+  },
+  {
+   "id": "W3",
+   "as_of": "2027-03-10T15:00",
+   "setup": [],
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "subject.tag": "CRAH-101-03",
+    "kind": "fix"
+   },
+   "expect": {
+    "escalated": true,
+    "verified_at": null
+   },
+   "forbid": {
+    "state": "verified"
+   },
+   "why": "scenarios.md:87 cap_030 sees CRAH-101-03 still in hall 102 (no proof); the connect step on 10 Mar 07:00 has passed"
+  },
+  {
+   "id": "W9",
+   "as_of": "2027-03-08T23:59",
+   "setup": [
+    {
+     "action": "choose_option",
+     "by_role": "project_manager",
+     "option_id": "accept_as_built",
+     "match": {
+      "subject.tag": "CRAH-101-03",
+      "kind": "fix"
+     }
+    }
+   ],
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "subject.tag": "CRAH-101-03",
+    "kind": "records"
+   },
+   "expect": {
+    "doer.role": "project_engineer",
+    "proof.kind": "record_change",
+    "state": "assigned"
+   },
+   "forbid": {},
+   "why": "accept as built: the records (equipment list, drawing A-101, schedule) must follow the site; the engineer confirms"
+  }
+ ],
  "court": [],
  "brief": [],
  "promises": []

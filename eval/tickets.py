@@ -21,7 +21,10 @@ def _get(d, path: str):
         v = _get(d, path[:-4])
         return len(v) if v is not None else None
     for k in path.split("."):
-        d = d.get(k) if isinstance(d, dict) else None
+        if isinstance(d, list) and k.isdigit():
+            d = d[int(k)] if int(k) < len(d) else None
+        else:
+            d = d.get(k) if isinstance(d, dict) else None
     return d
 
 
@@ -41,7 +44,8 @@ def _check(project: Path, provider: str, c: dict) -> tuple[bool, str]:
                 tk = next((r for r in rows if _match(r, s["match"])), None)
                 if tk is None:
                     return False, f"setup: no ticket matching {s['match']}"
-                env = svc.ticket_action(tk["id"], s["action"], s["by_role"], at=s.get("at"), note=s.get("note"))
+                env = svc.ticket_action(tk["id"], s["action"], s["by_role"], at=s.get("at"), note=s.get("note"),
+                                        option_id=s.get("option_id"))
                 if env.status.value != "ok":
                     return False, f"setup {s['action']}: {env.summary}"
             env = getattr(svc, c["call"])(**{**c.get("args", {}), "as_of": c["as_of"]})
