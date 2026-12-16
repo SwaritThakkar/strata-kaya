@@ -1,0 +1,357 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "057c3792f59cb3fda0aa3413292059d380d97b7d414bb124cf04ea3897dd3623",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "CRAH unit",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.218,
+      0.655,
+      0.35,
+      0.855
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "CRAH-101-01",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.225,
+      0.698,
+      0.345,
+      0.735
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.225,
+      0.742,
+      0.265,
+      0.762
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert CW CW114",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.268,
+      0.742,
+      0.345,
+      0.762
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "132",
+     "unit": "kW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.225,
+       0.765,
+       0.25,
+       0.782
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.255,
+       0.765,
+       0.285,
+       0.782
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "ph",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.285,
+       0.765,
+       0.305,
+       0.782
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.305,
+       0.765,
+       0.325,
+       0.782
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "staged",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "DATA HALL 101",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.14,
+     0.19,
+     0.36,
+     0.245
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L1-DH-101",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.185,
+     0.26,
+     0.31,
+     0.3
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "DATA HALL 101",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.62,
+     0.185,
+     0.885,
+     0.245
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L1-DH-101",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.675,
+     0.26,
+     0.825,
+     0.315
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-01",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.225,
+     0.698,
+     0.345,
+     0.735
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.225,
+     0.742,
+     0.345,
+     0.762
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.225,
+     0.765,
+     0.345,
+     0.782
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-01",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.68,
+     0.695,
+     0.815,
+     0.735
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.68,
+     0.745,
+     0.815,
+     0.765
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.68,
+     0.765,
+     0.815,
+     0.785
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 1277,
+ "latency_ms": 4930,
+ "test_fixture": false
+}

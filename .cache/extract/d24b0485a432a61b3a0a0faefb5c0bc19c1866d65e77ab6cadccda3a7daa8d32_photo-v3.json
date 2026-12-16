@@ -1,0 +1,225 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "d24b0485a432a61b3a0a0faefb5c0bc19c1866d65e77ab6cadccda3a7daa8d32",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "PDU",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.157,
+      0.151,
+      0.346,
+      0.481
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "PDU-1A",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.205,
+      0.207,
+      0.294,
+      0.243
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.199,
+      0.256,
+      0.243,
+      0.271
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert PPC",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.247,
+      0.256,
+      0.3,
+      0.271
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "500",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.187,
+       0.277,
+       0.223,
+       0.293
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.227,
+       0.277,
+       0.253,
+       0.293
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "208-120",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.257,
+       0.277,
+       0.312,
+       0.293
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.157,
+     0.151,
+     0.346,
+     0.481
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "PDU-1A",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.205,
+     0.207,
+     0.294,
+     0.243
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert PPC",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.199,
+     0.256,
+     0.3,
+     0.271
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "500 kVA 480V / 208-120V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.187,
+     0.277,
+     0.312,
+     0.293
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 744,
+ "latency_ms": 3657,
+ "test_fixture": false
+}

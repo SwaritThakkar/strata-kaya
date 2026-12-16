@@ -1,0 +1,251 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "91a21b9aa246d510768a3e9e81935ca81fd87f4e4bdc9a93b81b813dbbd59003",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": null,
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.101,
+     0.121,
+     0.468,
+     0.408
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "CH-4B",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.231,
+      0.204,
+      0.277,
+      0.243
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "TRANE",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.219,
+      0.246,
+      0.251,
+      0.255
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "CenTraVac CVHF",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.253,
+      0.246,
+      0.284,
+      0.263
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "tonnage",
+     "value": "1000",
+     "unit": "TONS",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.219,
+       0.264,
+       0.251,
+       0.272
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "4160",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.253,
+       0.264,
+       0.268,
+       0.272
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "ph",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.269,
+       0.264,
+       0.276,
+       0.272
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.276,
+       0.264,
+       0.284,
+       0.272
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "CH-4B",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.231,
+     0.204,
+     0.277,
+     0.243
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TRANE CenTraVac CVHF",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.219,
+     0.246,
+     0.284,
+     0.263
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1000 TONS 4160V/3ph/60Hz",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.219,
+     0.264,
+     0.284,
+     0.272
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 849,
+ "latency_ms": 4872,
+ "test_fixture": false
+}

@@ -1,0 +1,685 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "f224a088047aabb184ef300c404c18c0ffa7590976b6fc8f8254984452ad68cc",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "transformer",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.11,
+      0.115,
+      0.39,
+      0.485
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "TX-1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.225,
+      0.205,
+      0.275,
+      0.245
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "EATON COOPER POWER",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.185,
+      0.255,
+      0.315,
+      0.275
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": null,
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "3000",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.185,
+       0.28,
+       0.225,
+       0.295
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "13800 Delta - 480Y/277",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.23,
+       0.28,
+       0.315,
+       0.295
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "transformer",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.505,
+      0.115,
+      0.74,
+      0.475
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "TX-1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.555,
+      0.2,
+      0.605,
+      0.235
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "EATON COOPER POWER",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.525,
+      0.245,
+      0.65,
+      0.265
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": null,
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "3000",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.525,
+       0.27,
+       0.565,
+       0.285
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "13800 Delta - 480Y/277",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.57,
+       0.27,
+       0.65,
+       0.285
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "transformer",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.11,
+      0.615,
+      0.38,
+      0.995
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "TX-2",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.225,
+      0.705,
+      0.275,
+      0.745
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "EATON COOPER POWER",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.185,
+      0.755,
+      0.315,
+      0.775
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": null,
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "2500",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.185,
+       0.78,
+       0.225,
+       0.795
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "13800 Delta - 480Y/277",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.23,
+       0.78,
+       0.315,
+       0.795
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "transformer",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.615,
+      0.62,
+      0.885,
+      0.98
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "TX-2",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.725,
+      0.705,
+      0.775,
+      0.745
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "EATON COOPER POWER",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.685,
+      0.755,
+      0.815,
+      0.775
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": null,
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "2500",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.685,
+       0.78,
+       0.725,
+       0.795
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "13800 Delta - 480Y/277",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.73,
+       0.78,
+       0.815,
+       0.795
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "TX-1",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.225,
+     0.205,
+     0.275,
+     0.245
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EATON COOPER POWER",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.185,
+     0.255,
+     0.315,
+     0.275
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "3000 kVA 13800 Delta - 480Y/277",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.185,
+     0.28,
+     0.315,
+     0.295
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TX-1",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.555,
+     0.2,
+     0.605,
+     0.235
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EATON COOPER POWER",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.525,
+     0.245,
+     0.65,
+     0.265
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "3000 kVA 13800 Delta - 480Y/277",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.525,
+     0.27,
+     0.65,
+     0.285
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TX-2",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.225,
+     0.705,
+     0.275,
+     0.745
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EATON COOPER POWER",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.185,
+     0.755,
+     0.315,
+     0.775
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "2500 kVA 13800 Delta - 480Y/277",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.185,
+     0.78,
+     0.315,
+     0.795
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TX-2",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.725,
+     0.705,
+     0.775,
+     0.745
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EATON COOPER POWER",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.685,
+     0.755,
+     0.815,
+     0.775
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "2500 kVA 13800 Delta - 480Y/277",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.685,
+     0.78,
+     0.815,
+     0.795
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 2309,
+ "latency_ms": 10008,
+ "test_fixture": false
+}

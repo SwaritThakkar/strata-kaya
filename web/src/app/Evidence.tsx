@@ -2,6 +2,7 @@
 // seconds, the video at the frame, the CSV row, or the drawing element.
 import { Pause, Play } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { evidenceFileUrl } from '../api/client'
 import { cx, IconButton } from '../design/primitives'
 import { readColors } from '../design/tokens'
@@ -212,7 +213,14 @@ function VideoEvidence({ pid, evidence }: { pid: string; evidence: Evidence[] })
           <Boxes evidence={evidence.filter((e) => (e.locator.frame_ts ?? -1) === ts)} active={active} onPick={setActive} />
         </div>
       </Frame>
-      <div className="mt-2 font-mono text-xs tnum text-ink-3">Frame at {mmss(ts)}</div>
+      <div className="mt-2 flex items-center gap-3 font-mono text-xs tnum text-ink-3">
+        Frame at {mmss(ts)}
+        {cited.source.startsWith('captures/flights/') && (
+          <Link to={`/app/fly?src=${encodeURIComponent(cited.source)}&t=${Math.floor(ts)}`} className="font-sans text-sm text-ink underline decoration-line-strong underline-offset-2">
+            Open the flight at {mmss(ts)}
+          </Link>
+        )}
+      </div>
       <Excerpts evidence={evidence} active={active} onPick={setActive} />
     </>
   )

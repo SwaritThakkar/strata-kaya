@@ -1,10 +1,11 @@
 // The console (/app) for project managers. Five places, one rail:
 // Today (what needs attention), Site (floor plans), Graph (the knowledge graph), Timeline, Records.
 // Ask is always one keystroke away in a side drawer.
-import { BracketsCurly, ChatCircleText, ClockCounterClockwise, Graph, ListChecks, MagnifyingGlass, MapTrifold, Moon, Sun, Table } from '@phosphor-icons/react'
+import { BracketsCurly, ChatCircleText, ClockCounterClockwise, Graph, ListChecks, MagnifyingGlass, MapTrifold, Moon, Sun, Table, CheckSquare, UsersThree } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { lazy, Suspense, useEffect } from 'react'
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { AirplaneInFlight } from '@phosphor-icons/react'
 import { API_URL } from '../api/client'
 import { cx, IconButton, Keycap } from '../design/primitives'
 import { setTheme, useResolvedTheme } from '../design/theme'
@@ -18,9 +19,12 @@ import RoleSwitch from './tickets/RoleSwitch'
 import { useWork } from './tickets/work'
 import { simLabel } from './time'
 import RecordsView from './views/RecordsView'
+import ChecklistView from './checklist/ChecklistView'
+import CrewView from './checklist/CrewView'
 import SiteView from './views/SiteView'
 import TimelineView from './views/TimelineView'
 import Today from './views/Today'
+import FlyView from './views/FlyView'
 
 const GraphView = lazy(() => import('./graph/GraphView'))
 const AskPanel = lazy(() => import('../ask/AskPanel'))
@@ -31,6 +35,9 @@ const PLACES = [
   { to: '/app/graph', label: 'Graph', icon: Graph, key: '3' },
   { to: '/app/timeline', label: 'Timeline', icon: ClockCounterClockwise, key: '4' },
   { to: '/app/records', label: 'Records', icon: Table, key: '5' },
+  { to: '/app/checklist', label: 'Checklist', icon: CheckSquare, key: '7' },
+  { to: '/app/crew', label: 'Crew', icon: UsersThree, key: '9' },
+  { to: '/app/fly', label: 'Site Fly', icon: AirplaneInFlight, key: '8' },
 ]
 
 export default function Console() {
@@ -91,8 +98,8 @@ export default function Console() {
         else if (s.panel === 'json') s.setPanel(null)
         else if (s.graphFocus) s.setGraphFocus(null)
         else s.selectGroup(null)
-      } else if (/^[1-5]$/.test(e.key)) {
-        navigate(PLACES[Number(e.key) - 1].to)
+      } else if (/^[1-9]$/.test(e.key) && PLACES.some((p) => p.key === e.key)) {
+        navigate(PLACES.find((p) => p.key === e.key)!.to)
       } else if (e.key.toLowerCase() === 'c' && location.pathname.startsWith('/app/site')) {
         s.setView(s.view === 'compare' ? 'overlay' : 'compare')
       }
@@ -123,6 +130,9 @@ export default function Console() {
               />
               <Route path="timeline" element={<TimelineView />} />
               <Route path="records" element={<RecordsView />} />
+              <Route path="checklist" element={<ChecklistView />} />
+              <Route path="crew" element={<CrewView />} />
+              <Route path="fly" element={<FlyView />} />
             </Routes>
           ) : status === 'waking' ? (
             <Waking />

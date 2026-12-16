@@ -721,7 +721,17 @@ Which tool when:
    conflicting decisions to pick between. Put human_question to that person; never approve or pick on your own.
    changes(action="pick", finding_id=..., keep="A"|"B"|<decision id>|"need_engineer", by_role=...) records their
    pick: the other decision stays on record as superseded history and the listed roles get the final answer in-app.
-7. Never claim anything was "sent". Notifications are in-app only; say "queued in-app for the <role>".
+7. checklist(action="list", role=...) for "what's on my list": a role's checklist; for the project manager also the
+   changes in flight (who was told, acked, done, late, can't do). checklist(action="cascade", change_id=...) for one
+   change. The doer acts with checklist(action="ack"|"done"|"cant_do", ticket_id=..., by_role=..., note=reason).
+   inbox(role=...) is the notification center; inbox(mark_read=[...]) marks read.
+8. crew_scores(period=...) for "who's behind this week?": points per role from ticket events only, each number with
+   the events behind it. Roles with fewer than 3 tasks are "not enough work yet": never rank or judge them.
+9. Never claim anything was "sent". Notifications are in-app only; say "queued in-app for the <role>".
+10. Drone flights (Site Fly): ingest_capture(kind="flight", file=...) reads a flight video; site_fly(action="status")
+   shows progress; site_fly(action="get", flight_id=..., verdict="contradicts") lists tags with their finding_id and
+   ticket_id (follow up with tickets); site_fly(action="request", area=...) asks the drone operator in-app and returns
+   the operator card with a phone shown as text. Never dial or text it.
 Strata never releases a gate step (energized, first start): a person signs it off.
 """
 
@@ -740,7 +750,7 @@ IsoTime = Annotated[
     str | None,
     Field(description="ISO 8601 datetime, e.g. '2026-11-03T14:00:00-05:00'. Omit for 'now' (the latest ingested capture)."),
 ]
-CaptureKindLit = Literal["photo", "nameplate", "slip", "voice", "meeting", "video", "whiteboard", "document"]
+CaptureKindLit = Literal["photo", "nameplate", "slip", "voice", "meeting", "video", "whiteboard", "document", "flight"]
 LayerLit = Literal["planned", "observed", "decision"]
 
 READ = ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=False)
@@ -838,6 +848,15 @@ async def ingest_capture(
         return to_result(denied)
     if by_role is not None and by_role not in ROLES:
         return to_result(error_envelope("ingest_capture", project_id, f"Unknown role '{by_role}'. Roles: {', '.join(ROLES)}."))
+
+    if kind == "flight":  # Site Fly: model reads run off the engine thread, progress on the stream
+        from strata.fly_ops import ingest_flight_call
+
+        def flight() -> Envelope:
+            rt = get_runtime(project_id)
+            return ingest_flight_call(project_id, resolve_input_file(rt, file, content_base64, filename),
+                                      parse_dt(sim_time, rt.tz, "sim_time"))
+        return to_result(await asyncio.to_thread(_guarded, "ingest_capture", project_id, lambda rt, st: flight()))
 
     def fn(svc: Any, rt: ProjectRuntime) -> Any:
         path = resolve_input_file(rt, file, content_base64, filename)
@@ -1183,7 +1202,7 @@ async def resolve_finding(
 # ---------------------------------------------------------------- tickets, dependencies, inbox
 
 TicketActionLit = Literal["list", "get", "assign", "ack", "start", "submit_proof", "verify", "reject_proof",
-                          "choose_option", "close_without_proof", "escalate", "reopen", "authorize"]
+                          "choose_option", "close_without_proof", "escalate", "reopen", "authorize", "cant_do"]
 TICKET_READS = ("list", "get")
 RoleArg = Annotated[str | None, Field(description="Synthetic role id: " + ", ".join(ROLES) + ".")]
 
@@ -1219,7 +1238,7 @@ def tickets_call(action: str, project_id: str | None, *, ticket_id: str | None =
 
 @mcp.tool(title="Tickets: work with a doer, a proof and a verifier", annotations=WRITE)
 async def tickets(
-    action: Annotated[TicketActionLit, Field(description="list | get read; the rest change the ticket: assign (PM), ack / start / submit_proof (doer), verify / reject_proof (verifier, never the doer), choose_option (PM), close_without_proof (PM, needs a note), escalate, reopen, authorize (gate sign-off by the authorized role).")],
+    action: Annotated[TicketActionLit, Field(description="list | get read; the rest change the ticket: assign (PM), ack / start / submit_proof (doer), verify / reject_proof (verifier, never the doer), choose_option (PM), close_without_proof (PM, needs a note), escalate, reopen, authorize (gate sign-off by the authorized role), cant_do (doer, needs a reason; goes back to the accountable role).")],
     ticket_id: Annotated[str | None, Field(description="Ticket id ('tk_...') for every action except list.")] = None,
     role: Annotated[str | None, Field(description="list only: tickets where this role is the doer, accountable, verifier or waiting.")] = None,
     state: Annotated[str | None, Field(description="list only: 'open' (default), 'all', or one state (draft, assigned, acknowledged, in_progress, proof_submitted, verified, closed, superseded).")] = "open",
@@ -1412,6 +1431,138 @@ async def inbox(
     env = await asyncio.to_thread(inbox_call, project_id, role, unread_only=unread_only, mark_read=mark_read,
                                   as_of=as_of)
     return to_result(env)
+
+
+ChecklistActionLit = Literal["list", "cascade", "ack", "done", "cant_do"]
+CHECKLIST_WRITES = {"ack": "ack", "done": "submit_proof", "cant_do": "cant_do"}
+
+
+def checklist_call(action: str, project_id: str | None, *, role: str | None = None, change_id: str | None = None,
+                   ticket_id: str | None = None, by_role: str | None = None, note: str | None = None,
+                   capture_id: str | None = None, date: str | None = None, as_of: str | None = None) -> Envelope:
+    """Shared by the MCP `checklist` tool and the REST checklist routes."""
+    tool = "checklist"
+    bad = _role_error(tool, project_id, role, "role") or _role_error(tool, project_id, by_role, "by_role")
+    if bad:
+        return bad
+    if action == "list":
+        if not role:
+            return error_envelope(tool, project_id, "checklist(action='list') needs role.")
+        return run_tool(tool, project_id, lambda svc, rt: svc.checklist(
+            role, date=date, as_of=parse_dt(as_of, rt.tz, "as_of")))
+    if action == "cascade":
+        if not change_id:
+            return error_envelope(tool, project_id, "checklist(action='cascade') needs change_id ('chg_...').")
+        return run_tool(tool, project_id, lambda svc, rt: svc.change_cascade(
+            change_id, as_of=parse_dt(as_of, rt.tz, "as_of")))
+    if action not in CHECKLIST_WRITES:
+        return error_envelope(tool, project_id, f"Unknown action '{action}'. Use list, cascade, ack, done or cant_do.")
+    return tickets_call(CHECKLIST_WRITES[action], project_id, ticket_id=ticket_id, by_role=by_role, note=note,
+                        capture_id=capture_id)
+
+
+@mcp.tool(title="Checklist: who must act on an approved change, and their status", annotations=WRITE)
+async def checklist(
+    action: Annotated[ChecklistActionLit, Field(description="list (a role's checklist; for the project manager also the changes in flight) | cascade (one approved change: who was told, acked, done, late, can't do) | ack / done / cant_do (the doer acts on one item).")],
+    role: Annotated[str | None, Field(description="list: whose checklist: " + ", ".join(ROLES) + ".")] = None,
+    change_id: Annotated[str | None, Field(description="cascade: the approved change id ('chg_...').")] = None,
+    ticket_id: Annotated[str | None, Field(description="ack / done / cant_do: the item's ticket id ('tk_...').")] = None,
+    by_role: Annotated[str | None, Field(description="ack / done / cant_do: who is acting (the item's doer).")] = None,
+    note: Annotated[str | None, Field(description="cant_do: the reason (required; it goes back to the project manager). done: an optional note.")] = None,
+    capture_id: Annotated[str | None, Field(description="done: the capture that proves it (or ingest_capture with ticket_id).")] = None,
+    date: Annotated[str | None, Field(description="list: YYYY-MM-DD; only items needed by the end of that day (overdue included).")] = None,
+    as_of: IsoTime = None,
+    project_id: ProjectId = None,
+    ctx: Context | None = None,
+) -> EnvelopeResult:
+    """The change cascade. When the project manager approves a change ("CH-4B goes to L3-MECH-302") or picks
+    between conflicting decisions, every affected role gets one checklist item (a ticket of kind "checklist"):
+    whoever had the old place, whoever does the new work, and whoever is downstream in the dependency chain.
+    Each item has an ack window, a need-by from the dependency chain and a proof.
+
+    action="list" returns `item` rows for the role (open, sorted by need-by; status told, acked, late,
+    never_acked, cant_do, to_check) and, for the project manager, `change` rows first: total, done, late,
+    never_acked, cant_do (with reasons), closed, and the children. action="cascade" returns one change row.
+    ack / done / cant_do act on one item as its doer: done submits the proof (the verifier then checks it with
+    tickets(action="verify")); cant_do needs a reason. Every child's state rolls up to the project manager
+    in-app (inbox kinds checklist_acked, checklist_late, checklist_cant_do, checklist_closed). The change
+    closes when all children are done. Strata never sends SMS or email.
+    """
+    if action in CHECKLIST_WRITES:
+        denied = write_denied("checklist", project_id, ctx)
+        if denied:
+            return to_result(denied)
+    env = await asyncio.to_thread(checklist_call, action, project_id, role=role, change_id=change_id,
+                                  ticket_id=ticket_id, by_role=by_role, note=note, capture_id=capture_id, date=date,
+                                  as_of=as_of)
+    return to_result(env)
+
+
+def crew_call(project_id: str | None, *, period: str | None = None, as_of: str | None = None) -> Envelope:
+    return run_tool("crew_scores", project_id, lambda svc, rt: svc.crew_scores(
+        period=period, as_of=parse_dt(as_of, rt.tz, "as_of")))
+
+
+@mcp.tool(title="Crew scores: points per role from ticket events", annotations=READ)
+async def crew_scores(
+    period: Annotated[str | None, Field(description="'all' (default), 'week' (the 7 days before as_of) or an ISO date to count from.")] = None,
+    as_of: IsoTime = None,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Who is keeping up: one `crew` row per role (the roles are the people in this data) with assigned,
+    done_on_time, done_late, late (done late + overdue now), median_ack_h, first_pass (proof accepted without a
+    reject), reopened, open_now, points, weekly points and `events`: for every number, the ticket events behind
+    it (ticket_id, status, at). The last row (kind "rules") lists the point rules: +10 done on time, +5 done
+    late, +3 acked within the window, +5 proof accepted first time, -5 reopened, -3 missed ack. Points come only
+    from ticket events. A role with fewer than 3 tasks gets note "not enough work yet" and no rank: say so
+    rather than judging it.
+    """
+    env = await asyncio.to_thread(crew_call, project_id, period=period, as_of=as_of)
+    return to_result(env)
+
+
+# ---------------------------------------------------------------- Site Fly (drone flights)
+
+
+@mcp.tool(title="Site Fly: drone flights tagged frame by frame", annotations=WRITE)
+async def site_fly(
+    action: Annotated[Literal["list", "status", "get", "request"], Field(
+        description="list: flights; status: progress of flights being read; get: one flight's tags; request: ask the "
+                    "drone operator for a new flight (in-app ticket)")],
+    flight_id: Annotated[str | None, Field(description="Flight id from list, e.g. 'fly_A' (get, status).")] = None,
+    verdict: Annotated[str | None, Field(description="get: only tags with this verdict: match | updates | contradicts | "
+                                                     "unknown (comma-separated for several).")] = None,
+    t_from: Annotated[float | None, Field(description="get: seconds into the video, tags that end at or after it.")] = None,
+    t_to: Annotated[float | None, Field(description="get: seconds into the video, tags that start at or before it.")] = None,
+    area: Annotated[str | None, Field(description="request: room or yard id to fly, e.g. 'SITE-YARD-TX'.")] = None,
+    note: Annotated[str | None, Field(description="request: what to look for.")] = None,
+    by_role: Annotated[str, Field(description="request: who asks (default project_manager).")] = "project_manager",
+    project_id: ProjectId = None,
+    ctx: Context | None = None,
+) -> EnvelopeResult:
+    """Drone flight videos of the site, read at 1 frame per second and compared with the records.
+
+    get returns timeline[0] = the flight with `tags`: each tag has t_start / t_end (seconds), label (equipment tag
+    or room sign), room_id, verdict (match | updates = the site is ahead of the record | contradicts = a finding),
+    boxes [{t, bbox 0..1}], and for updates / contradicts the finding_id and ticket_id: follow up with
+    tickets(action="get", ticket_id=...). To add a flight use ingest_capture(kind="flight", file=...).
+    request opens an in-app ticket for the drone_operator role and returns the operator card with a phone number
+    shown as text. Strata never dials, texts or emails anyone.
+    """
+    from strata.fly_ops import site_fly_call
+
+    if action == "request":
+        denied = write_denied("site_fly", project_id, ctx)
+        if denied:
+            return to_result(denied)
+        if by_role not in ROLES:
+            return to_result(error_envelope("site_fly", project_id, f"Unknown by_role '{by_role}'. Roles: {', '.join(ROLES)}."))
+        kw = {"area": area, "note": note, "by_role": by_role}
+    elif action == "get":
+        kw = {"flight_id": flight_id, "verdict": verdict, "t_from": t_from, "t_to": t_to}
+    else:
+        kw = {"flight_id": flight_id} if action == "status" else {}
+    return to_result(await asyncio.to_thread(site_fly_call, action, project_id, **kw))
 
 
 # ---------------------------------------------------------------- MCP resources

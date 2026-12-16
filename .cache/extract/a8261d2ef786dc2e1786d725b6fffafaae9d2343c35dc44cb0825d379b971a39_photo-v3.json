@@ -1,0 +1,254 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "a8261d2ef786dc2e1786d725b6fffafaae9d2343c35dc44cb0825d379b971a39",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "PDU",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.702,
+      0.686,
+      0.861,
+      0.998
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "PDU-2B",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.745,
+      0.726,
+      0.817,
+      0.775
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.742,
+      0.783,
+      0.785,
+      0.805
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert PPC",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.787,
+      0.783,
+      0.832,
+      0.803
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "500",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.731,
+       0.803,
+       0.755,
+       0.821
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.773,
+       0.803,
+       0.796,
+       0.821
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "208-120",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.801,
+       0.803,
+       0.843,
+       0.821
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "DATA HALL 102",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.075,
+     0.167,
+     0.278,
+     0.223
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L1-DH-102",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.127,
+     0.233,
+     0.233,
+     0.268
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU-2B",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.745,
+     0.726,
+     0.817,
+     0.775
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert PPC",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.742,
+     0.783,
+     0.832,
+     0.805
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "500 kVA 480V / 208-120V",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.731,
+     0.803,
+     0.843,
+     0.821
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 852,
+ "latency_ms": 4472,
+ "test_fixture": false
+}

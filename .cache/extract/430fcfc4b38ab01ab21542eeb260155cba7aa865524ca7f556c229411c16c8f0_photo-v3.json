@@ -1,0 +1,231 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "430fcfc4b38ab01ab21542eeb260155cba7aa865524ca7f556c229411c16c8f0",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "PDU-2B",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.012,
+      0.183,
+      0.027,
+      0.2
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.006,
+     0.171,
+     0.06,
+     0.251
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "CRAH-102-01",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.097,
+      0.198,
+      0.125,
+      0.214
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.087,
+     0.183,
+     0.158,
+     0.278
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "CRAH-101-03",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.229,
+      0.221,
+      0.271,
+      0.237
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.213,
+     0.203,
+     0.297,
+     0.32
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "PDU-2B",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.012,
+     0.183,
+     0.027,
+     0.2
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-102-01",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.097,
+     0.198,
+     0.125,
+     0.214
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-03",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.229,
+     0.221,
+     0.271,
+     0.237
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 586,
+ "latency_ms": 3099,
+ "test_fixture": false
+}

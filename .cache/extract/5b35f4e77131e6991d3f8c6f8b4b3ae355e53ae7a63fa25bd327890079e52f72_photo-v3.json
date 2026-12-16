@@ -1,0 +1,369 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "5b35f4e77131e6991d3f8c6f8b4b3ae355e53ae7a63fa25bd327890079e52f72",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "sign",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.0,
+      0.088,
+      0.088,
+      0.198
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "301",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.0,
+      0.153,
+      0.088,
+      0.198
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.95
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "sign",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.636,
+      0.191,
+      0.861,
+      0.303
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "L3-MECH-301",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.645,
+      0.258,
+      0.852,
+      0.303
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "sign",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.124,
+      0.693,
+      0.379,
+      0.814
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "L3-MECH-301",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.134,
+      0.765,
+      0.37,
+      0.814
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "sign",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.606,
+      0.675,
+      0.897,
+      0.822
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "L3-MECH-301",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.616,
+      0.765,
+      0.887,
+      0.822
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": null,
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "M 301",
+   "role": "signage",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.0,
+     0.088,
+     0.088,
+     0.148
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "301",
+   "role": "signage",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.0,
+     0.153,
+     0.088,
+     0.198
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PUMP ROOM 301",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.636,
+     0.191,
+     0.861,
+     0.253
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L3-MECH-301",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.645,
+     0.258,
+     0.852,
+     0.303
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PUMP ROOM 301",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.124,
+     0.693,
+     0.379,
+     0.76
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L3-MECH-301",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.134,
+     0.765,
+     0.37,
+     0.814
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PUMP ROOM 301",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.606,
+     0.675,
+     0.897,
+     0.755
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L3-MECH-301",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.616,
+     0.765,
+     0.887,
+     0.822
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 1190,
+ "latency_ms": 6650,
+ "test_fixture": false
+}

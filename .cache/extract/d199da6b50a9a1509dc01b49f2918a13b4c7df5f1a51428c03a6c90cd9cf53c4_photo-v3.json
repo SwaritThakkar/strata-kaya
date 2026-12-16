@@ -1,0 +1,483 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "d199da6b50a9a1509dc01b49f2918a13b4c7df5f1a51428c03a6c90cd9cf53c4",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "GEN-01",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.228,
+      0.205,
+      0.303,
+      0.243
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "CATERPILLAR",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.228,
+      0.253,
+      0.303,
+      0.267
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "3516C",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.263,
+      0.267,
+      0.303,
+      0.277
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "2500",
+     "unit": "ekW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.228,
+       0.278,
+       0.263,
+       0.288
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277V",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.267,
+       0.288,
+       0.32,
+       0.298
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.175,
+     0.165,
+     0.325,
+     0.332
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "GEN-02",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.228,
+      0.695,
+      0.303,
+      0.733
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "CATERPILLAR",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.228,
+      0.743,
+      0.303,
+      0.757
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "3516C",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.263,
+      0.757,
+      0.303,
+      0.767
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "2500",
+     "unit": "ekW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.228,
+       0.768,
+       0.263,
+       0.778
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277V",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.267,
+       0.778,
+       0.32,
+       0.788
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.175,
+     0.655,
+     0.325,
+     0.822
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "GEN-02",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.703,
+      0.695,
+      0.778,
+      0.733
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "CATERPILLAR",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.703,
+      0.743,
+      0.778,
+      0.757
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "3516C",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.738,
+      0.757,
+      0.778,
+      0.767
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "2500",
+     "unit": "ekW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.703,
+       0.768,
+       0.738,
+       0.778
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277V",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.742,
+       0.778,
+       0.795,
+       0.788
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.65,
+     0.655,
+     0.8,
+     0.822
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.9
+  }
+ ],
+ "texts": [
+  {
+   "text": "GEN-01",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.228,
+     0.205,
+     0.303,
+     0.243
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CATERPILLAR 3516C 2500 ekW STANDBY 480Y/277V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.18,
+     0.253,
+     0.32,
+     0.32
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "GEN-02",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.228,
+     0.695,
+     0.303,
+     0.733
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CATERPILLAR 3516C 2500 ekW STANDBY 480Y/277V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.18,
+     0.743,
+     0.32,
+     0.81
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "GEN-02",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.703,
+     0.695,
+     0.778,
+     0.733
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CATERPILLAR 3516C 2500 ekW STANDBY 480Y/277V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.655,
+     0.743,
+     0.795,
+     0.81
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 1821,
+ "latency_ms": 5851,
+ "test_fixture": false
+}

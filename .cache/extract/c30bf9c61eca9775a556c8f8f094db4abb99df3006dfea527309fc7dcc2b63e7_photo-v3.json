@@ -1,0 +1,312 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "c30bf9c61eca9775a556c8f8f094db4abb99df3006dfea527309fc7dcc2b63e7",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "transformer",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.326,
+      0.163,
+      0.383,
+      0.255
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "TX-1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.725,
+      0.698,
+      0.775,
+      0.743
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "EATON COOPER POWER",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.681,
+      0.765,
+      0.733,
+      0.782
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": null,
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "3000",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.681,
+       0.785,
+       0.707,
+       0.802
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "13800",
+     "unit": "Delta",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.711,
+       0.785,
+       0.743,
+       0.802
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.773,
+       0.785,
+       0.816,
+       0.802
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "staged",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.608,
+     0.615,
+     0.88,
+     0.986
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "TRANSFORMER YARD",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.211,
+     0.218,
+     0.283,
+     0.263
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SITE-YARD-TX",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.211,
+     0.241,
+     0.283,
+     0.279
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TRANSFORMER YARD",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.641,
+     0.191,
+     0.844,
+     0.263
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SITE-YARD-TX",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.669,
+     0.263,
+     0.824,
+     0.302
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TRANSFORMER YARD",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.134,
+     0.691,
+     0.365,
+     0.743
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SITE-YARD-TX",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.16,
+     0.763,
+     0.339,
+     0.802
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "TX-1",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.725,
+     0.698,
+     0.775,
+     0.743
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "EATON COOPER POWER",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.681,
+     0.765,
+     0.733,
+     0.782
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "3000 kVA 13800 Delta - 480Y/277",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.681,
+     0.785,
+     0.816,
+     0.802
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 1079,
+ "latency_ms": 5386,
+ "test_fixture": false
+}

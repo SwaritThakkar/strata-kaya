@@ -65,7 +65,8 @@ async def test_m1_m6_mcp_cycle(engine):
 
     async with Client(mcp) as c:
         names = {t.name for t in (await c.list_tools()).tools}
-        assert {"tickets", "dependencies", "inbox", "changes"} <= names and len(names) == 16  # M1 (+ changes, B6)
+        assert {"tickets", "dependencies", "inbox", "changes", "checklist", "crew_scores"} <= names  # M1 (+ B6, tabs)
+        assert len(names) >= 18
 
         lst = env_of(await c.call_tool("tickets", {"action": "list", "role": "superintendent"}))  # M2
         assert lst.status == Status.ok

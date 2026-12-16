@@ -378,7 +378,7 @@ export interface TicketEvent {
 
 export interface Ticket {
   id: string
-  kind: 'fix' | 'prerequisite' | 'promise' | 'pick' | 'records' | 'inspection' | 'gate' | 'proof_request'
+  kind: 'fix' | 'prerequisite' | 'promise' | 'pick' | 'records' | 'inspection' | 'gate' | 'proof_request' | 'checklist'
   source: 'finding' | 'change' | 'promise' | 'dependency' | 'conflict' | 'closeout'
   source_id: string
   source_ids?: string[]

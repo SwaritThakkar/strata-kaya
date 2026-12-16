@@ -83,10 +83,13 @@ without an offset is read in the project's timezone.
 | `graph_context` | read-only, idempotent | `entities?` (tags or ids), `room_id?`, `as_of?`, `hops` (1–2), `max_facts` | `timeline` = ranked facts (`fact`, `kind`, `entity_ids`, `evidence_ids`, `valid_from`, `confidence`). The retrieval step before answering a free-form question |
 | `resolve_reference` | read-only, idempotent | `text` ("the big Trane unit", "CH 48"), `context_entities?`, `room_hint?` | ranked `entities` with scores and reasons in `timeline`; `needs_human` + a question when ambiguous |
 | `ask_site` | write (only a confirmed report writes) | `question?`, `image_base64?`, `audio_base64?`, `filename?`, `session_id?`, `room_hint?`, `role?` | `answer` (AskAnswer): `text`, `spoken`, `citations`, `steps`, `grounded`, `session_id`, `follow_ups`, `draft_capture` |
-| `tickets` | write, not idempotent | `action` (`list`, `get`, `assign`, `ack`, `start`, `submit_proof`, `verify`, `reject_proof`, `choose_option`, `close_without_proof`, `escalate`, `reopen`, `authorize`); `ticket_id?`; `role?`, `state?` (default `open`), `source?` (list); `by_role` (every write); `note?`; `capture_id?`; `option_id?`; `as_of?` | `timeline` = Tickets (doer, accountable, verifier, proof spec, `need_by`, `options`, `drafts`, `precheck`, `events`). A refused action is an `error` Envelope saying why; nothing changes |
+| `tickets` | write, not idempotent | `action` (`list`, `get`, `assign`, `ack`, `start`, `submit_proof`, `verify`, `reject_proof`, `choose_option`, `close_without_proof`, `escalate`, `reopen`, `authorize`, `cant_do`); `ticket_id?`; `role?`, `state?` (default `open`), `source?` (list); `by_role` (every write); `note?`; `capture_id?`; `option_id?`; `as_of?` | `timeline` = Tickets (doer, accountable, verifier, proof spec, `need_by`, `options`, `drafts`, `precheck`, `events`). A refused action is an `error` Envelope saying why; nothing changes |
 | `dependencies` | read-only, idempotent | `tag?`, `activity_id?`, `lookahead_days` (1–14, default 3), `frontier_role?`, `as_of?` | with `tag`: `summary` = who is blocking whom, `timeline` = a `chain` row (ordered steps: state, owner, Cx level, hold/witness) then `risk` rows. Without: every risk in the look-ahead and the `frontier` (ready now) |
 | `changes` | write, not idempotent | `action` (`list`, `approve`, `reject`, `pick`); `change_id?` (approve / reject); `finding_id?` (pick: a `CONFLICTING_DECISIONS` finding id or the pick ticket id); `keep?` (`A`, `B`, a decision id, or `need_engineer`); `by_role` (every write); `note?`; `as_of?`; `include_answered?` (list) | list: `timeline` = open pick tickets first (options A / B each carry `source`: quotes, `said_at`, `source_kind`, `speaker_role`, `evidence_id`, `t_start`, and `impact`: `records`, `supersedes`, `told`, `schedule`, `work_done`), then ChangeRequests; `needs_human` + `human_question` while anything waits. pick: the loser stays on record as superseded history, its conflict findings resolve, the listed roles get the final answer in-app. A wrong role is an `error` Envelope; nothing changes |
 | `inbox` | write (mark read only), idempotent | `role`, `unread_only?`, `mark_read?` (ids or `["all"]`), `as_of?` | `timeline` = Notifications, newest first (`kind`, `title`, `body`, `ticket_id`, `interrupt`, `read`). In-app only: Strata never sends anything outside |
+| `checklist` | write, not idempotent | `action` (`list`, `cascade`, `ack`, `done`, `cant_do`); `role` (list); `change_id` (cascade); `ticket_id` + `by_role` (ack / done / cant_do); `note` (required for `cant_do`); `capture_id?` (done); `date?`; `as_of?` | list: `item` rows for the role by need-by (`status`: told, acked, late, never_acked, cant_do, to_check) and, for the project manager, `change` rows first (`total`, `done`, `late`, `never_acked`, `cant_do` with reasons, `closed`, `children`). An approved change opens one item per affected role; every child's state rolls up to the PM in-app |
+| `site_fly` | write, not idempotent | `action` (`list`, `status`, `get`, `request`); `flight_id` (get, status); `verdict?` (`match`, `updates`, `contradicts`, `unknown`; comma-separated), `t_from?`, `t_to?` (get, seconds); `area?`, `note?`, `by_role?` (request) | get: `timeline[0]` = the flight with `tags` (`t_start`, `t_end`, `label`, `room_id`, `planned_room_id`, `entity_id`, `verdict`, `boxes` [{t, bbox}], `evidence_ids` with frame_ts + bbox locators, and `finding_id` + `ticket_id` for updates / contradictions). status: per-flight progress while frames are read. request: an in-app ticket for the `drone_operator` role and the operator card (phone shown as text; Strata never dials or texts). Add a flight with `ingest_capture(kind="flight", file=…)` |
+| `crew_scores` | read-only, idempotent | `period?` (`all`, `week`, or an ISO date), `as_of?` | `timeline` = one `crew` row per role (`assigned`, `done_on_time`, `done_late`, `late`, `median_ack_h`, `first_pass`, `reopened`, `open_now`, `points`, `weeks`, `rank`, and `events`: the ticket events behind every number) plus a `rules` row. Fewer than 3 tasks: `note` = "not enough work yet", no rank |
 
 The tool names are the contract names in CONTRACT §8. Clients namespace them by server, for
 example `mcp__strata__where_is` in Claude, so they don't need a `strata_` prefix.
@@ -101,7 +104,15 @@ example `mcp__strata__where_is` in Claude, so they don't need a `strata_` prefix
 6. `changes(action="list")` for what waits on the project manager: changes to approve or reject, and conflicting
    decisions to pick between. Ask the person; never approve or pick on their behalf. Then
    `changes(action="pick", finding_id=…, keep="A"|"B"|"need_engineer", by_role="project_manager")` records the pick.
-7. Never say anything was "sent": notifications are in-app only ("queued in-app for the superintendent").
+7. `checklist(action="list", role=…)` for "what's on my list" (the PM also sees the changes in flight);
+   `checklist(action="cascade", change_id=…)` for one change; the doer answers with `checklist(action="ack"|"done"|"cant_do",
+   ticket_id=…, by_role=…, note=…)`. `inbox(role=…)` is the notification center (`mark_read` to mark read).
+8. `crew_scores(period=…)` for "who's behind this week?": points come only from ticket events, each number with its events.
+9. Never say anything was "sent": notifications are in-app only ("queued in-app for the superintendent").
+10. Drone flights: `ingest_capture(kind="flight", file=…)` reads a flight (1 fps, 4 frames per model call, cached by
+   content hash); `site_fly(action="status")` while it reads; `site_fly(action="get", flight_id=…, verdict="contradicts")`
+   for what contradicts the records, then `tickets(action="get", ticket_id=…)`; `site_fly(action="request", area=…)` asks
+   the drone operator in-app and returns their card (phone as text, never dialled).
 
 Strata never releases a gate step (energized, first start) by itself; the authorized role signs it off.
 
@@ -309,6 +320,10 @@ at a time in the background, so the graph grows live on that stream.
 Ticket twins: `GET /api/projects/{pid}/tickets` (`role`, `state`, `source`, `as_of`), `GET …/tickets/{tid}`,
 `POST …/tickets/{tid}/{action}` (body `{by_role, note?, capture_id?, option_id?}`), `POST …/tickets/{tid}/proof`
 (multipart `file`, `by_role`), `GET …/dependencies` (`tag`, `activity_id`, `days`, `role`, `as_of`),
-`GET …/inbox` (`role`, `unread_only`) and `POST …/inbox/read` (`{role, ids?}`). The stream adds `ticket` and
+`GET …/inbox` (`role`, `unread_only`) and `POST …/inbox/read` (`{role, ids?}`). Checklist and Crew twins:
+`GET …/checklist` (`role`, `date`, `as_of`), `GET …/changes/{cid}/cascade`, `POST …/tickets/{tid}/cant_do` (note
+required) and `GET …/crew` (`period`, `as_of`). Site Fly twins: `GET …/flights`, `GET …/flights/{id}/tags`
+(`verdict`, `t_from`, `t_to`), `GET …/flights/{id}/video`, `POST …/flights` (multipart `file`; 200 at once from the
+cache, else 202 and `flight_progress` events) and `POST …/flights/request` (`{by_role, area?, note?}`). The stream adds `ticket` and
 `notification` events after every ticket write. With `STRATA_DEMO=1`: `POST …/demo/reset?until=<ISO>` (fresh DB,
 plan, replay to `until`) and `POST …/demo/ingest/{name}` (a capture from `captures/demo/manifest.jsonl`).

@@ -1,0 +1,813 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "a61002516e549a53cab23f0022fd13c532fd28853c84adea4419550d0e0722a1",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "CRAH-101-01",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.028,
+      0.215,
+      0.155,
+      0.245
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.028,
+      0.257,
+      0.072,
+      0.273
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert CW CW114",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.075,
+      0.257,
+      0.155,
+      0.273
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "132",
+     "unit": "kW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.028,
+       0.277,
+       0.057,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.061,
+       0.277,
+       0.085,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "ph",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.086,
+       0.277,
+       0.105,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.106,
+       0.277,
+       0.125,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.0,
+     0.157,
+     0.227,
+     0.473
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "CRAH-101-02",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.683,
+      0.215,
+      0.81,
+      0.245
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.683,
+      0.257,
+      0.727,
+      0.273
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert CW CW114",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.73,
+      0.257,
+      0.81,
+      0.273
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "132",
+     "unit": "kW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.683,
+       0.277,
+       0.712,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.716,
+       0.277,
+       0.74,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "ph",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.741,
+       0.277,
+       0.76,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.761,
+       0.277,
+       0.78,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.623,
+     0.157,
+     0.869,
+     0.473
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "CRAH-101-02",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.183,
+      0.705,
+      0.31,
+      0.735
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.183,
+      0.747,
+      0.227,
+      0.763
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert CW CW114",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.23,
+      0.747,
+      0.31,
+      0.763
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "132",
+     "unit": "kW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.183,
+       0.767,
+       0.212,
+       0.781
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.216,
+       0.767,
+       0.24,
+       0.781
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "ph",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.241,
+       0.767,
+       0.26,
+       0.781
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.261,
+       0.767,
+       0.28,
+       0.781
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.125,
+     0.653,
+     0.379,
+     0.981
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "PDU-1A",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.683,
+      0.705,
+      0.765,
+      0.735
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.683,
+      0.747,
+      0.727,
+      0.763
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert PPC",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.73,
+      0.747,
+      0.785,
+      0.763
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "500",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.683,
+       0.767,
+       0.715,
+       0.781
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480 / 208-120",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.719,
+       0.767,
+       0.808,
+       0.781
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.657,
+     0.653,
+     0.837,
+     0.975
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "CRAH-101-01",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.028,
+     0.215,
+     0.155,
+     0.245
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.028,
+     0.257,
+     0.155,
+     0.273
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.028,
+     0.277,
+     0.155,
+     0.291
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-02",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.683,
+     0.215,
+     0.81,
+     0.245
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.683,
+     0.257,
+     0.81,
+     0.273
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.683,
+     0.277,
+     0.81,
+     0.291
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-02",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.183,
+     0.705,
+     0.31,
+     0.735
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.183,
+     0.747,
+     0.31,
+     0.763
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.183,
+     0.767,
+     0.31,
+     0.781
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU-1A",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.683,
+     0.705,
+     0.765,
+     0.735
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert PPC",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.683,
+     0.747,
+     0.785,
+     0.763
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "500 kVA 480V / 208-120V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.683,
+     0.767,
+     0.808,
+     0.781
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 2830,
+ "latency_ms": 9425,
+ "test_fixture": false
+}

@@ -1,0 +1,3252 @@
+{
+ "kind": "video",
+ "prompt_version": "flight-v1",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "3bd139322b1c228ce363981d1ab023552233930f24e5f05751f524624a3decc3",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "generator",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.654,
+      0.294,
+      0.838,
+      0.516
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 3.5,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "GEN-01",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.45,
+      0.366,
+      0.556,
+      0.478
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 3.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "CATERPILLAR",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.414,
+      0.506,
+      0.556,
+      0.542
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 3.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "3516C",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.562,
+      0.506,
+      0.63,
+      0.542
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 3.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "2500",
+     "unit": "ekW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.358,
+       0.55,
+       0.412,
+       0.586
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 3.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277V",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.546,
+       0.55,
+       0.636,
+       0.586
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 3.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "staged",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 3.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.45,
+     0.366,
+     0.556,
+     0.478
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 3.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "GEN-01",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.456,
+      0.41,
+      0.606,
+      0.486
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 4.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "CATERPILLAR",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.456,
+      0.506,
+      0.606,
+      0.534
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 4.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "3516C",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.526,
+      0.534,
+      0.606,
+      0.554
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 4.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "2500",
+     "unit": "ekW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.456,
+       0.556,
+       0.526,
+       0.576
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 4.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277V",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.534,
+       0.576,
+       0.64,
+       0.596
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 4.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 4.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.35,
+     0.33,
+     0.65,
+     0.664
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 4.5,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "GEN-02",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.456,
+      0.39,
+      0.606,
+      0.466
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 6.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "CATERPILLAR",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.456,
+      0.486,
+      0.606,
+      0.514
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 6.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "3516C",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.526,
+      0.514,
+      0.606,
+      0.534
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 6.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "2500",
+     "unit": "ekW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.456,
+       0.536,
+       0.526,
+       0.556
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 6.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277V",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.534,
+       0.556,
+       0.64,
+       0.576
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 6.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 6.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.35,
+     0.31,
+     0.65,
+     0.644
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 6.5,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "GEN-02",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.406,
+      0.39,
+      0.556,
+      0.466
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 7.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "CATERPILLAR",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.406,
+      0.486,
+      0.556,
+      0.514
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 7.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "3516C",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.476,
+      0.514,
+      0.556,
+      0.534
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 7.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "2500",
+     "unit": "ekW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.406,
+       0.536,
+       0.476,
+       0.556
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 7.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480Y/277V",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.484,
+       0.556,
+       0.59,
+       0.576
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 7.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 7.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.3,
+     0.31,
+     0.6,
+     0.644
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 7.5,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "CRAH unit",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.436,
+      0.31,
+      0.7,
+      0.71
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 14.5,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "CRAH-101-01",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.45,
+      0.396,
+      0.69,
+      0.47
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 14.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.45,
+      0.484,
+      0.53,
+      0.524
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 14.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert CW CW114",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.536,
+      0.484,
+      0.69,
+      0.524
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 14.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "132",
+     "unit": "kW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.45,
+       0.53,
+       0.5,
+       0.564
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 14.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.51,
+       0.53,
+       0.57,
+       0.564
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 14.5,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "ph",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.57,
+       0.53,
+       0.61,
+       0.564
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 14.5,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.61,
+       0.53,
+       0.65,
+       0.564
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 14.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "staged",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 14.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.45,
+     0.396,
+     0.69,
+     0.47
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 14.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "CRAH-101-02",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.366,
+      0.43,
+      0.62,
+      0.49
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 17.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.366,
+      0.514,
+      0.454,
+      0.546
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 17.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert CW CW114",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.46,
+      0.514,
+      0.62,
+      0.546
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 17.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "132",
+     "unit": "kW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.366,
+       0.554,
+       0.424,
+       0.582
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 17.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.432,
+       0.554,
+       0.48,
+       0.582
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 17.5,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "ph",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.482,
+       0.554,
+       0.52,
+       0.582
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 17.5,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.522,
+       0.554,
+       0.56,
+       0.582
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 17.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 17.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.246,
+     0.314,
+     0.738,
+     0.946
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 17.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "CRAH-101-02",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.366,
+      0.41,
+      0.62,
+      0.47
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 18.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.366,
+      0.494,
+      0.454,
+      0.526
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 18.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert CW CW114",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.46,
+      0.494,
+      0.62,
+      0.526
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 18.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "132",
+     "unit": "kW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.366,
+       0.534,
+       0.424,
+       0.562
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 18.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.432,
+       0.534,
+       0.48,
+       0.562
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 18.5,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "ph",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.482,
+       0.534,
+       0.52,
+       0.562
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 18.5,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.522,
+       0.534,
+       0.56,
+       0.562
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 18.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 18.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.25,
+     0.306,
+     0.758,
+     0.962
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 18.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "PDU-1A",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.366,
+      0.41,
+      0.53,
+      0.47
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 19.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.366,
+      0.494,
+      0.454,
+      0.526
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 19.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert PPC",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.46,
+      0.494,
+      0.57,
+      0.526
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 19.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "500",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.366,
+       0.534,
+       0.43,
+       0.562
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 19.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480 / 208-120",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.438,
+       0.534,
+       0.616,
+       0.562
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 19.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 19.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.314,
+     0.306,
+     0.674,
+     0.95
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "PDU",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.314,
+      0.302,
+      0.692,
+      0.962
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 20.5,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "PDU-1A",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.41,
+      0.414,
+      0.588,
+      0.486
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 20.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.398,
+      0.512,
+      0.486,
+      0.542
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 20.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert PPC",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.494,
+      0.512,
+      0.6,
+      0.542
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 20.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "500",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.374,
+       0.554,
+       0.446,
+       0.586
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 20.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.454,
+       0.554,
+       0.506,
+       0.586
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 20.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "208-120",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.514,
+       0.554,
+       0.624,
+       0.586
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 20.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 20.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.314,
+     0.302,
+     0.692,
+     0.962
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 20.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "PDU",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.404,
+      0.372,
+      0.722,
+      0.996
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 27.5,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "PDU-2B",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.49,
+      0.452,
+      0.634,
+      0.55
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 27.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.484,
+      0.566,
+      0.57,
+      0.61
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 27.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert PPC",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.574,
+      0.566,
+      0.664,
+      0.606
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 27.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "500",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.462,
+       0.606,
+       0.51,
+       0.642
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 27.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.546,
+       0.606,
+       0.592,
+       0.642
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 27.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "208-120",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.602,
+       0.606,
+       0.686,
+       0.642
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 27.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 27.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.49,
+     0.452,
+     0.634,
+     0.55
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 27.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "PDU",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.316,
+      0.3,
+      0.674,
+      0.956
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 28.5,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "PDU-2B",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.41,
+      0.406,
+      0.598,
+      0.486
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 28.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV Liebert",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.402,
+      0.506,
+      0.6,
+      0.544
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 28.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "PPC",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.606,
+      0.506,
+      0.646,
+      0.544
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 28.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kva",
+     "value": "500",
+     "unit": "kVA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.402,
+       0.548,
+       0.482,
+       0.586
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 28.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "480V / 208-120V",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.49,
+       0.548,
+       0.646,
+       0.586
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 28.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 28.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.316,
+     0.3,
+     0.674,
+     0.956
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 28.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": {
+    "value": "CRAH",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.242,
+      0.304,
+      0.75,
+      0.944
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 30.5,
+     "page": null
+    }
+   },
+   "tag": {
+    "value": "CRAH-102-01",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.362,
+      0.41,
+      0.63,
+      0.49
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 30.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV Liebert",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.362,
+      0.51,
+      0.56,
+      0.548
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 30.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "CW CW114",
+    "confidence": 0.9,
+    "loc": {
+     "bbox": [
+      0.566,
+      0.51,
+      0.668,
+      0.548
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 30.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "132",
+     "unit": "kW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.362,
+       0.552,
+       0.442,
+       0.59
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 30.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "460V",
+     "unit": null,
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.45,
+       0.552,
+       0.512,
+       0.59
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 30.5,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "ph",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.514,
+       0.552,
+       0.566,
+       0.59
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 30.5,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.568,
+       0.552,
+       0.618,
+       0.59
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 30.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 30.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.242,
+     0.304,
+     0.75,
+     0.944
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 30.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "CRAH-101-03",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.362,
+      0.396,
+      0.634,
+      0.49
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 32.5,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "VERTIV",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.362,
+      0.51,
+      0.45,
+      0.546
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 32.5,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Liebert CW CW114",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.456,
+      0.51,
+      0.634,
+      0.546
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 32.5,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "kw",
+     "value": "132",
+     "unit": "kW",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.362,
+       0.55,
+       0.426,
+       0.582
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 32.5,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.442,
+       0.55,
+       0.492,
+       0.582
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 32.5,
+      "page": null
+     }
+    },
+    {
+     "name": "phase",
+     "value": "3",
+     "unit": "ph",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.494,
+       0.55,
+       0.534,
+       0.582
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 32.5,
+      "page": null
+     }
+    },
+    {
+     "name": "hz",
+     "value": "60",
+     "unit": "Hz",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.536,
+       0.55,
+       0.582,
+       0.582
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": 32.5,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 32.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.24,
+     0.31,
+     0.736,
+     0.976
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 32.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "PDU-2B",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.024,
+      0.366,
+      0.054,
+      0.4
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 36.5,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 36.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.012,
+     0.342,
+     0.12,
+     0.502
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 36.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "CRAH-102-01",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.194,
+      0.396,
+      0.25,
+      0.428
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 36.5,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 36.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.174,
+     0.366,
+     0.316,
+     0.556
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 36.5,
+    "page": null
+   },
+   "confidence": 0.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "CRAH-101-03",
+    "confidence": 0.95,
+    "loc": {
+     "bbox": [
+      0.458,
+      0.442,
+      0.542,
+      0.474
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 36.5,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": 36.5,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.426,
+     0.406,
+     0.594,
+     0.64
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 36.5,
+    "page": null
+   },
+   "confidence": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "GENERATOR YARD",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.426,
+     0.434,
+     0.57,
+     0.506
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 0.5,
+    "page": null
+   }
+  },
+  {
+   "text": "SITE-YARD-GEN",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.426,
+     0.486,
+     0.564,
+     0.546
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 0.5,
+    "page": null
+   }
+  },
+  {
+   "text": "GENERATOR YARD",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.286,
+     0.406,
+     0.684,
+     0.506
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 1.5,
+    "page": null
+   }
+  },
+  {
+   "text": "SITE-YARD-GEN",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.316,
+     0.534,
+     0.65,
+     0.606
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 1.5,
+    "page": null
+   }
+  },
+  {
+   "text": "GENERATOR YARD",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.27,
+     0.394,
+     0.73,
+     0.486
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.5,
+    "page": null
+   }
+  },
+  {
+   "text": "SITE-YARD-GEN",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.296,
+     0.534,
+     0.704,
+     0.606
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 2.5,
+    "page": null
+   }
+  },
+  {
+   "text": "GEN-01",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.45,
+     0.366,
+     0.556,
+     0.478
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 3.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CATERPILLAR 3516C",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.414,
+     0.506,
+     0.63,
+     0.542
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 3.5,
+    "page": null
+   }
+  },
+  {
+   "text": "2500 ekW STANDBY 480Y/277V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.358,
+     0.55,
+     0.636,
+     0.586
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 3.5,
+    "page": null
+   }
+  },
+  {
+   "text": "GEN-01",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.456,
+     0.41,
+     0.606,
+     0.486
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 4.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CATERPILLAR 3516C 2500 ekW STANDBY 480Y/277V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.36,
+     0.506,
+     0.64,
+     0.64
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 4.5,
+    "page": null
+   }
+  },
+  {
+   "text": "GEN-02",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.456,
+     0.39,
+     0.606,
+     0.466
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 6.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CATERPILLAR 3516C 2500 ekW STANDBY 480Y/277V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.36,
+     0.486,
+     0.64,
+     0.62
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 6.5,
+    "page": null
+   }
+  },
+  {
+   "text": "GEN-02",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.406,
+     0.39,
+     0.556,
+     0.466
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 7.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CATERPILLAR 3516C 2500 ekW STANDBY 480Y/277V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.31,
+     0.486,
+     0.59,
+     0.62
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 7.5,
+    "page": null
+   }
+  },
+  {
+   "text": "DATA HALL 101",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.136,
+     0.342,
+     0.536,
+     0.434
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 11.5,
+    "page": null
+   }
+  },
+  {
+   "text": "L1-DH-101",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.236,
+     0.45,
+     0.456,
+     0.536
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 11.5,
+    "page": null
+   }
+  },
+  {
+   "text": "DATA HALL 101",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.28,
+     0.38,
+     0.72,
+     0.49
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 12.5,
+    "page": null
+   }
+  },
+  {
+   "text": "L1-DH-101",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.37,
+     0.52,
+     0.62,
+     0.6
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 12.5,
+    "page": null
+   }
+  },
+  {
+   "text": "DATA HALL 101",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.24,
+     0.37,
+     0.77,
+     0.49
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 13.5,
+    "page": null
+   }
+  },
+  {
+   "text": "L1-DH-101",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.35,
+     0.52,
+     0.65,
+     0.63
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 13.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-01",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.45,
+     0.396,
+     0.69,
+     0.47
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 14.5,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.45,
+     0.484,
+     0.69,
+     0.524
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 14.5,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.45,
+     0.53,
+     0.69,
+     0.564
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 14.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-01",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.36,
+     0.39,
+     0.63,
+     0.47
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.5,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.36,
+     0.49,
+     0.63,
+     0.53
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.5,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.36,
+     0.53,
+     0.63,
+     0.57
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 15.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-01",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.056,
+     0.43,
+     0.31,
+     0.49
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 16.5,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.056,
+     0.514,
+     0.31,
+     0.546
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 16.5,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.056,
+     0.554,
+     0.31,
+     0.582
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 16.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-02",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.366,
+     0.43,
+     0.62,
+     0.49
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 17.5,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.366,
+     0.514,
+     0.62,
+     0.546
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 17.5,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.366,
+     0.554,
+     0.62,
+     0.582
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 17.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-02",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.366,
+     0.41,
+     0.62,
+     0.47
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 18.5,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.366,
+     0.494,
+     0.62,
+     0.526
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 18.5,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.366,
+     0.534,
+     0.62,
+     0.562
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 18.5,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU-1A",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.366,
+     0.41,
+     0.53,
+     0.47
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.5,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert PPC",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.366,
+     0.494,
+     0.57,
+     0.526
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.5,
+    "page": null
+   }
+  },
+  {
+   "text": "500 kVA 480V / 208-120V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.366,
+     0.534,
+     0.616,
+     0.562
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 19.5,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU-1A",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.41,
+     0.414,
+     0.588,
+     0.486
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 20.5,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert PPC",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.398,
+     0.512,
+     0.6,
+     0.542
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 20.5,
+    "page": null
+   }
+  },
+  {
+   "text": "500 kVA 480V / 208-120V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.374,
+     0.554,
+     0.624,
+     0.586
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 20.5,
+    "page": null
+   }
+  },
+  {
+   "text": "DATA HALL 102",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.15,
+     0.334,
+     0.556,
+     0.446
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 24.5,
+    "page": null
+   }
+  },
+  {
+   "text": "L1-DH-102",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.254,
+     0.466,
+     0.466,
+     0.536
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 24.5,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU-2B",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.49,
+     0.452,
+     0.634,
+     0.55
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 27.5,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert PPC",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.484,
+     0.566,
+     0.664,
+     0.61
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 27.5,
+    "page": null
+   }
+  },
+  {
+   "text": "500 kVA 480V / 208-120V",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.462,
+     0.606,
+     0.686,
+     0.642
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 27.5,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU-2B",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.41,
+     0.406,
+     0.598,
+     0.486
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 28.5,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert PPC",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.402,
+     0.506,
+     0.646,
+     0.544
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 28.5,
+    "page": null
+   }
+  },
+  {
+   "text": "500 kVA 480V / 208-120V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.402,
+     0.548,
+     0.646,
+     0.586
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 28.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-102-01",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.362,
+     0.41,
+     0.63,
+     0.49
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 30.5,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.362,
+     0.51,
+     0.668,
+     0.548
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 30.5,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.362,
+     0.552,
+     0.618,
+     0.59
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 30.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-03",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.362,
+     0.396,
+     0.634,
+     0.49
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 32.5,
+    "page": null
+   }
+  },
+  {
+   "text": "VERTIV Liebert CW CW114",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.362,
+     0.51,
+     0.634,
+     0.546
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 32.5,
+    "page": null
+   }
+  },
+  {
+   "text": "132 kW 460V/3ph/60Hz",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.362,
+     0.55,
+     0.616,
+     0.582
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 32.5,
+    "page": null
+   }
+  },
+  {
+   "text": "RAH-102-01",
+   "role": "label",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.0,
+     0.394,
+     0.072,
+     0.44
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 35.5,
+    "page": null
+   }
+  },
+  {
+   "text": "PDU-2B",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.024,
+     0.366,
+     0.054,
+     0.4
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 36.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-102-01",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.194,
+     0.396,
+     0.25,
+     0.428
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 36.5,
+    "page": null
+   }
+  },
+  {
+   "text": "CRAH-101-03",
+   "role": "label",
+   "confidence": 0.95,
+   "loc": {
+    "bbox": [
+     0.458,
+     0.442,
+     0.542,
+     0.474
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": 36.5,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [
+  {
+   "frame_ts": 0.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_001.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 1.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_002.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 2.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_003.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 3.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_004.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 4.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_005.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 5.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_006.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 6.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_007.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 7.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_008.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 8.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_009.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 9.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_010.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 10.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_011.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 11.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_012.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 12.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_013.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 13.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_014.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 14.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_015.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 15.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_016.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 16.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_017.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 17.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_018.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 18.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_019.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 19.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_020.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 20.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_021.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 21.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_022.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 22.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_023.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 23.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_024.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 24.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_025.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 25.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_026.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 26.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_027.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 27.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_028.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 28.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_029.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 29.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_030.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 30.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_031.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 31.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_032.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 32.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_033.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 33.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_034.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 34.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_035.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 35.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_036.jpg",
+   "sha256": null
+  },
+  {
+   "frame_ts": 36.5,
+   "file": "/Users/swaritthakkar/Documents/IIT R/Third Sem/Kaya AI hackathon/.cache/frames/fly_3bd139322b1c228c/f_037.jpg",
+   "sha256": null
+  }
+ ],
+ "duration_s": 36.76,
+ "warnings": [],
+ "input_tokens": 0,
+ "output_tokens": 0,
+ "latency_ms": 0,
+ "test_fixture": false
+}

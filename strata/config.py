@@ -184,8 +184,8 @@ WORK_START = "07:00"  # sim working hours, project tz
 SHIFT_END = "18:00"
 NEED_BY_BUFFER_H = 0
 TICKET_ACTIONS = ("assign", "ack", "start", "submit_proof", "verify", "reject_proof", "close_without_proof",
-                  "choose_option", "escalate", "reopen", "authorize")
-AUTO_ASSIGN_KINDS = ("prerequisite", "pick", "inspection", "proof_request")
+                  "choose_option", "escalate", "reopen", "authorize", "cant_do")
+AUTO_ASSIGN_KINDS = ("prerequisite", "pick", "inspection", "proof_request", "checklist")
 
 # ------------------------------------------------------------------ dependencies (B2)
 LOOKAHEAD_DAYS = 3  # calendar days: the site works Sat/Sun

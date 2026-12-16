@@ -939,7 +939,7 @@ INTENTS = {
 
 # work intents (deterministic, read-only: no model call). Kept narrow so ordinary questions never match.
 TASKS = re.compile(r"\b(my (tasks?|tickets?|work|jobs?|to-?do)|what'?s on me|what is on me|what do i have( to do)?|"
-                   r"(what'?s|what is|anything) waiting on me|on my plate)\b", re.I)
+                   r"(what'?s|what is|anything) waiting on me|on my plate|on my (check)?list|my checklist)\b", re.I)
 BLOCKING = re.compile(r"\b(what'?s blocking|what is blocking|what blocks|who'?s blocking|who is blocking|"
                       r"what'?s holding up|what is holding up|why can'?t (we|they|i|the crew))\b", re.I)
 TICKET_READS = ("list", "get")

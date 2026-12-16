@@ -1,0 +1,209 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "cccdf466dc9f56f7197e8168197dc7d8063d753a79ed2a74f2503830ce989715",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "L3-MECH-302",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.14,
+      0.755,
+      0.363,
+      0.803
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.138,
+     0.697,
+     0.365,
+     0.805
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "L3-MECH-302",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.628,
+      0.755,
+      0.851,
+      0.803
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": null,
+   "model": null,
+   "serial": null,
+   "attributes": [],
+   "state": null,
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.626,
+     0.697,
+     0.853,
+     0.805
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "NICAL ROOM 302",
+   "role": "signage",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.5,
+     0.105,
+     0.668,
+     0.175
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "MECH-302",
+   "role": "signage",
+   "confidence": 0.9,
+   "loc": {
+    "bbox": [
+     0.5,
+     0.178,
+     0.643,
+     0.222
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "MECHANICAL ROOM 302",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.14,
+     0.699,
+     0.363,
+     0.747
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L3-MECH-302",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.14,
+     0.755,
+     0.363,
+     0.803
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "MECHANICAL ROOM 302",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.628,
+     0.699,
+     0.851,
+     0.747
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "L3-MECH-302",
+   "role": "signage",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.628,
+     0.755,
+     0.851,
+     0.803
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 708,
+ "latency_ms": 7470,
+ "test_fixture": false
+}

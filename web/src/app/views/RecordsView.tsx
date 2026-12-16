@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import { cx, Segmented } from '../../design/primitives'
 import type { Item } from '../model'
 import { useConsole } from '../store'
+import { flightLink, useFlightSightings } from './FlyView'
 
 type Filter = 'all' | 'attention' | 'unseen'
 
@@ -21,6 +22,7 @@ export default function RecordsView() {
   const items = useConsole((s) => s.model.items)
   const nodes = useConsole((s) => s.nodes)
   const navigate = useNavigate()
+  const flights = useFlightSightings(useConsole((s) => s.project?.id))
   const [filter, setFilter] = useState<Filter>('all')
   const [q, setQ] = useState('')
 
@@ -91,7 +93,22 @@ export default function RecordsView() {
                   <td className="py-2.5 pr-4 font-mono text-ink">{it.tag}</td>
                   <td className="py-2.5 pr-4 text-ink-2">{[p.manufacturer, p.model].filter(Boolean).join(' ') || String(p.type ?? '')}</td>
                   <td className="py-2.5 pr-4 font-mono text-xs text-ink">{it.planned.roomId}</td>
-                  <td className={cx('py-2.5 pr-4 font-mono text-xs', it.displaced ? 'text-conflict' : 'text-ink')}>{it.observed ? it.observed.roomId : '—'}</td>
+                  <td className={cx('py-2.5 pr-4 font-mono text-xs', it.displaced ? 'text-conflict' : 'text-ink')}>
+                    {it.observed ? it.observed.roomId : '—'}
+                    {flights.get(it.id) && (
+                      <button
+                        className="ml-2 font-sans text-xs text-ink-2 underline decoration-line-strong underline-offset-2 hover:text-ink"
+                        title="Open the drone flight at this sighting"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          const f = flights.get(it.id)!
+                          navigate(flightLink(f.flight, f.t))
+                        }}
+                      >
+                        Flight {Math.floor(flights.get(it.id)!.t / 60)}:{String(Math.floor(flights.get(it.id)!.t % 60)).padStart(2, '0')}
+                      </button>
+                    )}
+                  </td>
                   <td className={cx('py-2.5', st.tone)}>{st.text}</td>
                 </tr>
               )

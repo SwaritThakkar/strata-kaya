@@ -65,6 +65,7 @@ class CaptureKind(str, Enum):
     video = "video"  # site-walk video, frames + narration
     whiteboard = "whiteboard"  # handwritten / whiteboard / markup photo
     document = "document"  # PDF or other doc dropped from site
+    flight = "flight"  # drone flight video (Site Fly): 1 fps frames, tagged and diffed
 
 
 class FindingCode(str, Enum):
@@ -260,7 +261,8 @@ class AskAnswer(BaseModel):
 # Additive types. Workflow tools return them as rows in Envelope.timeline (model_dump(mode="json")).
 
 ROLES = ("project_manager", "superintendent", "receiving_clerk", "rigging_crew", "project_engineer",
-         "mechanical_foreman", "electrical_foreman", "mep_coordinator", "warehouse_lead", "commissioning_agent")
+         "mechanical_foreman", "electrical_foreman", "mep_coordinator", "warehouse_lead", "commissioning_agent",
+         "drone_operator")  # Site Fly: flies the site on request (in-app ticket only)
 
 
 class RecordChange(BaseModel):
@@ -346,7 +348,8 @@ class Notification(BaseModel):
                   "critical_finding", "ticket_assigned", "ack_overdue", "ticket_escalated", "proof_submitted",
                   "proof_rejected", "ticket_verified", "ticket_reopened", "step_released", "ready_for_signoff",
                   "pick_needed", "decision_final", "confirm_promise", "brief", "closeout",
-                  "hold_placed", "hold_lifted"]
+                  "hold_placed", "hold_lifted", "checklist_acked", "checklist_progress", "checklist_late",
+                  "checklist_cant_do", "checklist_closed"]
     title: str
     body: str
     created_at: datetime
@@ -487,8 +490,9 @@ class TicketOption(BaseModel):
 
 class Ticket(BaseModel):
     id: str
-    kind: Literal["fix", "prerequisite", "promise", "pick", "records", "inspection", "gate", "proof_request"]
-    source: Literal["finding", "change", "promise", "dependency", "conflict", "closeout"]
+    kind: Literal["fix", "prerequisite", "promise", "pick", "records", "inspection", "gate", "proof_request",
+                  "checklist"]
+    source: Literal["finding", "change", "promise", "dependency", "conflict", "closeout", "flight"]
     source_id: str
     source_ids: list[str] = Field(default_factory=list)  # every finding behind it (a pick groups several)
     parent_id: str | None = None

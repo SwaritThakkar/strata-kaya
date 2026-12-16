@@ -1,0 +1,228 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "7075057b6dd5b4149c2d59fa2e1dc47dfe55bdfe2200c4328dd081e459e40e38",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "P-CHW-1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.198,
+      0.205,
+      0.308,
+      0.245
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "BELL & GOSSETT",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.177,
+      0.248,
+      0.315,
+      0.264
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "Series e-1510",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.177,
+      0.264,
+      0.315,
+      0.279
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "flow",
+     "value": "1500",
+     "unit": "GPM",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.177,
+       0.28,
+       0.225,
+       0.293
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "head",
+     "value": "90",
+     "unit": "FT",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.23,
+       0.28,
+       0.255,
+       0.293
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "power",
+     "value": "50",
+     "unit": "HP",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.26,
+       0.28,
+       0.285,
+       0.293
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "voltage",
+     "value": "460",
+     "unit": "V",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.29,
+       0.28,
+       0.315,
+       0.293
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "staged",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.162,
+     0.168,
+     0.331,
+     0.407
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 1.0
+  }
+ ],
+ "texts": [
+  {
+   "text": "P-CHW-1",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.198,
+     0.205,
+     0.308,
+     0.245
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "BELL & GOSSETT Series e-1510",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.177,
+     0.248,
+     0.315,
+     0.279
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "1500 GPM 90 FT 50 HP 460V",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.177,
+     0.28,
+     0.315,
+     0.293
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 853,
+ "latency_ms": 4079,
+ "test_fixture": false
+}

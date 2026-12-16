@@ -1,0 +1,399 @@
+{
+ "kind": "photo",
+ "prompt_version": "photo-v3",
+ "model": "gemini-3.1-flash-lite",
+ "source_sha256": "981e7ca24fff5991904ae52ce4f27f393d945e95fc567cc458a90adeb353348b",
+ "items": [
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "SWGR-MV-1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.224,
+      0.198,
+      0.365,
+      0.245
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "ABB",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.253,
+      0.251,
+      0.277,
+      0.265
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "SafeGear",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.281,
+      0.251,
+      0.336,
+      0.265
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "voltage",
+     "value": "15",
+     "unit": "kV",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.225,
+       0.272,
+       0.253,
+       0.286
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "amps",
+     "value": "2000",
+     "unit": "A",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.26,
+       0.272,
+       0.303,
+       0.286
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "short_circuit_rating",
+     "value": "40",
+     "unit": "kA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.31,
+       0.272,
+       0.343,
+       0.286
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.176,
+     0.168,
+     0.413,
+     0.329
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.9
+  },
+  {
+   "description": null,
+   "equipment_type": null,
+   "tag": {
+    "value": "SWGR-MV-1",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.682,
+      0.203,
+      0.823,
+      0.25
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "manufacturer": {
+    "value": "ABB",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.711,
+      0.256,
+      0.735,
+      0.27
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "model": {
+    "value": "SafeGear",
+    "confidence": 1.0,
+    "loc": {
+     "bbox": [
+      0.739,
+      0.256,
+      0.794,
+      0.27
+     ],
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "serial": null,
+   "attributes": [
+    {
+     "name": "voltage",
+     "value": "15",
+     "unit": "kV",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.683,
+       0.277,
+       0.711,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "amps",
+     "value": "2000",
+     "unit": "A",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.718,
+       0.277,
+       0.761,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    },
+    {
+     "name": "short_circuit_rating",
+     "value": "40",
+     "unit": "kA",
+     "confidence": 1.0,
+     "loc": {
+      "bbox": [
+       0.768,
+       0.277,
+       0.801,
+       0.291
+      ],
+      "t_start": null,
+      "t_end": null,
+      "frame_ts": null,
+      "page": null
+     }
+    }
+   ],
+   "state": {
+    "value": "installed",
+    "confidence": 0.8,
+    "loc": {
+     "bbox": null,
+     "t_start": null,
+     "t_end": null,
+     "frame_ts": null,
+     "page": null
+    }
+   },
+   "damage": null,
+   "qty": null,
+   "received_qty": null,
+   "uom": null,
+   "line_ref": null,
+   "loc": {
+    "bbox": [
+     0.634,
+     0.173,
+     0.871,
+     0.334
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   },
+   "confidence": 0.9
+  }
+ ],
+ "texts": [
+  {
+   "text": "SWGR-MV-1",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.224,
+     0.198,
+     0.365,
+     0.245
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ABB SafeGear",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.253,
+     0.251,
+     0.336,
+     0.265
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "15 kV 2000 A 40 kA",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.225,
+     0.272,
+     0.343,
+     0.286
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "SWGR-MV-1",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.682,
+     0.203,
+     0.823,
+     0.25
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "ABB SafeGear",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.711,
+     0.256,
+     0.794,
+     0.27
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  },
+  {
+   "text": "15 kV 2000 A 40 kA",
+   "role": "label",
+   "confidence": 1.0,
+   "loc": {
+    "bbox": [
+     0.683,
+     0.277,
+     0.801,
+     0.291
+    ],
+    "t_start": null,
+    "t_end": null,
+    "frame_ts": null,
+    "page": null
+   }
+  }
+ ],
+ "document": null,
+ "segments": [],
+ "decisions": [],
+ "mentions": [],
+ "frames": [],
+ "duration_s": null,
+ "warnings": [],
+ "input_tokens": 1461,
+ "output_tokens": 1485,
+ "latency_ms": 4991,
+ "test_fixture": false
+}

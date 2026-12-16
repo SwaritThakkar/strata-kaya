@@ -26,6 +26,8 @@ from strata.ingest.planned import PlannedLoader
 from strata.ingest.project import capture_path, load_project, read_manifest, rel_to_project
 from strata.resolve.entity import EquipProfile, Mention, resolve
 from strata.resolve.text import alnum
+from strata.checklist import ChecklistMixin
+from strata.crew import CrewMixin
 from strata.deps import DepsMixin
 from strata.tickets import TicketMixin
 from strata.workflow import WorkflowMixin
@@ -37,8 +39,8 @@ from strata.schema import (
 TAG_LIKE = __import__("re").compile(r"^[A-Za-z]{1,6}[- ]?[0-9OIl]{1,4}[A-Za-z]{0,2}$")
 
 
-class Strata(WorkflowMixin, DepsMixin, TicketMixin):
-    _ticket_sources = (DepsMixin._deps_source, TicketMixin._wrong_room_source)
+class Strata(ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixin, TicketMixin):
+    _ticket_sources = (DepsMixin._deps_source, TicketMixin._wrong_room_source, ChecklistMixin._cascade_source)
 
     def __init__(self, project_dir: str | Path, db_path: str | Path | None = None, provider: str = "auto"):
         self.project_dir = Path(project_dir).resolve()
@@ -171,7 +173,7 @@ class Strata(WorkflowMixin, DepsMixin, TicketMixin):
 
     def _ingest(self, path: Path, kind: str | None, sim_time: datetime | None, device_id: str | None,
                 location_hint: str | None, note: str | None, capture_id: str | None = None,
-                hint_source: str | None = None) -> dict:
+                hint_source: str | None = None, ex=None) -> dict:
         self._ensure_planned()
         if not path.exists():
             raise FileNotFoundError(str(path))
@@ -191,7 +193,7 @@ class Strata(WorkflowMixin, DepsMixin, TicketMixin):
         sim_time = self._t(sim_time) or self.now
         if self.store.has_node(f"cap:{capture_id}"):
             return {"capture_id": capture_id, "already": True, "delta": GraphDelta(), "changes": None, "loc": None}
-        ex = self.extractor.extract(path, kind)
+        ex = ex if ex is not None else self.extractor.extract(path, kind)  # ex: precomputed (Site Fly)
         meta = CaptureMeta(capture_id=capture_id, sim_time=sim_time, kind=kind, path=path, device_id=device_id,
                            location_hint=location_hint, hint_source=hint_source, note=note)
         delta, loc = self.ingestor.ingest(meta, ex)
@@ -223,6 +225,9 @@ class Strata(WorkflowMixin, DepsMixin, TicketMixin):
                        note: str | None = None, ticket_id: str | None = None,
                        by_role: str | None = None, capture_id: str | None = None,
                        hint_source: str | None = None) -> Envelope:
+        if (kind.value if isinstance(kind, CaptureKind) else kind) == "flight":  # Site Fly (strata/fly.py)
+            from strata import fly
+            return fly.ingest_flight(self, file, sim_time=self._t(sim_time))
         t0 = self._start()
         with self._lock:
             try:

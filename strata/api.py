@@ -30,6 +30,8 @@ from strata.mcp_server import (
     ProjectRuntime,
     _guarded,
     changes_call,
+    checklist_call,
+    crew_call,
     demo_entry_for,
     dependencies_call,
     inbox_call,
@@ -493,7 +495,7 @@ class TicketActionBody(BaseModel):
 
 
 TicketAction = Literal["assign", "ack", "start", "submit_proof", "verify", "reject_proof", "choose_option",
-                       "close_without_proof", "escalate", "reopen", "authorize"]
+                       "close_without_proof", "escalate", "reopen", "authorize", "cant_do"]
 
 
 @app.post("/api/projects/{pid}/tickets/{tid}/{action}")
@@ -525,6 +527,107 @@ class ReadBody(BaseModel):
 @app.post("/api/projects/{pid}/inbox/read")
 async def inbox_read(pid: str, body: ReadBody) -> JSONResponse:
     return respond(await asyncio.to_thread(inbox_call, pid, body.role, mark_read=body.ids or ["all"]))
+
+
+@app.get("/api/projects/{pid}/checklist")
+async def checklist(pid: str, role: str, date: str | None = None, as_of: str | None = None) -> JSONResponse:
+    """A role's checklist (MCP `checklist list` twin); the project manager also gets the changes in flight."""
+    return respond(await asyncio.to_thread(checklist_call, "list", pid, role=role, date=date or None,
+                                           as_of=as_of or None))
+
+
+@app.get("/api/projects/{pid}/changes/{cid}/cascade")
+async def change_cascade(pid: str, cid: str, as_of: str | None = None) -> JSONResponse:
+    return respond(await asyncio.to_thread(checklist_call, "cascade", pid, change_id=cid, as_of=as_of or None))
+
+
+@app.get("/api/projects/{pid}/crew")
+async def crew(pid: str, period: str | None = None, as_of: str | None = None) -> JSONResponse:
+    """Points per role from ticket events (MCP `crew_scores` twin)."""
+    return respond(await asyncio.to_thread(crew_call, pid, period=period or None, as_of=as_of or None))
+
+
+# ---------------------------------------------------------------- Site Fly (drone flights; MCP `site_fly` twin)
+
+
+@app.get("/api/projects/{pid}/flights")
+async def flights(pid: str) -> JSONResponse:
+    """Envelope; `timeline` rows are flights (id, title, status, counts by verdict, progress while reading)."""
+    from strata.fly_ops import site_fly_call
+    return respond(await asyncio.to_thread(site_fly_call, "status", pid))
+
+
+@app.get("/api/projects/{pid}/flights/{fid}/tags")
+async def flight_tags(pid: str, fid: str, verdict: str | None = None, t_from: float | None = None,
+                      t_to: float | None = None) -> JSONResponse:
+    """Envelope; `timeline[0]` is the flight with `tags` (t_start, t_end, label, verdict, boxes, finding/ticket ids)."""
+    from strata.fly_ops import site_fly_call
+    return respond(await asyncio.to_thread(site_fly_call, "get", pid, flight_id=fid, verdict=verdict or None,
+                                           t_from=t_from, t_to=t_to))
+
+
+@app.get("/api/projects/{pid}/flights/{fid}/video", response_model=None)
+async def flight_video(pid: str, fid: str) -> FileResponse | JSONResponse:
+    from strata import fly
+    rt = _rt(pid)
+    if isinstance(rt, JSONResponse):
+        return rt
+    p = await rt.acall(lambda svc: fly.video_path(svc, fid))
+    if p is None or not p.is_file():
+        return respond(error_envelope("flight_video", pid, f"Not found: flight {fid}"), 404)
+    return FileResponse(p, media_type="video/mp4", filename=p.name, content_disposition_type="inline")
+
+
+@app.post("/api/projects/{pid}/flights")
+async def upload_flight(pid: str, file: UploadFile = File(...), sim_time: str | None = Form(None),
+                        title: str | None = Form(None)) -> JSONResponse:
+    """Multipart flight video. A video whose bytes were read before returns its tags at once (content-hash cache);
+    a new one is read in the background (202) with `flight_progress` events on /stream."""
+    from strata import fly
+    from strata.fly_ops import flight_id_for, ingest_flight_call, is_cached, start_flight
+    rt = _rt(pid)
+    if isinstance(rt, JSONResponse):
+        return rt
+    try:
+        t = parse_dt(sim_time, rt.tz, "sim_time")
+    except ValueError as exc:
+        return respond(error_envelope("ingest_capture", pid, f"ValueError: {exc}"), 422)
+    data = await file.read()
+    if not data:
+        return respond(error_envelope("ingest_capture", pid, "ValueError: uploaded file is empty"), 422)
+    sha = hashlib.sha256(data).hexdigest()
+    row = await asyncio.to_thread(fly.manifest_row_for, rt.path, sha)
+    if row is not None:
+        path = rt.path / row["file"]
+    else:
+        updir = fly.flights_dir(rt.path) / "uploads"
+        updir.mkdir(parents=True, exist_ok=True)
+        path = updir / f"{sha[:12]}.mp4"
+        if not path.exists():
+            path.write_bytes(data)
+    if await asyncio.to_thread(is_cached, path):
+        env = await asyncio.to_thread(ingest_flight_call, pid, path, t, title or file.filename)
+        return respond(env)
+    fid, _ = await asyncio.to_thread(start_flight, pid, path, t, title or file.filename)
+    return respond(make_envelope("ingest_capture", pid, f"Reading flight {fid} in the background; follow "
+                                 f"flight_progress on /stream.", timeline=[{"flight_id": fid, "status": "processing"}]),
+                   202)
+
+
+class FlightRequestBody(BaseModel):
+    by_role: str = "project_manager"
+    area: str | None = None
+    note: str | None = None
+
+
+@app.post("/api/projects/{pid}/flights/request")
+async def request_flight(pid: str, body: FlightRequestBody | None = None) -> JSONResponse:
+    """An in-app request ticket to the drone operator; the operator card (phone as text) comes back. Nothing is sent."""
+    from strata.fly_ops import site_fly_call
+    b = body or FlightRequestBody()
+    if b.by_role not in ROLES:
+        return respond(error_envelope("site_fly", pid, f"ValueError: unknown role '{b.by_role}'"), 422)
+    return respond(await asyncio.to_thread(site_fly_call, "request", pid, by_role=b.by_role, area=b.area, note=b.note))
 
 
 # ---------------------------------------------------------------- stage kit (STRATA_DEMO=1 only)
