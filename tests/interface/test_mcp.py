@@ -21,9 +21,9 @@ pytestmark = pytest.mark.anyio
 TOOLS = {
     "ingest_capture", "ingest_site_walk", "verify_location", "where_is", "what_was_decided",
     "get_changes", "site_snapshot", "explain_finding", "resolve_finding", "graph_context", "resolve_reference",
-    "ask_site",
+    "ask_site", "tickets", "dependencies", "inbox",
 }
-WRITERS = {"ingest_capture", "ingest_site_walk", "resolve_finding", "ask_site"}
+WRITERS = {"ingest_capture", "ingest_site_walk", "resolve_finding", "ask_site", "tickets", "inbox"}
 
 
 def env_of(result) -> Envelope:
@@ -55,6 +55,11 @@ async def test_list_tools_have_output_schema_and_annotations(project):
         assert t.annotations.read_only_hint is (name not in WRITERS), name
     assert tools["resolve_finding"].annotations.idempotent_hint is True
     assert tools["ingest_capture"].annotations.idempotent_hint is False
+    assert tools["tickets"].annotations.idempotent_hint is False
+    assert tools["dependencies"].annotations.idempotent_hint is True
+    assert tools["inbox"].annotations.idempotent_hint is True
+    assert {"ticket_id", "by_role"} <= set(tools["ingest_capture"].input_schema["properties"])
+    assert "ctx" not in tools["tickets"].input_schema["properties"]
     kind = json.dumps(tools["ingest_capture"].input_schema["properties"]["kind"])
     assert "nameplate" in kind and "whiteboard" in kind
     assert "decision" in json.dumps(tools["site_snapshot"].input_schema["properties"]["layer"])
@@ -90,6 +95,14 @@ async def test_call_every_tool(project):
             ("resolve_reference", {"text": "EQ 9", "room_hint": "R-101"}),
             ("resolve_finding", {"finding_id": fid, "resolution": "RFI issued", "by_role": "superintendent"}),
             ("resolve_finding", {"finding_id": fid, "resolution": "RFI issued", "by_role": "superintendent"}),
+            ("tickets", {"action": "list", "role": "superintendent"}),
+            ("tickets", {"action": "get", "ticket_id": "tk_stub0001"}),
+            ("tickets", {"action": "assign", "ticket_id": "tk_stub0001", "by_role": "project_manager"}),
+            ("dependencies", {}),
+            ("dependencies", {"tag": "EQ-9"}),
+            ("inbox", {"role": "superintendent"}),
+            ("inbox", {"role": "superintendent", "mark_read": ["all"]}),
+            ("ingest_capture", {"file": "captures/photo1.jpg", "ticket_id": "tk_stub0001", "by_role": "rigging_crew"}),
         ]
         for name, args in calls:
             env = env_of(await c.call_tool(name, {"project_id": "demo", **args}))
@@ -114,6 +127,11 @@ async def test_errors_come_back_as_envelopes(project):
             ("ingest_capture", {"file": "captures/missing.jpg"}, "not found"),
             ("ingest_capture", {}, "Provide `file`"),
             ("ingest_capture", {"content_base64": "!!!", "filename": "x.jpg"}, "Error"),
+            ("tickets", {"action": "get"}, "needs ticket_id"),
+            ("tickets", {"action": "verify", "ticket_id": "tk_stub0001"}, "needs by_role"),
+            ("tickets", {"action": "list", "role": "boss"}, "Unknown role"),
+            ("inbox", {"role": "boss"}, "Unknown role"),
+            ("ingest_capture", {"file": "captures/photo1.jpg", "ticket_id": "tk_x", "by_role": "boss"}, "Unknown role"),
         ]
         for name, args, needle in cases:
             r = await c.call_tool(name, args)
@@ -181,6 +199,41 @@ def _free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         return s.getsockname()[1]
+
+
+async def test_http_writes_need_bearer_token(project, monkeypatch):
+    """M9: with STRATA_WRITE_TOKEN set, an HTTP write without the token is refused; reads still work."""
+    import httpx2
+    import uvicorn
+    from mcp.client.streamable_http import streamable_http_client
+
+    from strata.mcp_server import mcp_http_app
+
+    monkeypatch.setenv("STRATA_WRITE_TOKEN", "x")
+    port = _free_port()
+    server = uvicorn.Server(uvicorn.Config(mcp_http_app(), host="127.0.0.1", port=port, log_level="warning"))
+    t = threading.Thread(target=server.run, daemon=True)
+    t.start()
+    for _ in range(100):
+        if server.started:
+            break
+        time.sleep(0.05)
+    try:
+        async with Client(f"http://127.0.0.1:{port}/mcp") as c:
+            r = await c.call_tool("tickets", {"action": "assign", "ticket_id": "tk_stub0001", "by_role": "project_manager"})
+            assert r.is_error and "write tools need a bearer token" in env_of(r).summary
+            r = await c.call_tool("ingest_capture", {"file": "captures/photo1.jpg"})
+            assert r.is_error and "bearer token" in env_of(r).summary
+            assert env_of(await c.call_tool("tickets", {"action": "list"})).status != Status.error
+            assert env_of(await c.call_tool("dependencies", {})).status != Status.error
+        auth = httpx2.AsyncClient(headers={"Authorization": "Bearer x"})
+        async with Client(streamable_http_client(f"http://127.0.0.1:{port}/mcp", http_client=auth)) as c:
+            env = env_of(await c.call_tool("tickets", {"action": "assign", "ticket_id": "tk_stub0001",
+                                                       "by_role": "project_manager"}))
+            assert env.status != Status.error, env.summary
+    finally:
+        server.should_exit = True
+        t.join(timeout=5)
 
 
 async def test_streamable_http_transport(project):

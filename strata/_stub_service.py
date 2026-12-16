@@ -255,7 +255,8 @@ class StubStrata:
                          graph_delta=GraphDelta(nodes_added=nodes))
 
     def ingest_capture(self, file: str, kind: CaptureKind | None = None, sim_time: datetime | None = None,
-                       device_id: str | None = None, location_hint: str | None = None, note: str | None = None) -> Envelope:
+                       device_id: str | None = None, location_hint: str | None = None, note: str | None = None,
+                       ticket_id: str | None = None, by_role: str | None = None, **_: Any) -> Envelope:
         if not Path(file).is_file():
             raise FileNotFoundError(file)
         at = sim_time or self.now + timedelta(minutes=5)
@@ -389,3 +390,52 @@ class StubStrata:
         if evidence_id not in self.evidence:
             raise KeyError(f"unknown evidence id {evidence_id}")
         return self.evidence[evidence_id]
+
+    # ------------------------------------------------------------ tickets, dependencies, inbox (stub)
+
+    def _stub_ticket(self, state: str = "draft") -> dict[str, Any]:
+        tag = self.tags[0] if self.tags else "STUB-EQ-1"
+        room = self.room_ids[0] if self.room_ids else "STUB-ROOM-1"
+        return {"id": "tk_stub0001", "kind": "fix", "source": "finding", "source_id": "fd_stub", "parent_id": None,
+                "children": [], "title": f"STUB move {tag} to {room}", "body": "", "room_id": room,
+                "subject": {"id": f"eq:{tag}", "type": "Equipment", "label": tag, "tag": tag},
+                "doer": {"role": "rigging_crew", "company": None}, "accountable": "superintendent",
+                "verifier_role": "superintendent", "state": state, "need_by": None, "options": [], "drafts": [],
+                "events": [], "proof": {"kind": "photo_serial_room", "tag": tag, "room_id": room, "text": "STUB proof"},
+                "opened_at": self.now.isoformat(), "updated_at": self.now.isoformat(), "severity": "high",
+                "interrupt": False, "escalated": False, "waiting_roles": [], "blocks": [], "evidence_ids": []}
+
+    def list_tickets(self, role: str | None = None, state: str | None = "open", source: str | None = None,
+                     as_of: datetime | None = None, flat: bool = False) -> Envelope:
+        return self._env("list_tickets", "STUB 1 ticket.", timeline=[self._stub_ticket()])
+
+    def get_ticket(self, ticket_id: str, as_of: datetime | None = None) -> Envelope:
+        if ticket_id != "tk_stub0001":
+            return self._env("get_ticket", f"STUB no ticket {ticket_id}.", status=Status.no_match)
+        return self._env("get_ticket", "STUB ticket.", timeline=[self._stub_ticket()])
+
+    def ticket_action(self, ticket_id: str, action: str, by_role: str, note: str | None = None,
+                      capture_id: str | None = None, option_id: str | None = None, at: datetime | None = None) -> Envelope:
+        if ticket_id != "tk_stub0001":
+            return self._env("ticket_action", f"STUB no ticket {ticket_id}.", status=Status.no_match)
+        state = {"assign": "assigned", "ack": "acknowledged", "start": "in_progress", "submit_proof": "proof_submitted",
+                 "verify": "verified"}.get(action, "draft")
+        return self._env("ticket_action", f"STUB {action} by {by_role}.", timeline=[self._stub_ticket(state)])
+
+    def dependencies(self, tag: str | None = None, activity_id: str | None = None, lookahead_days: int = 3,
+                     as_of: datetime | None = None) -> Envelope:
+        rows: list[dict[str, Any]] = [{"kind": "frontier", "step": "st:STUB:set", "label": "STUB set", "owner": "rigging_crew"}]
+        if tag:
+            rows = [{"kind": "chain", "tag": tag, "sentence": f"STUB: nothing blocks {tag}.", "steps": [], "risks": 0,
+                     "evidence_ids": []}]
+        return self._env("dependencies", f"STUB dependencies for {tag or 'the site'}.", timeline=rows)
+
+    def notifications(self, role: str, as_of: datetime | None = None, unread_only: bool = False, limit: int = 50) -> Envelope:
+        return self._env("notifications", f"STUB 0 unread for the {role}.", timeline=[])
+
+    def mark_notifications_read(self, role: str, ids: list[str] | None = None) -> Envelope:
+        return self._env("mark_notifications_read", "STUB 0 marked read.", timeline=[{"marked": 0}])
+
+    def demo_ingest(self, name: str, ticket_id: str | None = None, sim_time: datetime | None = None,
+                    by_role: str | None = None) -> Envelope:
+        return self._env("demo_ingest", f"STUB no demo capture '{name}'.", status=Status.no_match)

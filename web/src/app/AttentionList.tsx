@@ -6,14 +6,14 @@ import type { FindingGroup } from './model'
 import { useConsole } from './store'
 import { simLabel } from './time'
 
-export default function AttentionList() {
+export default function AttentionList({ className }: { className?: string }) {
   const model = useConsole((s) => s.model)
   const status = useConsole((s) => s.status)
   const loading = useConsole((s) => s.loading)
   const { attention, review, verified, resolved } = model.byBucket
 
   return (
-    <nav aria-label="Findings" className="flex w-[360px] shrink-0 flex-col border-r border-line 2xl:w-[400px]">
+    <nav aria-label="Findings" className={cx('flex flex-col', className ?? 'w-[360px] shrink-0 border-r border-line 2xl:w-[400px]')}>
       <div className="flex h-12 shrink-0 items-center justify-between px-4">
         <h1 className="text-base font-medium">Needs attention</h1>
         <span className="font-mono text-xs tnum text-ink-3">{status === 'ready' ? attention.length : ''}</span>

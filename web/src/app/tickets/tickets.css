@@ -1,0 +1,24 @@
+/* Ticket pieces only. Tokens come from ../../design/tokens.css. */
+.ribbon {
+  scrollbar-width: none;
+}
+.ribbon::-webkit-scrollbar {
+  display: none;
+}
+/* the blocker draws the eye once, then stays still */
+.ribbon-blocker {
+  animation: ribbon-once 1.2s var(--ease) 1 both;
+}
+@keyframes ribbon-once {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--c-conflict) / 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 6px rgb(var(--c-conflict) / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-blocker {
+    animation: none;
+  }
+}

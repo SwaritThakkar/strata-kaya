@@ -937,6 +937,23 @@ INTENTS = {
 }
 
 
+# work intents (deterministic, read-only: no model call). Kept narrow so ordinary questions never match.
+TASKS = re.compile(r"\b(my (tasks?|tickets?|work|jobs?|to-?do)|what'?s on me|what is on me|what do i have( to do)?|"
+                   r"(what'?s|what is|anything) waiting on me|on my plate)\b", re.I)
+BLOCKING = re.compile(r"\b(what'?s blocking|what is blocking|what blocks|who'?s blocking|who is blocking|"
+                      r"what'?s holding up|what is holding up|why can'?t (we|they|i|the crew))\b", re.I)
+TICKET_READS = ("list", "get")
+
+
+def _need_by_text(iso_s: str | None, tz: ZoneInfo) -> str | None:
+    if not iso_s:
+        return None
+    d = datetime.fromisoformat(iso_s).astimezone(tz)
+    h = d.hour % 12 or 12
+    hm = f"{h}" if d.minute == 0 else f"{h}:{d.minute:02d}"
+    return f"{d:%a} {d.day} {d:%b} {hm} {'am' if d.hour < 12 else 'pm'}"
+
+
 CODE_WORDS = [  # generic words for each finding type (no project data)
     ("INSTALL_BEFORE_APPROVAL", r"before (its |the )?(submittal|approval)|without (an )?approv|not approved"),
     ("SHORT_SHIPMENT", r"\bshort\b|missing from (a |the )?deliver|fewer than"),
@@ -998,6 +1015,10 @@ class AskAgent:
     async def call(self, tool: str, args: dict) -> Envelope:
         args = {k: v for k, v in args.items() if v not in (None, "", [])}
         args["project_id"] = self.pid
+        if tool == "tickets" and args.get("action") not in TICKET_READS:
+            from strata.mcp_server import error_envelope
+
+            return error_envelope(tool, self.pid, "Ask only reads tickets (list, get); it never changes one.")
         try:
             r = await self.client.call_tool(tool, args)
             if r.structured_content:
@@ -1144,6 +1165,12 @@ class AskAgent:
             return await self._emit_final(say, finish(text=st[0], plain=True, follow=st[1], smalltalk=True))
         rq = tidy(q)
 
+        # 2c. work: "what's on me", "what's blocking X" (read-only tickets / dependencies, no model) ----------
+        if image is None and not forced and (TASKS.search(q) or BLOCKING.search(q)):
+            work = await self._work(q, rq, role, vocab, tz, steps, envs, facts, say)
+            if work is not None:
+                return await self._emit_final(say, finish(**work))
+
         # 3. resolve references ----------------------------------------
         self._entity_hint = entity_hint
         refs = await self._resolve(rq, state, vocab, room_hint, image_ex, forced, now, tz, sim_start, steps, envs, facts)
@@ -1212,6 +1239,49 @@ class AskAgent:
 
         # 6. compose + verify + respond ----------------------------------
         return await self._emit_final(say, finish(composed=final, refs=refs, planner=planner))
+
+    # ------------------------------------------------------------ work intents
+
+    async def _work(self, q, rq, role, vocab: "Vocab", tz, steps, envs, facts, say) -> dict | None:
+        """Tickets for the asking role, or the blocking sentence for an item. Read-only, deterministic."""
+        if BLOCKING.search(q):
+            tags, _ = vocab.find_tags(rq)
+            if not tags:
+                return None  # no item named: the normal path answers it
+            tag = tags[0]["tag"]
+            env, _ = await self._run_step("dependencies", {"tag": tag}, steps, envs, facts, say)
+            refs = {"entities": [{"id": tags[0]["id"], "tag": tag}], "room": None, "as_of": None, "unknown": []}
+            if env.status == Status.ok:
+                return {"text": env.summary, "plain": True, "refs": refs,
+                        "follow": [f"Where is {tag}?", "What's on me?"]}
+            return {"text": f"{tag} has no ordered steps in the schedule.", "plain": True, "refs": refs}
+        if not role:
+            return {"text": "Who are you on site? Pick your role, then ask again.", "plain": True, "needs_human": True,
+                    "human_question": "Which role should I look up?"}
+        who = role.replace("_", " ")
+        env, _ = await self._run_step("tickets", {"action": "list", "role": role}, steps, envs, facts, say)
+        if env.status == Status.error:
+            return {"text": "I couldn't read the work list just now.", "plain": True}
+        rows = env.timeline or []
+        if not rows:
+            return {"text": f"Nothing is waiting on the {who} right now.", "plain": True}
+        # the person's own work first (doer, or the proof waiting on them), then by severity and need-by
+        mine = lambda r: r["doer"]["role"] == role or (r["verifier_role"] == role and r["state"] == "proof_submitted")
+        rows = sorted(rows, key=lambda r: (SEV_RANK.get(r.get("severity"), 9), not mine(r), not r.get("interrupt"),
+                                           r.get("need_by") or "9999"))
+        lines = []
+        for r in rows[:3]:
+            nb = _need_by_text(r.get("need_by"), tz)
+            line = r["title"].rstrip(".") + (f", needed by {nb}" if nb else "")
+            facts.add(line, list(r.get("evidence_ids") or [])[:4], "tickets", weight=4)
+            lines.append(line)
+        head = f"{len(rows)} ticket{'s' if len(rows) != 1 else ''} for the {who}."
+        text = f"{head} First: {lines[0]}." + (f" Then: {'; '.join(lines[1:])}." if len(lines) > 1 else "")
+        tags = [{"id": r["subject"]["id"], "tag": r["subject"].get("tag") or r["subject"]["label"]}
+                for r in rows[:3] if r.get("subject")]
+        refs = {"entities": tags, "room": None, "as_of": None, "unknown": []}
+        follow = [f"What's blocking {tags[0]['tag']}?"] if tags else []
+        return {"text": text, "plain": True, "refs": refs, "follow": follow}
 
     # ------------------------------------------------------------ steps
 

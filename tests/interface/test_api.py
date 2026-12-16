@@ -152,3 +152,61 @@ def test_sse_streams_findings_during_paced_replay(client):
     assert names.count("graph_delta") == 6 and names.count("replay_progress") == 6
     progress = [d for n, d in events if n == "replay_progress"]
     assert [p["step"] for p in progress] == list(range(1, 7))
+
+
+def test_ticket_dependency_inbox_routes(client):
+    """Slice 1 REST twins (stub engine): same Envelopes as the MCP tools."""
+    lst = env(client.get("/api/projects/demo/tickets", params={"role": "superintendent"}))
+    assert lst.tool == "list_tickets" and lst.timeline[0]["id"] == "tk_stub0001"
+    assert env(client.get("/api/projects/demo/tickets/tk_stub0001")).timeline[0]["doer"]["role"] == "rigging_crew"
+    act = env(client.post("/api/projects/demo/tickets/tk_stub0001/assign", json={"by_role": "project_manager"}))
+    assert act.timeline[0]["state"] == "assigned"
+    bad = env(client.post("/api/projects/demo/tickets/tk_stub0001/assign", json={"by_role": "boss"}))
+    assert bad.status == Status.error and "Unknown by_role" in bad.summary
+    assert env(client.post("/api/projects/demo/tickets/tk_stub0001/fly", json={"by_role": "project_manager"}), 422)
+    proof = env(client.post("/api/projects/demo/tickets/tk_stub0001/proof",
+                            files={"file": ("fix.jpg", b"\xff\xd8\xfffix", "image/jpeg")}, data={"by_role": "rigging_crew"}))
+    assert proof.tool == "ingest_capture" and proof.timeline[0]["id"] == "tk_stub0001"
+    assert env(client.post("/api/projects/demo/tickets/tk_stub0001/proof",
+                           files={"file": ("fix.jpg", b"x", "image/jpeg")}, data={"by_role": "boss"}), 422)
+    deps = env(client.get("/api/projects/demo/dependencies", params={"tag": "EQ-9"}))
+    assert deps.tool == "dependencies" and deps.timeline[0]["kind"] == "chain"
+    assert env(client.get("/api/projects/demo/dependencies", params={"role": "rigging_crew"})).timeline
+    assert env(client.get("/api/projects/demo/inbox", params={"role": "superintendent"})).tool == "notifications"
+    assert env(client.post("/api/projects/demo/inbox/read", json={"role": "superintendent"})).tool == "notifications"
+    assert env(client.get("/api/projects/demo/inbox", params={"role": "boss"}), 422).status == Status.error
+
+
+def test_demo_routes_need_flag(client, monkeypatch):
+    assert env(client.post("/api/projects/demo/demo/reset"), 404).status == Status.error
+    assert env(client.post("/api/projects/demo/demo/ingest/x"), 404).status == Status.error
+    monkeypatch.setenv("STRATA_DEMO", "1")
+    r = env(client.post("/api/projects/demo/demo/reset", params={"until": "2026-11-02T23:00:00"}))
+    assert r.tool == "replay" and len(r.findings) == 3 and "now" in r.timeline[0]
+    assert env(client.post("/api/projects/demo/demo/ingest/x", json={})).status == Status.no_match
+
+
+def test_sse_ticket_event(client):
+    events: list[tuple[str, dict]] = []
+    started = threading.Event()
+
+    def listen():
+        with client.stream("GET", "/api/projects/demo/stream", params={"max_events": 2}) as r:
+            name = None
+            for line in r.iter_lines():
+                if line.startswith("event:"):
+                    name = line.split(":", 1)[1].strip()
+                elif line.startswith("data:") and name:
+                    events.append((name, json.loads(line.split(":", 1)[1])))
+                    if name == "hello":
+                        started.set()
+                    if name == "ticket":
+                        return
+
+    t = threading.Thread(target=listen, daemon=True)
+    t.start()
+    assert started.wait(10)
+    env(client.post("/api/projects/demo/tickets/tk_stub0001/verify", json={"by_role": "superintendent"}))
+    t.join(10)
+    tk = [d for n, d in events if n == "ticket"]
+    assert tk and tk[0]["ticket"]["id"] == "tk_stub0001" and tk[0]["source"] == "tickets"

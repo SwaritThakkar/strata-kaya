@@ -360,8 +360,8 @@ class TicketMixin:
         move = DraftAction(id="da_" + short_hash("move_order", f.id, n=12), kind="move_order",
                            title=f"Move {tag} from {seen} to {spec}", to_role="rigging_crew",
                            body=f"Re-set {tag} in {self._room_name(spec)} and send a photo of it there showing serial "
-                                f"{tk.proof.serial or 'on the nameplate'}. Sent only after the project manager "
-                                "approves it.")
+                                f"{tk.proof.serial or 'on the nameplate'}. It reaches the rigging crew in-app only after the "
+                                "project manager approves it.")
         waiting = list(dict.fromkeys(["commissioning_agent", conn.owner_role if conn else "electrical_foreman"]))
         return tk.model_copy(update={
             "room_id": seen, "options": opts, "drafts": [move], "waiting_roles": waiting,
@@ -810,7 +810,7 @@ class TicketMixin:
                 return self._error(tool, t0, f"This ticket belongs to the {_who(doer)}. Nothing changed.")
             if action in ("verify", "reject_proof"):
                 if by_role == doer:
-                    return self._error(tool, t0, "The doer can't verify their own work; the "
+                    return self._error(tool, t0, "Two-person rule: the doer can't verify their own work; the "
                                        f"{_who(tk.verifier_role)} accepts it. Nothing changed.")
                 if by_role != tk.verifier_role:
                     return self._error(tool, t0, f"Only the {_who(tk.verifier_role)} can {action.replace('_', ' ')} "

@@ -14,6 +14,8 @@ import './console.css'
 import EnvelopeView from './EnvelopeView'
 import Palette from './Palette'
 import { selectedGroupOf, useConsole } from './store'
+import RoleSwitch from './tickets/RoleSwitch'
+import { useWork } from './tickets/work'
 import { simLabel } from './time'
 import RecordsView from './views/RecordsView'
 import SiteView from './views/SiteView'
@@ -44,6 +46,13 @@ export default function Console() {
     document.title = 'Strata console'
     if (useConsole.getState().status === 'booting') void useConsole.getState().init()
   }, [])
+
+  // tickets for the chosen role, live from the same API (none in the offline copy)
+  const project = useConsole((s) => s.project)
+  const mode = useConsole((s) => s.mode)
+  useEffect(() => {
+    if (status === 'ready' && mode === 'live' && project) useWork.getState().start(project.id, project.timezone)
+  }, [status, mode, project])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -147,6 +156,7 @@ function ConsoleActions() {
   const theme = useResolvedTheme()
   return (
     <>
+      <RoleSwitch />
       <button
         onClick={() => useConsole.getState().setPalette(true)}
         className="hidden h-8 w-48 items-center gap-2 rounded-control border border-line bg-surface px-2 text-sm text-ink-3 transition-colors duration-1 ease-out hover:border-line-strong hover:text-ink-2 md:flex"
@@ -160,7 +170,7 @@ function ConsoleActions() {
         aria-pressed={askOpen}
         title="Ask about the site (/ or ⌘J)"
         className={cx(
-          'flex h-8 items-center gap-2 rounded-control px-3 text-sm font-medium transition-colors duration-1 ease-out',
+          'hidden h-8 items-center gap-2 rounded-control px-3 text-sm font-medium transition-colors duration-1 ease-out md:flex',
           askOpen ? 'bg-raised text-ink shadow-hl' : 'bg-ink text-bg hover:bg-ink/90',
         )}
       >
@@ -169,6 +179,7 @@ function ConsoleActions() {
         <Keycap className={askOpen ? '' : 'border-transparent bg-bg/15 text-bg'}>/</Keycap>
       </button>
       <IconButton
+        className="hidden md:inline-flex"
         label="What Amber sees (J)"
         active={panel === 'json'}
         onClick={() => {
@@ -195,7 +206,7 @@ function Rail() {
   const project = useConsole((s) => s.project)
   const latest = asOf && end && Date.parse(asOf) >= Date.parse(end) - 60_000
   return (
-    <nav aria-label="Console" className="flex w-[200px] shrink-0 flex-col border-r border-line bg-bg-deep">
+    <nav aria-label="Console" className="hidden w-[200px] shrink-0 flex-col border-r border-line bg-bg-deep md:flex">
       <ul className="flex flex-col gap-0.5 p-2">
         {PLACES.map((p) => (
           <li key={p.to}>

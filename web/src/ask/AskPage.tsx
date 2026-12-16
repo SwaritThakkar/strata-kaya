@@ -11,6 +11,8 @@ import Composer from './Composer'
 import { canSpeak, setVoiceOn, speakNow, stopSpeaking, useSpeakingKey, useVoiceOn } from './speak'
 import { PID, useThread } from './thread'
 import TurnView from './Turn'
+import { useWork } from '../app/tickets/work'
+import { WorkRow } from './Tasks'
 import './ask.css'
 
 const STARTERS = ['What needs my attention today?', 'Where is CH-4B right now?', 'What did we decide about the chiller?']
@@ -25,7 +27,11 @@ export default function AskPage() {
 
   useEffect(() => {
     void ensureAwake().then((up) => {
-      if (up) void probe().then((ok) => setMode(ok ? 'live' : 'offline'))
+      if (up)
+        void probe().then((ok) => {
+          setMode(ok ? 'live' : 'offline')
+          if (ok) useWork.getState().start(PID)
+        })
       else if (!LIVE_CONFIGURED) setMode('offline')
     })
   }, [ensureAwake])
@@ -127,7 +133,7 @@ export default function AskPage() {
 
       <footer className="z-20 border-t border-line bg-bg px-4 pb-[max(12px,env(safe-area-inset-bottom))] pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] pt-3">
         <div className="mx-auto w-full max-w-[760px]">
-          <Composer onSend={send} focusSignal={focusSignal} />
+          <Composer onSend={send} focusSignal={focusSignal} before={<WorkRow />} />
           {lastSource === 'demo' && <p className="mt-2 text-center text-xs text-ink-3">Demo answers</p>}
         </div>
       </footer>

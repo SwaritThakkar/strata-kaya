@@ -1,7 +1,7 @@
 # Strata over MCP
 
 Strata is an MCP server. Amber, Claude Desktop, or any MCP client connects to it and gets
-twelve tools that answer questions about the physical job site. Every tool returns one `Envelope`
+fifteen tools that answer questions about the physical job site and run the work that follows from them. Every tool returns one `Envelope`
 (see [`strata/schema.py`](../strata/schema.py)): structured, cited, and carrying a confidence score.
 
 ## Connect
@@ -46,6 +46,8 @@ process, so a capture Amber ingests over MCP shows up straight away on the UI's 
 | `STRATA_STUB=1` | serve synthetic envelopes from `strata/_stub_service.py` (interface development only) |
 | `STRATA_MCP_TEXT=summary` | send only the one-line text block, not the JSON text copy |
 | `STRATA_MCP_TEXT_LIMIT` | size cap for the JSON text copy (default 25000 characters) |
+| `STRATA_WRITE_TOKEN` | when set, write tools called over streamable HTTP need `Authorization: Bearer <token>`; reads stay open, stdio is exempt |
+| `STRATA_DEMO=1` | enables the stage-kit REST routes `demo/reset` and `demo/ingest` |
 
 ## What a tool call returns
 
@@ -69,7 +71,7 @@ without an offset is read in the project's timezone.
 
 | Tool | Annotations | Arguments | Returns (Envelope fields that matter) |
 |---|---|---|---|
-| `ingest_capture` | write | `file` (path, absolute or project-relative) **or** `content_base64` + `filename`; `kind` (`photo`, `nameplate`, `slip`, `voice`, `meeting`, `video`, `whiteboard`, `document`); `sim_time`; `device_id`; `location_hint`; `note` | `findings` the capture caused, `graph_delta`, `evidence`, `actions` |
+| `ingest_capture` | write | `file` (path, absolute or project-relative) **or** `content_base64` + `filename`; `kind` (`photo`, `nameplate`, `slip`, `voice`, `meeting`, `video`, `whiteboard`, `document`); `sim_time`; `device_id`; `location_hint`; `note`; `ticket_id?` (the capture is that ticket's proof); `by_role?` | `findings` the capture caused, `graph_delta`, `evidence`, `actions`; with `ticket_id` the ticket moves to `proof_submitted` with a pre-check |
 | `ingest_site_walk` | write | `file` or `content_base64` + `filename` (video or audio); `started_at`; `device_id` | as above; decisions heard in narration, evidence with `frame_ts` / `t_start` |
 | `verify_location` | read-only, idempotent | `room_id`, `as_of?` | one finding per item in or planned for the room: `VERIFIED_MATCH`, `WRONG_LOCATION`, `SPEC_MISMATCH`, `DECISION_NOT_IN_SYSTEM`, ... |
 | `where_is` | read-only, idempotent | `query` (tag, serial, PO, description), `as_of?` | a `LOCATED` finding; `timeline` of sightings and moves; `AMBIGUOUS_IDENTITY` with `candidates` when unsure |
@@ -81,9 +83,23 @@ without an offset is read in the project's timezone.
 | `graph_context` | read-only, idempotent | `entities?` (tags or ids), `room_id?`, `as_of?`, `hops` (1–2), `max_facts` | `timeline` = ranked facts (`fact`, `kind`, `entity_ids`, `evidence_ids`, `valid_from`, `confidence`). The retrieval step before answering a free-form question |
 | `resolve_reference` | read-only, idempotent | `text` ("the big Trane unit", "CH 48"), `context_entities?`, `room_hint?` | ranked `entities` with scores and reasons in `timeline`; `needs_human` + a question when ambiguous |
 | `ask_site` | write (only a confirmed report writes) | `question?`, `image_base64?`, `audio_base64?`, `filename?`, `session_id?`, `room_hint?`, `role?` | `answer` (AskAnswer): `text`, `spoken`, `citations`, `steps`, `grounded`, `session_id`, `follow_ups`, `draft_capture` |
+| `tickets` | write, not idempotent | `action` (`list`, `get`, `assign`, `ack`, `start`, `submit_proof`, `verify`, `reject_proof`, `choose_option`, `close_without_proof`, `escalate`, `reopen`, `authorize`); `ticket_id?`; `role?`, `state?` (default `open`), `source?` (list); `by_role` (every write); `note?`; `capture_id?`; `option_id?`; `as_of?` | `timeline` = Tickets (doer, accountable, verifier, proof spec, `need_by`, `options`, `drafts`, `precheck`, `events`). A refused action is an `error` Envelope saying why; nothing changes |
+| `dependencies` | read-only, idempotent | `tag?`, `activity_id?`, `lookahead_days` (1–14, default 3), `frontier_role?`, `as_of?` | with `tag`: `summary` = who is blocking whom, `timeline` = a `chain` row (ordered steps: state, owner, Cx level, hold/witness) then `risk` rows. Without: every risk in the look-ahead and the `frontier` (ready now) |
+| `inbox` | write (mark read only), idempotent | `role`, `unread_only?`, `mark_read?` (ids or `["all"]`), `as_of?` | `timeline` = Notifications, newest first (`kind`, `title`, `body`, `ticket_id`, `interrupt`, `read`). In-app only: Strata never sends anything outside |
 
 The tool names are the contract names in CONTRACT §8. Clients namespace them by server, for
 example `mcp__strata__where_is` in Claude, so they don't need a `strata_` prefix.
+
+### Which tool when (tickets)
+
+1. `tickets(action="list", role=…)` for someone's work.
+2. `dependencies(tag=…)` before booking a crew or a crane.
+3. `ingest_capture(file, ticket_id=…)` to submit a photo as proof.
+4. `tickets(action="verify")` only as a role other than the doer: the two-person rule refuses the doer.
+5. `inbox(role=…)` for holds (`DO NOT CONNECT …`), released steps and verifications.
+6. Never say anything was "sent": notifications are in-app only ("queued in-app for the superintendent").
+
+Strata never releases a gate step (energized, first start) by itself; the authorized role signs it off.
 
 ## Resources
 
@@ -285,3 +301,10 @@ The web UI uses the same engine through REST on `:8000` (CONTRACT §9; OpenAPI a
 including multipart capture upload, raw evidence with Range, drawing SVGs, and an SSE stream
 (`/api/projects/{pid}/stream`). `POST /api/projects/{pid}/replay?pace_ms=400` replays captures one
 at a time in the background, so the graph grows live on that stream.
+
+Ticket twins: `GET /api/projects/{pid}/tickets` (`role`, `state`, `source`, `as_of`), `GET …/tickets/{tid}`,
+`POST …/tickets/{tid}/{action}` (body `{by_role, note?, capture_id?, option_id?}`), `POST …/tickets/{tid}/proof`
+(multipart `file`, `by_role`), `GET …/dependencies` (`tag`, `activity_id`, `days`, `role`, `as_of`),
+`GET …/inbox` (`role`, `unread_only`) and `POST …/inbox/read` (`{role, ids?}`). The stream adds `ticket` and
+`notification` events after every ticket write. With `STRATA_DEMO=1`: `POST …/demo/reset?until=<ISO>` (fresh DB,
+plan, replay to `until`) and `POST …/demo/ingest/{name}` (a capture from `captures/demo/manifest.jsonl`).

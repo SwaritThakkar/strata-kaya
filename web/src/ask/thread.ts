@@ -4,6 +4,7 @@ import { create } from 'zustand'
 import { ask, LIVE_CONFIGURED, wake, type AskSource, type Wake } from './askApi'
 import type { AskInput } from './mock'
 import { speakNow } from './speak'
+import { useWork } from '../app/tickets/work'
 import type { Turn } from './Turn'
 
 export const PID = 'alpha'
@@ -119,7 +120,7 @@ export const useThread = create<ThreadState>((set, get) => {
       const text = i.text?.trim()
       if (!text && !i.audio && !i.image) return
       const id = `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`
-      inputs.set(id, { text: text || undefined, audio: i.audio ?? null, image: i.image ?? null, room_hint: i.room_hint ?? null, entity_hint: i.entity_hint ?? null, role: 'superintendent' })
+      inputs.set(id, { text: text || undefined, audio: i.audio ?? null, image: i.image ?? null, room_hint: i.room_hint ?? null, entity_hint: i.entity_hint ?? null, role: useWork.getState().role })
       const turn: Turn = { id, at: Date.now(), state: 'pending', input: { text: text ?? '', imageUrl: i.imageUrl ?? null, audioSeconds: i.audioSeconds ?? null, quiet: i.quiet } }
       set((s) => ({ turns: [...s.turns, turn].slice(-24) }))
       void run(id)

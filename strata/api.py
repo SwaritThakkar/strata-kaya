@@ -9,6 +9,7 @@ ingested over MCP shows up live on this API's stream when both run in one proces
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import mimetypes
 import os
@@ -28,6 +29,11 @@ from strata.mcp_server import (
     ProjectNotFound,
     ProjectRuntime,
     _guarded,
+    demo_entry_for,
+    dependencies_call,
+    inbox_call,
+    run_ticket_write,
+    tickets_call,
     error_envelope,
     envelope_json,
     evidence_envelope,
@@ -40,7 +46,7 @@ from strata.mcp_server import (
     run_tool,
     save_upload,
 )
-from strata.schema import CaptureKind, Envelope, Layer, Status
+from strata.schema import ROLES, CaptureKind, Envelope, Layer, Status
 
 app = FastAPI(
     title="Strata API",
@@ -66,7 +72,8 @@ def respond(env: Envelope, code: int | None = None) -> JSONResponse:
         if env.status == Status.error:
             s = env.summary
             code = 404 if s.startswith(("Unknown project", "Not found")) else (
-                422 if s.startswith(("ValueError", "ValidationError")) else 500
+                422 if s.startswith(("ValueError", "ValidationError", "Unknown role", "Unknown by_role",
+                                     "Unknown frontier_role", "tickets(action")) else 500
             )
     return JSONResponse(envelope_json(env), status_code=code)
 
@@ -393,6 +400,152 @@ async def resolve(pid: str, fid: str, body: ResolveBody) -> JSONResponse:
                        mutating=True)
 
 
+# ---------------------------------------------------------------- tickets, dependencies, inbox (same calls as MCP)
+
+
+@app.get("/api/projects/{pid}/tickets")
+async def list_tickets(pid: str, role: str | None = None, state: str | None = "open", source: str | None = None,
+                       as_of: str | None = None, flat: bool = False) -> JSONResponse:
+    """Envelope; `timeline` rows are Tickets (parents with their children ids unless flat=true)."""
+    return respond(await asyncio.to_thread(tickets_call, "list", pid, role=role or None, state=state or "open",
+                                           source=source or None, as_of=as_of or None, flat=flat))
+
+
+@app.get("/api/projects/{pid}/tickets/{tid}")
+async def get_ticket(pid: str, tid: str, as_of: str | None = None) -> JSONResponse:
+    return respond(await asyncio.to_thread(tickets_call, "get", pid, ticket_id=tid, as_of=as_of or None))
+
+
+@app.post("/api/projects/{pid}/tickets/{tid}/proof")
+async def ticket_proof(pid: str, tid: str, file: UploadFile = File(...), by_role: str = Form(...),
+                       sim_time: str | None = Form(None)) -> JSONResponse:
+    """Multipart photo proof for a ticket: saved to captures/uploads/, ingested with ticket_id, so the ticket moves
+    to proof_submitted with a pre-check. A person still verifies. The same photo as a stage capture keeps its id."""
+    rt = _rt(pid)
+    if isinstance(rt, JSONResponse):
+        return rt
+    if by_role not in ROLES:
+        return respond(error_envelope("ticket_proof", pid, f"ValueError: unknown role '{by_role}'"), 422)
+    try:
+        t = parse_dt(sim_time, rt.tz, "sim_time")
+    except ValueError as exc:
+        return respond(error_envelope("ticket_proof", pid, f"ValueError: {exc}"), 422)
+    data = await file.read()
+    if not data:
+        return respond(error_envelope("ticket_proof", pid, "ValueError: uploaded file is empty"), 422)
+    demo = await asyncio.to_thread(demo_entry_for, rt, None, hashlib.sha256(data).hexdigest())
+    if demo is not None:
+        def fn(svc, _rt):
+            return svc.demo_ingest(demo["name"], ticket_id=tid, by_role=by_role, sim_time=t)
+    else:
+        path = await asyncio.to_thread(save_upload, rt, file.filename or "proof.jpg", data)
+
+        def fn(svc, _rt):
+            return svc.ingest_capture(str(path), sim_time=t, ticket_id=tid, by_role=by_role)
+    env = await asyncio.to_thread(run_ticket_write, "ingest_capture", pid, fn, tid)
+    if env.status == Status.error:
+        return respond(env)
+    tk = await asyncio.to_thread(tickets_call, "get", pid, ticket_id=tid)
+    env.timeline = (tk.timeline or []) + (env.timeline or [])
+    return respond(env)
+
+
+class TicketActionBody(BaseModel):
+    by_role: str
+    note: str | None = None
+    capture_id: str | None = None
+    option_id: str | None = None
+
+
+TicketAction = Literal["assign", "ack", "start", "submit_proof", "verify", "reject_proof", "choose_option",
+                       "close_without_proof", "escalate", "reopen", "authorize"]
+
+
+@app.post("/api/projects/{pid}/tickets/{tid}/{action}")
+async def ticket_action(pid: str, tid: str, action: TicketAction, body: TicketActionBody) -> JSONResponse:
+    """A refused action (wrong role, wrong state) is a 200 Envelope with status=error and the reason: nothing changed."""
+    env = await asyncio.to_thread(tickets_call, action, pid, ticket_id=tid, by_role=body.by_role, note=body.note,
+                                  capture_id=body.capture_id, option_id=body.option_id)
+    return respond(env, 404 if env.summary.startswith("Unknown project") else 200)
+
+
+@app.get("/api/projects/{pid}/dependencies")
+async def dependencies(pid: str, tag: str | None = None, activity_id: str | None = None,
+                       days: int = Query(3, ge=1, le=14), role: str | None = None,
+                       as_of: str | None = None) -> JSONResponse:
+    return respond(await asyncio.to_thread(dependencies_call, pid, tag=tag or None, activity_id=activity_id or None,
+                                           lookahead_days=days, frontier_role=role or None, as_of=as_of or None))
+
+
+@app.get("/api/projects/{pid}/inbox")
+async def inbox(pid: str, role: str, unread_only: bool = False, as_of: str | None = None) -> JSONResponse:
+    return respond(await asyncio.to_thread(inbox_call, pid, role, unread_only=unread_only, as_of=as_of or None))
+
+
+class ReadBody(BaseModel):
+    role: str
+    ids: list[str] | None = None
+
+
+@app.post("/api/projects/{pid}/inbox/read")
+async def inbox_read(pid: str, body: ReadBody) -> JSONResponse:
+    return respond(await asyncio.to_thread(inbox_call, pid, body.role, mark_read=body.ids or ["all"]))
+
+
+# ---------------------------------------------------------------- stage kit (STRATA_DEMO=1 only)
+
+
+def _demo_off(pid: str, tool: str) -> JSONResponse | None:
+    if os.environ.get("STRATA_DEMO") == "1":
+        return None
+    return respond(error_envelope(tool, pid, "Not found: demo routes are off (set STRATA_DEMO=1)."), 404)
+
+
+@app.post("/api/projects/{pid}/demo/reset")
+async def demo_reset(pid: str, until: str | None = Query(None, description="ISO 8601; replay up to this sim time")) -> JSONResponse:
+    """Delete the project DB, load the plan and replay to `until`. Replay is forward-only: run stage beats in order."""
+    off = _demo_off(pid, "demo_reset")
+    if off:
+        return off
+    rt = _rt(pid)
+    if isinstance(rt, JSONResponse):
+        return rt
+    try:
+        u = parse_dt(until, rt.tz, "until")
+    except ValueError as exc:
+        return respond(error_envelope("demo_reset", pid, f"ValueError: {exc}"), 422)
+
+    def body(rt_: ProjectRuntime, started: float) -> Envelope:
+        env = rt_.coerce("demo_reset", rt_.reset_engine(u), started)
+        now = rt_.call(lambda svc: getattr(svc, "now", None))
+        env.timeline = [{"now": now.isoformat() if now else None}] + (env.timeline or [])
+        return env
+
+    env = await asyncio.to_thread(_guarded, "demo_reset", pid, body)
+    rt.publish("envelope", {"source": "demo_reset", "tool": env.tool, "status": env.status.value, "summary": env.summary,
+                            "as_of": env.as_of.isoformat(), "request_id": env.request_id, "finding_ids": []})
+    return respond(env)
+
+
+class DemoIngestBody(BaseModel):
+    ticket_id: str | None = None
+    by_role: str | None = None
+    sim_time: str | None = None
+
+
+@app.post("/api/projects/{pid}/demo/ingest/{name}")
+async def demo_ingest(pid: str, name: str, body: DemoIngestBody | None = None) -> JSONResponse:
+    """Ingest a stage capture from captures/demo/manifest.jsonl (optionally as a ticket's proof)."""
+    off = _demo_off(pid, "demo_ingest")
+    if off:
+        return off
+    b = body or DemoIngestBody()
+
+    def fn(svc, rt):
+        return svc.demo_ingest(name, ticket_id=b.ticket_id, by_role=b.by_role, sim_time=parse_dt(b.sim_time, rt.tz, "sim_time"))
+    return respond(await asyncio.to_thread(run_ticket_write, "demo_ingest", pid, fn, b.ticket_id))
+
+
 # ---------------------------------------------------------------- evidence and drawings
 
 
@@ -442,6 +595,8 @@ async def stream(pid: str, request: Request) -> EventSourceResponse | JSONRespon
     - `graph_delta`      {source, as_of, delta: GraphDelta}: nodes/edges added, edges invalidated
     - `envelope`         {source, tool, status, summary, as_of, request_id, finding_ids}: after each mutating call
     - `replay_started` / `replay_progress` {step,total,capture_id,sim_time} / `replay_done`
+    - `ticket`           {source, ticket: Ticket}: after any ticket write (MCP or REST)
+    - `notification`     {source, notification: Notification}: each new in-app message (never sent outside)
     """
     rt = _rt(pid)
     if isinstance(rt, JSONResponse):

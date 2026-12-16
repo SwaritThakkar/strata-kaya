@@ -18,6 +18,7 @@ import asyncio
 import base64
 import concurrent.futures
 import hashlib
+import hmac
 import json
 import logging
 import os
@@ -35,6 +36,7 @@ from zoneinfo import ZoneInfo
 from pydantic import Field, ValidationError
 
 from strata.schema import (
+    ROLES,
     CaptureKind,
     EntityRef,
     Envelope,
@@ -343,6 +345,37 @@ class ProjectRuntime:
             },
         )
 
+    def broadcast_tickets(self, tickets: list[dict], notifications: list[dict], source: str) -> None:
+        """SSE `ticket` (one per changed ticket) and `notification` (one per new in-app message) events."""
+        for tk in tickets:
+            self.publish("ticket", {"source": source, "ticket": tk})
+        for n in notifications:
+            self.publish("notification", {"source": source, "notification": n})
+
+    def reset_engine(self, until: datetime | None) -> Any:
+        """Stage kit: drop the engine and its DB file, then load the plan and replay up to `until` (forward only)."""
+
+        def body() -> Any:
+            old = self.svc
+            db = getattr(getattr(old, "store", None), "db_path", None)
+            if old is not None and callable(getattr(old, "close", None)):
+                old.close()
+            if db and db != ":memory:":
+                for suffix in ("", "-wal", "-shm"):
+                    Path(db + suffix).unlink(missing_ok=True)
+            self.evidence_index.clear()
+            self.finding_index.clear()
+            self._sent_findings.clear()
+            factory, self.backend = _service_factory()
+            self.svc = factory(self.path)
+            self.load_error = None
+            self._index(self.svc.load_planned())
+            env = self.svc.replay(until=until)
+            self._index(env)
+            return env
+
+        return self._executor.submit(body).result()
+
     def shutdown(self) -> None:
         self._executor.shutdown(wait=False, cancel_futures=True)
 
@@ -411,6 +444,73 @@ async def arun_tool(
     tool: str, project_id: str | None, fn: Callable[[Any, ProjectRuntime], Any], *, mutating: bool = False
 ) -> Envelope:
     return await asyncio.to_thread(run_tool, tool, project_id, fn, mutating=mutating)
+
+
+def _notification_ids(svc: Any) -> set[str] | None:
+    store = getattr(svc, "store", None)
+    if store is None:
+        return None
+    try:
+        return {r[0] for r in store.conn.execute("SELECT id FROM notifications")}
+    except Exception:
+        return None
+
+
+def _new_notifications(svc: Any, before: set[str] | None) -> list[dict]:
+    if before is None:
+        return []
+    try:
+        rows = svc.store.conn.execute("SELECT id, json FROM notifications").fetchall()
+    except Exception:
+        return []
+    return [json.loads(r[1]) for r in rows if r[0] not in before]
+
+
+def _ticket_rows(env: Any) -> list[dict]:
+    return [r for r in (getattr(env, "timeline", None) or []) if isinstance(r, dict) and "doer" in r and "state" in r]
+
+
+def run_ticket_write(tool: str, project_id: str | None, fn: Callable[[Any, ProjectRuntime], Any],
+                     ticket_id: str | None = None) -> Envelope:
+    """A write that may change tickets: run it, then stream the changed ticket(s) and the new in-app notifications."""
+    out: dict[str, Any] = {"tickets": [], "notes": []}
+
+    def body(svc: Any, rt: ProjectRuntime) -> Any:
+        before = _notification_ids(svc)
+        env = fn(svc, rt)
+        rows = _ticket_rows(env)
+        if not rows and ticket_id and callable(getattr(svc, "get_ticket", None)):
+            got = svc.get_ticket(ticket_id)
+            rows = _ticket_rows(got)
+        out["tickets"], out["notes"] = rows, _new_notifications(svc, before)
+        return env
+
+    env = run_tool(tool, project_id, body, mutating=True)
+    if env.status != Status.error:
+        try:
+            get_runtime(env.project_id or project_id).broadcast_tickets(out["tickets"], out["notes"], tool)
+        except ProjectNotFound:
+            pass
+    return env
+
+
+def demo_manifest(rt: ProjectRuntime) -> list[dict]:
+    """Stage captures (captures/demo/manifest.jsonl), kept out of the eval manifests."""
+    p = rt.path / "captures" / "demo" / "manifest.jsonl"
+    if not p.is_file():
+        return []
+    return [json.loads(x) for x in p.read_text().splitlines() if x.strip()]
+
+
+def demo_entry_for(rt: ProjectRuntime, path: Path | None = None, sha: str | None = None) -> dict | None:
+    """The demo manifest row whose file is `path`, or whose bytes hash to `sha` (an upload of the same photo)."""
+    for row in demo_manifest(rt):
+        f = (rt.path / row.get("file", "")).resolve()
+        if path is not None and f == path.resolve():
+            return row
+        if sha and f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest() == sha:
+            return row
+    return None
 
 
 # ---------------------------------------------------------------- shared operations
@@ -582,6 +682,7 @@ def projects_envelope(tool: str = "list_projects") -> Envelope:
 # ---------------------------------------------------------------- MCP server
 
 from mcp.server import MCPServer  # noqa: E402
+from mcp.server.mcpserver import Context  # noqa: E402
 from mcp.types import CallToolResult, TextContent, ToolAnnotations  # noqa: E402
 
 INSTRUCTIONS = """\
@@ -607,6 +708,17 @@ Times are ISO 8601; a time without an offset is read in the project's timezone.
 Push model: poll get_changes with the returned cursor to receive new findings as captures stream in.
 Every tool takes an optional project_id (see resource strata://projects); it defaults to the only
 or the 'alpha' project.
+
+Tickets: every finding that needs work, every dependency risk and every wrong-room install is a ticket with a
+doer, an accountable role, a verifier (never the doer), a typed proof and a need-by time.
+Which tool when:
+1. tickets(action="list", role=...) for someone's work ("what's on the superintendent?").
+2. dependencies(tag=...) before booking a crew or a crane: the ordered steps, what blocks them, the risks.
+3. ingest_capture(file, ticket_id=..., by_role=...) to submit a photo as the proof for a ticket.
+4. tickets(action="verify", ticket_id=..., by_role=...) only as a role other than the doer (two-person rule).
+5. inbox(role=...) for a role's in-app messages (holds such as DO NOT CONNECT, released steps).
+6. Never claim anything was "sent". Notifications are in-app only; say "queued in-app for the <role>".
+Strata never releases a gate step (energized, first start): a person signs it off.
 """
 
 mcp = MCPServer(
@@ -635,6 +747,26 @@ EnvelopeResult = Annotated[CallToolResult, Envelope]
 
 
 CHARACTER_LIMIT = int(os.environ.get("STRATA_MCP_TEXT_LIMIT", "25000"))
+
+
+def write_denied(tool: str, project_id: str | None, ctx: Context | None) -> Envelope | None:
+    """Hosted honesty fix: with STRATA_WRITE_TOKEN set, a write over HTTP needs `Authorization: Bearer <token>`.
+    stdio and in-process clients carry no HTTP request and are exempt."""
+    token = os.environ.get("STRATA_WRITE_TOKEN")
+    if not token or ctx is None:
+        return None
+    try:
+        req = ctx.request_context.request
+    except (ValueError, AttributeError):
+        return None
+    headers = getattr(req, "headers", None)
+    if req is None or headers is None:
+        return None
+    got = (headers.get("authorization") or "").strip()
+    if hmac.compare_digest(got.encode(), f"Bearer {token}".encode()):
+        return None
+    return error_envelope(tool, project_id, "write tools need a bearer token: send the header "
+                          "'Authorization: Bearer <STRATA_WRITE_TOKEN>'. Nothing changed; read tools still work.")
 
 
 def to_result(env: Envelope) -> CallToolResult:
@@ -673,7 +805,14 @@ async def ingest_capture(
         Field(description="File bytes, base64. Use when you cannot share a filesystem path (remote HTTP clients). Saved to captures/uploads/."),
     ] = None,
     filename: Annotated[str | None, Field(description="File name for content_base64, with extension (e.g. 'slip.jpg').")] = None,
+    ticket_id: Annotated[
+        str | None,
+        Field(description="A ticket id ('tk_...'): this capture is the proof for that ticket. The ticket moves to "
+                          "proof_submitted and Strata pre-checks the photo (tag, serial, room). A person still verifies."),
+    ] = None,
+    by_role: Annotated[str | None, Field(description="Role submitting the proof (defaults to the ticket's doer), e.g. 'rigging_crew'.")] = None,
     project_id: ProjectId = None,
+    ctx: Context | None = None,
 ) -> EnvelopeResult:
     """Add one photo, nameplate close-up, packing slip, voice note, meeting recording, whiteboard
     photo or PDF from the site, and get back what it changed.
@@ -688,11 +827,22 @@ async def ingest_capture(
     - graph_delta: the observation nodes and edges added, and the planned edges invalidated.
     - evidence: the cited crops, timestamps and CSV rows. actions: draft RFIs, holds, OS&D claims.
     If status is needs_human, ask human_question before acting. For a site-walk video with
-    narration, prefer ingest_site_walk.
+    narration, prefer ingest_site_walk. With ticket_id the capture is recorded as that ticket's proof.
     """
+    denied = write_denied("ingest_capture", project_id, ctx)
+    if denied:
+        return to_result(denied)
+    if by_role is not None and by_role not in ROLES:
+        return to_result(error_envelope("ingest_capture", project_id, f"Unknown role '{by_role}'. Roles: {', '.join(ROLES)}."))
 
     def fn(svc: Any, rt: ProjectRuntime) -> Any:
         path = resolve_input_file(rt, file, content_base64, filename)
+        demo = demo_entry_for(rt, path) if not content_base64 else None
+        if demo is not None and callable(getattr(svc, "demo_ingest", None)):
+            # a stage capture: keep its capture id, kind and door-tag hint so the cached read is used
+            return svc.demo_ingest(demo["name"], ticket_id=ticket_id, by_role=by_role,
+                                   sim_time=parse_dt(sim_time, rt.tz, "sim_time"))
+        extra = {"ticket_id": ticket_id, "by_role": by_role} if ticket_id else {}
         return svc.ingest_capture(
             str(path),
             kind=CaptureKind(kind) if kind else None,
@@ -700,8 +850,11 @@ async def ingest_capture(
             device_id=device_id,
             location_hint=location_hint,
             note=note,
+            **extra,
         )
 
+    if ticket_id:
+        return to_result(await asyncio.to_thread(run_ticket_write, "ingest_capture", project_id, fn, ticket_id))
     return to_result(await arun_tool("ingest_capture", project_id, fn, mutating=True))
 
 
@@ -716,6 +869,7 @@ async def ingest_site_walk(
     content_base64: Annotated[str | None, Field(description="File bytes, base64, when you cannot share a path.")] = None,
     filename: Annotated[str | None, Field(description="File name for content_base64, with extension.")] = None,
     project_id: ProjectId = None,
+    ctx: Context | None = None,
 ) -> EnvelopeResult:
     """Ingest a narrated site walk: a phone video, or an audio recording of a walk or call.
 
@@ -727,6 +881,9 @@ async def ingest_site_walk(
     decision has not reached the drawing, submittal or schedule), graph_delta, evidence with
     frame_ts / t_start / t_end locators, and draft actions. This call can take a while on long files.
     """
+    denied = write_denied("ingest_site_walk", project_id, ctx)
+    if denied:
+        return to_result(denied)
 
     def fn(svc: Any, rt: ProjectRuntime) -> Any:
         path = resolve_input_file(rt, file, content_base64, filename)
@@ -953,6 +1110,7 @@ async def ask_site(
     role: Annotated[str | None, Field(description="Synthetic role id of the person asking, e.g. 'superintendent'.")] = None,
     entity_hint: Annotated[str | None, Field(description="Tag of the unit the person is looking at (e.g. selected in a UI); used as the subject when the question names none.")] = None,
     project_id: ProjectId = None,
+    ctx: Context | None = None,
 ) -> EnvelopeResult:
     """Ask the job site a question in plain language, by text, voice or photo, and keep a conversation.
 
@@ -970,6 +1128,10 @@ async def ask_site(
     Not read-only only because a confirmed telling turn ingests a capture.
     """
     from strata.ask import ask_once, stash_media
+
+    denied = write_denied("ask_site", project_id, ctx)
+    if denied:
+        return to_result(denied)
 
     pid = project_id
     try:
@@ -998,16 +1160,171 @@ async def resolve_finding(
     resolution: Annotated[str, Field(description="What was done, e.g. 'RFI-112 issued; drawing M-401 to be revised'.")],
     by_role: Annotated[str, Field(description="Synthetic role id of the person who resolved it, e.g. 'superintendent'.")],
     project_id: ProjectId = None,
+    ctx: Context | None = None,
 ) -> EnvelopeResult:
     """Mark a finding resolved once a person has dealt with it. Idempotent: resolving twice is
     harmless. Only call this after a human confirmed the resolution. Strata records who
     (role id) and how, and the finding stops driving needs_human. Returns the updated finding.
     """
+    denied = write_denied("resolve_finding", project_id, ctx)
+    if denied:
+        return to_result(denied)
 
     def fn(svc: Any, rt: ProjectRuntime) -> Any:
         return svc.resolve_finding(finding_id, resolution, by_role)
 
     return to_result(await arun_tool("resolve_finding", project_id, fn, mutating=True))
+
+
+# ---------------------------------------------------------------- tickets, dependencies, inbox
+
+TicketActionLit = Literal["list", "get", "assign", "ack", "start", "submit_proof", "verify", "reject_proof",
+                          "choose_option", "close_without_proof", "escalate", "reopen", "authorize"]
+TICKET_READS = ("list", "get")
+RoleArg = Annotated[str | None, Field(description="Synthetic role id: " + ", ".join(ROLES) + ".")]
+
+
+def _role_error(tool: str, project_id: str | None, role: str | None, field: str) -> Envelope | None:
+    if role is not None and role not in ROLES:
+        return error_envelope(tool, project_id, f"Unknown {field} '{role}'. Roles: {', '.join(ROLES)}.")
+    return None
+
+
+def tickets_call(action: str, project_id: str | None, *, ticket_id: str | None = None, role: str | None = None,
+                 state: str | None = "open", source: str | None = None, by_role: str | None = None,
+                 note: str | None = None, capture_id: str | None = None, option_id: str | None = None,
+                 as_of: str | None = None, flat: bool = False) -> Envelope:
+    """Shared by the MCP `tickets` tool and the REST ticket routes. Always returns an Envelope."""
+    tool = "tickets"
+    bad = _role_error(tool, project_id, role, "role") or _role_error(tool, project_id, by_role, "by_role")
+    if bad:
+        return bad
+    if action == "list":
+        return run_tool(tool, project_id, lambda svc, rt: svc.list_tickets(
+            role=role, state=state or "open", source=source, as_of=parse_dt(as_of, rt.tz, "as_of"), flat=flat))
+    if not ticket_id:
+        return error_envelope(tool, project_id, f"tickets(action='{action}') needs ticket_id (a 'tk_...' id from list).")
+    if action == "get":
+        return run_tool(tool, project_id, lambda svc, rt: svc.get_ticket(ticket_id, as_of=parse_dt(as_of, rt.tz, "as_of")))
+    if not by_role:
+        return error_envelope(tool, project_id, f"tickets(action='{action}') needs by_role: who is doing it. Nothing changed.")
+    return run_ticket_write(tool, project_id, lambda svc, rt: svc.ticket_action(
+        ticket_id, action, by_role, note=note, capture_id=capture_id, option_id=option_id,
+        at=parse_dt(as_of, rt.tz, "as_of")), ticket_id)
+
+
+@mcp.tool(title="Tickets: work with a doer, a proof and a verifier", annotations=WRITE)
+async def tickets(
+    action: Annotated[TicketActionLit, Field(description="list | get read; the rest change the ticket: assign (PM), ack / start / submit_proof (doer), verify / reject_proof (verifier, never the doer), choose_option (PM), close_without_proof (PM, needs a note), escalate, reopen, authorize (gate sign-off by the authorized role).")],
+    ticket_id: Annotated[str | None, Field(description="Ticket id ('tk_...') for every action except list.")] = None,
+    role: Annotated[str | None, Field(description="list only: tickets where this role is the doer, accountable, verifier or waiting.")] = None,
+    state: Annotated[str | None, Field(description="list only: 'open' (default), 'all', or one state (draft, assigned, acknowledged, in_progress, proof_submitted, verified, closed, superseded).")] = "open",
+    source: Annotated[str | None, Field(description="list only: finding, change, promise, dependency, conflict or closeout.")] = None,
+    by_role: Annotated[str | None, Field(description="Who is acting (required for every write): " + ", ".join(ROLES) + ".")] = None,
+    note: Annotated[str | None, Field(description="A short note kept on the ticket (required for close_without_proof).")] = None,
+    capture_id: Annotated[str | None, Field(description="submit_proof: the capture that proves the work (or use ingest_capture with ticket_id).")] = None,
+    option_id: Annotated[str | None, Field(description="choose_option: the option id from the ticket's options, e.g. 'move' or 'accept_as_built'.")] = None,
+    as_of: IsoTime = None,
+    project_id: ProjectId = None,
+    ctx: Context | None = None,
+) -> EnvelopeResult:
+    """The work list. A ticket is one piece of work opened by a finding, a dependency risk or a wrong-room
+    install: a doer, an accountable role, a verifier (never the doer: the two-person rule), the proof it needs
+    (for example a photo of the unit in its room showing its serial), a need-by time and the steps it blocks.
+
+    action="list" returns parent tickets (one per root cause, children listed under them), interrupt items
+    first; action="get" returns one. Every other action changes it and is refused, with a reason and nothing
+    changed, when the role may not do it: only the project manager assigns or chooses an option, only the
+    verifier verifies. Returns an Envelope whose `timeline` rows are Tickets (state, need_by, options, drafts,
+    precheck, events). A pre-check never verifies; a person does. Notifications are in-app only.
+    """
+    if action not in TICKET_READS:
+        denied = write_denied("tickets", project_id, ctx)
+        if denied:
+            return to_result(denied)
+    env = await asyncio.to_thread(tickets_call, action, project_id, ticket_id=ticket_id, role=role, state=state,
+                                  source=source, by_role=by_role, note=note, capture_id=capture_id,
+                                  option_id=option_id, as_of=as_of)
+    return to_result(env)
+
+
+def dependencies_call(project_id: str | None, *, tag: str | None = None, activity_id: str | None = None,
+                      lookahead_days: int = 3, frontier_role: str | None = None, as_of: str | None = None) -> Envelope:
+    bad = _role_error("dependencies", project_id, frontier_role, "frontier_role")
+    if bad:
+        return bad
+
+    def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        env = svc.dependencies(tag=tag, activity_id=activity_id, lookahead_days=lookahead_days,
+                               as_of=parse_dt(as_of, rt.tz, "as_of"))
+        if frontier_role and isinstance(env, Envelope) and env.timeline:
+            env.timeline = [r for r in env.timeline if r.get("kind") != "frontier" or r.get("owner") == frontier_role]
+        return env
+
+    return run_tool("dependencies", project_id, fn)
+
+
+@mcp.tool(title="Dependencies: ordered steps, blockers and look-ahead", annotations=READ)
+async def dependencies(
+    tag: Annotated[str | None, Field(description="Equipment tag, e.g. 'UPS-2B' or 'GEN-03': its step chain and the one sentence saying who is blocking whom.")] = None,
+    activity_id: Annotated[str | None, Field(description="Limit risks to one schedule activity id.")] = None,
+    lookahead_days: Annotated[int, Field(ge=1, le=14, description="Calendar days to look ahead for risks (the site works weekends).")] = 3,
+    frontier_role: Annotated[str | None, Field(description="Without tag: only the ready-now steps this role owns.")] = None,
+    as_of: IsoTime = None,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """Before booking a crew or a crane: what has to happen first, in order, and what is blocking it.
+
+    Each item follows a step template (room ready or pad cured, submittal, delivered, set, anchored, L2
+    inspection, connected, tested, energized or first start). Step states come from what the site showed.
+    With tag: `summary` is the blocking sentence and `timeline` starts with a `chain` row (the ordered steps
+    with state, owner, Cx level, hold or witness point) followed by `risk` rows (a dated step whose
+    prerequisite will not be done in time, with options). Without tag: every risk in the look-ahead plus the
+    `frontier` (steps ready to start now). Gate steps (energized, first start) are never released by Strata.
+    """
+    env = await asyncio.to_thread(dependencies_call, project_id, tag=tag, activity_id=activity_id,
+                                  lookahead_days=lookahead_days, frontier_role=frontier_role, as_of=as_of)
+    return to_result(env)
+
+
+def inbox_call(project_id: str | None, role: str, *, unread_only: bool = False, mark_read: list[str] | None = None,
+               as_of: str | None = None) -> Envelope:
+    bad = _role_error("inbox", project_id, role, "role")
+    if bad:
+        return bad
+    if mark_read:
+        ids = None if mark_read == ["all"] else mark_read
+        env = run_tool("inbox", project_id, lambda svc, rt: svc.mark_notifications_read(role, ids), mutating=True)
+        if env.status == Status.error:
+            return env
+    return run_tool("inbox", project_id, lambda svc, rt: svc.notifications(
+        role, as_of=parse_dt(as_of, rt.tz, "as_of"), unread_only=unread_only))
+
+
+@mcp.tool(title="Inbox: a role's in-app messages", annotations=WRITE_IDEMPOTENT)
+async def inbox(
+    role: Annotated[str, Field(description="Whose inbox: " + ", ".join(ROLES) + ".")],
+    unread_only: Annotated[bool, Field(description="Only messages not yet marked read.")] = False,
+    mark_read: Annotated[list[str] | None, Field(description="Notification ids ('nt_...') to mark read first, or ['all'].")] = None,
+    as_of: IsoTime = None,
+    project_id: ProjectId = None,
+    ctx: Context | None = None,
+) -> EnvelopeResult:
+    """A role's in-app messages, newest first: tickets assigned, proofs to check, DO NOT CONNECT holds placed
+    and lifted, steps released ("unblocked: L2 inspection can be booked"), verifications, escalations.
+
+    Strata never sends SMS, email or calls: this inbox is the only channel, so say "queued in-app for the
+    <role>", never "sent". Each row is a Notification (kind, title, body, created_at, read, ticket_id,
+    interrupt). interrupt=true means it should interrupt now; the rest is digest. Pass mark_read to mark
+    messages read (the only write this tool makes); it is idempotent.
+    """
+    if mark_read:
+        denied = write_denied("inbox", project_id, ctx)
+        if denied:
+            return to_result(denied)
+    env = await asyncio.to_thread(inbox_call, project_id, role, unread_only=unread_only, mark_read=mark_read,
+                                  as_of=as_of)
+    return to_result(env)
 
 
 # ---------------------------------------------------------------- MCP resources

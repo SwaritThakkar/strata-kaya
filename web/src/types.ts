@@ -169,6 +169,7 @@ export type DraftActionKind =
   | 'update_record'
   | 'request_resubmittal'
   | 'verify_on_site'
+  | 'move_order'
 
 export interface DraftAction {
   id: string
@@ -293,3 +294,128 @@ export interface TimelineEvent {
   ref?: string
   raw: Record<string, unknown>
 }
+
+// ---------------------------------------------------------------- tickets, dependencies, inbox (strata/schema.py)
+
+export type TicketState = 'draft' | 'assigned' | 'acknowledged' | 'in_progress' | 'proof_submitted' | 'verified' | 'closed' | 'superseded'
+export const TICKET_OPEN: TicketState[] = ['draft', 'assigned', 'acknowledged', 'in_progress', 'proof_submitted']
+
+export interface Party {
+  role: string
+  company?: string | null
+}
+
+export interface ProofSpec {
+  kind: 'photo_serial_room' | 'photo_room' | 'document_report' | 'record_change' | 'pick' | 'signed_permit' | 'confirm'
+  tag?: string | null
+  room_id?: string | null
+  serial?: string | null
+  states?: string[]
+  finding_id?: string | null
+  report_type?: string | null
+  safety?: boolean
+  text: string
+}
+
+export interface Precheck {
+  passed: boolean | null
+  reasons: string[]
+  capture_id?: string | null
+  evidence_ids: string[]
+}
+
+export interface TicketOption {
+  id: string
+  label: string
+  cost_driver?: string | null
+  owner_role?: string | null
+  effect: string
+  proof_kind?: string | null
+}
+
+export interface TicketEvent {
+  status: string
+  by_role?: string | null
+  note?: string | null
+  at: ISODate
+  capture_id?: string | null
+  option_id?: string | null
+}
+
+export interface Ticket {
+  id: string
+  kind: 'fix' | 'prerequisite' | 'promise' | 'pick' | 'records' | 'inspection' | 'gate' | 'proof_request'
+  source: 'finding' | 'change' | 'promise' | 'dependency' | 'conflict' | 'closeout'
+  source_id: string
+  parent_id?: string | null
+  children: string[]
+  title: string
+  body: string
+  subject?: EntityRef | null
+  room_id?: string | null
+  doer: Party
+  accountable: string
+  verifier_role: string
+  proof: ProofSpec
+  precheck?: Precheck | null
+  need_by?: ISODate | null
+  need_by_basis?: string | null
+  state: TicketState
+  escalated: boolean
+  escalation_level?: number
+  blocks: string[]
+  waiting_roles: string[]
+  interrupt: boolean
+  interrupt_reason?: string | null
+  options: TicketOption[]
+  chosen_option?: string | null
+  drafts: DraftAction[]
+  events: TicketEvent[]
+  opened_at: ISODate
+  updated_at: ISODate
+  verified_at?: ISODate | null
+  closed_at?: ISODate | null
+  close_reason?: string | null
+  reopened_count?: number
+  step_id?: string | null
+  severity: Severity
+  evidence_ids: string[]
+  proof_evidence_ids: string[]
+}
+
+export interface StepRow {
+  id: string
+  name: string
+  label: string
+  state: 'done' | 'in_progress' | 'not_started' | 'blocked' | 'contradicted' | 'unknown' | string
+  reason?: string | null
+  start?: string | null
+  end?: string | null
+  owner: string
+  cx?: string | null
+  itp?: 'hold' | 'witness' | 'gate' | null
+}
+
+export interface ChainRow {
+  kind: 'chain'
+  tag: string
+  sentence: string
+  risks: number
+  evidence_ids: string[]
+  steps: StepRow[]
+}
+
+export interface Notification {
+  id: string
+  role: string
+  kind: string
+  title: string
+  body: string
+  created_at: ISODate
+  read: boolean
+  ticket_id?: string | null
+  finding_id?: string | null
+  interrupt: boolean
+  evidence_ids: string[]
+}
+

@@ -153,11 +153,13 @@ export type StreamEvent =
   | 'replay_started'
   | 'replay_progress'
   | 'replay_done'
+  | 'ticket'
+  | 'notification'
 
 /** Subscribe to the SSE stream. Returns an unsubscribe function. */
 export function openStream(pid: string, on: (event: StreamEvent, data: Record<string, unknown>) => void, onError?: () => void): () => void {
   const es = new EventSource(`${API_URL}/api/projects/${pid}/stream`)
-  const names: StreamEvent[] = ['hello', 'finding', 'graph_delta', 'envelope', 'replay_started', 'replay_progress', 'replay_done']
+  const names: StreamEvent[] = ['hello', 'finding', 'graph_delta', 'envelope', 'replay_started', 'replay_progress', 'replay_done', 'ticket', 'notification']
   for (const name of names)
     es.addEventListener(name, (msg) => {
       try {

@@ -25,7 +25,7 @@ The API and MCP services run on a free tier and sleep when idle. The first reque
 | Rule from the brief | Where Strata meets it |
 |---|---|
 | Structured output (JSON) | Every tool, route and answer is one `Envelope` (`strata/schema.py`). MCP tools publish its JSON Schema as `outputSchema`. |
-| Callable by another agent over MCP | `strata/mcp_server.py`: 12 tools and 4 resources, over stdio and streamable HTTP. See [docs/MCP.md](docs/MCP.md) and the live URL above. |
+| Callable by another agent over MCP | `strata/mcp_server.py`: 15 tools and 4 resources, over stdio and streamable HTTP. See [docs/MCP.md](docs/MCP.md) and the live URL above. |
 | Sources for every answer | Each finding carries evidence records: file, sha256, and a locator (pixel box, page, row, audio seconds, video timestamp). An audit in the eval checks that none is missing or broken. Ask answers are checked sentence by sentence against tool results. |
 | Confidence score, hand-off when unsure | Every envelope has a confidence. Below the threshold, or when two readings fit, the status is `needs_human` with a question and a draft message for a named role. Nothing is sent automatically. |
 | Never makes things up | Entities and tags only come from the planned records or from what a capture shows. Ask removes any claim it cannot trace to a tool result. Eval: 0 invented entities, 0 evidence violations, Ask grounding 1.000 on both projects. |
