@@ -494,6 +494,9 @@ class Ticket(BaseModel):
     closed_at: datetime | None = None
     close_reason: str | None = None
     reopened_count: int = 0
+    step_id: str | None = None  # the dependency step this ticket proves (B2)
+    linked_findings: list[str] = Field(default_factory=list)
+    quiet: bool = False  # digest only unless critical (unknown-only risks, bookings, gates)
     severity: Severity = Severity.medium
     evidence_ids: list[str] = Field(default_factory=list)
     proof_evidence_ids: list[str] = Field(default_factory=list)

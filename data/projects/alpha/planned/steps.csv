@@ -1,0 +1,13 @@
+tag,step,planned_date,delivery_id,owner_role,note
+GEN-03,delivered,2027-03-06,DEL-0403,receiving_clerk,"PO-30112 has two deliveries: DEL-0402 (GEN-01/02, 22 Feb) and DEL-0403"
+GEN-03,inspected_L2,2027-03-10,,commissioning_agent,
+GEN-03,connected,2027-03-10,,electrical_foreman,
+GEN-03,tested,2027-03-11,,commissioning_agent,load-bank test
+GEN-03,energized,2027-03-12,,superintendent,
+TX-2,energized,2027-03-09,,superintendent,
+UPS-2B,inspected_L2,2027-03-10,,commissioning_agent,
+UPS-2B,connected,2027-03-11,,electrical_foreman,
+CRAH-101-03,connected,2027-03-10,,mechanical_foreman,pipe + power (drives the cost-to-fix clock)
+CH-4A,delivered,,DEL-0401,receiving_clerk,DEL-0401 was received at WH-BAY-01 (warehouse), not site
+BATT-2A,delivered,2027-03-15,DEL-0413,receiving_clerk,
+BATT-2B,delivered,2027-03-15,DEL-0413,receiving_clerk,

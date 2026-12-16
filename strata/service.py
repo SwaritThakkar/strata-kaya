@@ -25,6 +25,7 @@ from strata.ingest.planned import PlannedLoader
 from strata.ingest.project import capture_path, load_project, read_manifest, rel_to_project
 from strata.resolve.entity import EquipProfile, Mention, resolve
 from strata.resolve.text import alnum
+from strata.deps import DepsMixin
 from strata.tickets import TicketMixin
 from strata.workflow import WorkflowMixin
 from strata.schema import (
@@ -35,7 +36,9 @@ from strata.schema import (
 TAG_LIKE = __import__("re").compile(r"^[A-Za-z]{1,6}[- ]?[0-9OIl]{1,4}[A-Za-z]{0,2}$")
 
 
-class Strata(WorkflowMixin, TicketMixin):
+class Strata(WorkflowMixin, DepsMixin, TicketMixin):
+    _ticket_sources = (DepsMixin._deps_source,)
+
     def __init__(self, project_dir: str | Path, db_path: str | Path | None = None, provider: str = "auto"):
         self.project_dir = Path(project_dir).resolve()
         self.info = load_project(self.project_dir)

@@ -184,5 +184,11 @@ WORK_START = "07:00"  # sim working hours, project tz
 SHIFT_END = "18:00"
 NEED_BY_BUFFER_H = 0
 TICKET_ACTIONS = ("assign", "ack", "start", "submit_proof", "verify", "reject_proof", "close_without_proof",
-                  "choose_option", "escalate", "reopen")
+                  "choose_option", "escalate", "reopen", "authorize")
 AUTO_ASSIGN_KINDS = ("prerequisite", "pick", "inspection", "proof_request")
+
+# ------------------------------------------------------------------ dependencies (B2)
+LOOKAHEAD_DAYS = 3  # calendar days: the site works Sat/Sun
+INSPECTION_LEAD_DAYS = 2  # a hold point's inspection must be booked this many days ahead
+FIX_LEAD_DAYS = {"delivered": 1, "pad_cured": 0, "room_ready": 1, "submittal_ok": 5, "inspected_L2": 2}
+AUTHORIZED_SIGNOFF = {"energized": ["superintendent"], "first_start": ["superintendent"]}

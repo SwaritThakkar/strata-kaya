@@ -640,6 +640,7 @@ class WorkflowMixin:
                             "promise_confirms"):
                     self.store.conn.execute(f"DELETE FROM {tbl}")
                 self.store.conn.execute("DELETE FROM actions WHERE finding_id LIKE 'chg_%'")
+                self.store.set_meta("deps_lookahead_through", "")
             engine.run(self.store, self.now, self.info.timezone)
             self._sync_tickets(self.now)  # tickets come back as fresh drafts (auto-assigned kinds re-assigned)
         return self._env("reset_workflow", t0, summary="Approvals, tickets, loops and notifications cleared.", status=Status.ok,

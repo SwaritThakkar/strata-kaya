@@ -52,14 +52,15 @@ LADDER = ("superintendent", "project_manager")  # level 1, level 2 (the doer is 
 # event status -> state it moves the ticket to (None = no state change)
 EVENT_STATE = {"assigned": "assigned", "acknowledged": "acknowledged", "started": "in_progress",
                "submitted": "proof_submitted", "verified": "verified", "proof_rejected": "in_progress",
-               "closed": "closed", "reopened": "in_progress", "option_chosen": None, "escalated": None}
+               "closed": "closed", "reopened": "in_progress", "option_chosen": None, "escalated": None,
+               "authorized": "verified"}
 ACTION_EVENT = {"assign": "assigned", "ack": "acknowledged", "start": "started", "submit_proof": "submitted",
                 "verify": "verified", "reject_proof": "proof_rejected", "close_without_proof": "closed",
-                "choose_option": "option_chosen", "escalate": "escalated", "reopen": "reopened"}
+                "choose_option": "option_chosen", "escalate": "escalated", "reopen": "reopened", "authorize": "authorized"}
 ACTION_FROM = {"assign": ("draft",), "ack": ("assigned",), "start": ("assigned", "acknowledged"),
                "submit_proof": ("assigned", "acknowledged", "in_progress"), "verify": ("proof_submitted",),
                "reject_proof": ("proof_submitted",), "close_without_proof": TICKET_OPEN, "choose_option": TICKET_OPEN,
-               "escalate": TICKET_OPEN, "reopen": ("verified", "closed")}
+               "escalate": TICKET_OPEN, "reopen": ("verified", "closed"), "authorize": TICKET_OPEN}
 
 
 def _alnum(s: str | None) -> str:
@@ -99,6 +100,14 @@ class TicketMixin:
     def _ticket_need_by(self, tk: Ticket, t: datetime) -> tuple[datetime | None, str | None]:
         """07:00 local on the planned date of the earliest blocked successor step (B2). None = digest only."""
         return None, None
+
+    def _ticket_overlay(self, tk: Ticket, ctx: dict, state: str, write: bool) -> dict:
+        """Derived updates from later blocks (B2: superseded, linked findings, min escalation level)."""
+        return {}
+
+    def _action_guard(self, tk: Ticket, action: str, by_role: str, t: datetime) -> str | None:
+        """An extra refusal reason for an action (B2: gates), or None."""
+        return None
 
     def _ticket_dependents(self, tk: Ticket, t: datetime) -> list[tuple[str, str]]:
         """(owner role, step title) of dependents whose prerequisites are now all verified (B2)."""
@@ -376,7 +385,9 @@ class TicketMixin:
         """The alert-fatigue rule: interrupt only when it matters before the end of the next shift."""
         if tk.severity == Severity.critical:
             return True, "critical"
-        if tk.proof.safety:
+        if tk.quiet:
+            return False, None
+        if tk.proof.safety and tk.kind != "gate":
             return True, "safety hold"
         if tk.need_by is not None and tk.need_by <= self._next_shift_end(t) and (tk.blocks or tk.waiting_roles):
             return True, "needed before the end of the next shift and someone is waiting"
@@ -410,7 +421,7 @@ class TicketMixin:
                 if e.status == "reopened":
                     reopened += 1
                     verified_at = closed_at = reason = None
-            elif e.status == "verified":
+            elif e.status in ("verified", "authorized"):
                 verified_at = e.at
             elif e.status == "closed":
                 closed_at, reason = e.at, e.note or "closed without proof by the project manager"
@@ -458,6 +469,9 @@ class TicketMixin:
                     end = max(ctx["ends"][i] for i in ids)
             if end is not None:
                 state, closed_at, reason = "superseded", end, "The issue no longer shows: records and site agree now."
+        ov = self._ticket_overlay(tk, ctx, state, write)
+        if ov.get("state"):
+            state, closed_at, reason = ov["state"], ov.get("closed_at"), ov.get("close_reason")
         need_by, basis = self._ticket_need_by(tk, t)
         tk = tk.model_copy(update={"need_by": need_by, "need_by_basis": basis})
         # escalation ladder (derived, never stored); promise tickets never climb by themselves
@@ -482,11 +496,12 @@ class TicketMixin:
             if need_by is not None and t > need_by:
                 level = max(level, 1)
         if state in TICKET_OPEN:
-            level = min(level + manual, len(LADDER))
+            level = min(max(level, ov.get("min_level", 0)) + manual, len(LADDER))
         tk = tk.model_copy(update={
             "state": state, "precheck": pc, "events": evs, "updated_at": updated, "verified_at": verified_at,
             "closed_at": closed_at, "close_reason": reason, "reopened_count": reopened, "ack_by": ack_by,
             "escalated": level > 0, "escalation_level": level, "chosen_option": chosen,
+            "linked_findings": ov.get("linked_findings", []),
             "proof_evidence_ids": pc.evidence_ids if pc else []})
         intr, why = self._interrupt(tk, t) if state in TICKET_OPEN else (False, None)
         return tk.model_copy(update={"interrupt": intr, "interrupt_reason": why})
@@ -496,7 +511,7 @@ class TicketMixin:
         """One parent per root cause (the subject): the first open finding ticket, else the first ticket."""
         by: dict[str, list[Ticket]] = {}
         for x in sorted(tickets, key=lambda x: (x.opened_at, x.id)):
-            if x.subject:
+            if x.subject and x.source in ("finding", "conflict"):
                 by.setdefault(x.subject.id, []).append(x)
         upd: dict[str, dict] = {}
         for group in by.values():
@@ -608,6 +623,9 @@ class TicketMixin:
             if tk.state not in ACTION_FROM[action]:
                 return self._error(tool, t0, f"Can't {action.replace('_', ' ')}: the ticket is "
                                    f"{tk.state.replace('_', ' ')}. Nothing changed.")
+            guard = self._action_guard(tk, action, by_role, t)
+            if guard:
+                return self._error(tool, t0, guard)
             if action == "verify" and tk.precheck is not None and tk.precheck.passed is False:
                 return self._error(tool, t0, "The proof does not match: " + " ".join(tk.precheck.reasons)
                                    + " Reject it or ask for a new photo.")

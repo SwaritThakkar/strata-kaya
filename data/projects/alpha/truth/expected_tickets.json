@@ -1,33 +1,272 @@
 {
-  "_doc": "Story eval for the ticket engine. Written from truth/scenarios.md before the code. Never edit an entry to make a check pass; fix the engine or mark it xfail with the reason. Entry: {id, as_of, setup, call, args, match, expect, forbid, why}.",
-  "engine": [
-    {"id": "E1", "as_of": "2027-03-08T23:59", "setup": [], "call": "list_tickets", "args": {"role": "superintendent", "flat": true},
-     "match": {"subject.tag": "CRAH-101-03", "kind": "fix"},
-     "expect": {"source": "finding", "severity": "critical", "proof.kind": "photo_serial_room", "doer.role": "rigging_crew",
-                "accountable": "superintendent", "verifier_role": "superintendent", "proof.serial": "2412-CW-60409", "proof.room_id": "L1-DH-101"},
-     "forbid": {"state": "verified"},
-     "why": "scenarios.md:79 cap_029 nameplate CRAH-101-03 in Data Hall 102, specified for hall 101 -> WRONG_LOCATION"},
-    {"id": "E5a", "as_of": "2027-03-05T12:00", "setup": [{"action": "assign", "by_role": "project_manager", "at": "2027-03-04T07:35", "match": {"subject.tag": "UPS-2B", "source": "finding"}}],
-     "call": "list_tickets", "args": {"state": "all", "flat": true}, "match": {"subject.tag": "UPS-2B", "source": "finding"},
-     "expect": {"state": "assigned"}, "forbid": {"state": "proof_submitted"},
-     "why": "scenarios.md:53 cap_014 UPS-2B crate still in warehouse bay 03 -> STALE_RECORD; nothing proves it fixed on 5 Mar"},
-    {"id": "E5b", "as_of": "2027-03-10T18:00", "setup": [{"action": "assign", "by_role": "project_manager", "at": "2027-03-04T07:35", "match": {"subject.tag": "UPS-2B", "source": "finding"}}],
-     "call": "list_tickets", "args": {"state": "all", "flat": true}, "match": {"subject.tag": "UPS-2B", "source": "finding"},
-     "expect": {"state": "proof_submitted", "precheck.passed": true, "precheck.capture_id": "cap_034", "verified_at": null},
-     "forbid": {"state": "verified"},
-     "why": "scenarios.md:93 cap_034 UPS-2B nameplate in UPS Room B -> VERIFIED_MATCH; a pre-check, a person still accepts"},
-    {"id": "E6", "as_of": "2027-03-04T11:36", "setup": [{"action": "assign", "by_role": "project_manager", "at": "2027-03-04T07:35", "match": {"subject.tag": "UPS-2B", "source": "finding"}}],
-     "call": "list_tickets", "args": {"state": "all", "flat": true}, "match": {"subject.tag": "UPS-2B", "source": "finding"},
-     "expect": {"escalated": true, "escalation_level": 1}, "forbid": {},
-     "why": "ack window 4 working hours from 07:35; no ack by 11:35 -> superintendent"},
-    {"id": "E7", "as_of": "2027-03-05T18:00", "setup": [], "call": "list_tickets", "args": {"state": "all"},
-     "match": {"subject.tag": "CRAH-102-02", "source": "finding"},
-     "expect": {"kind": "fix", "parent_id": null, "children.len": 1}, "forbid": {},
-     "why": "scenarios.md:41 cap_006 DAMAGED_ON_ARRIVAL CRAH-102-02 is the root cause; scenarios.md:62 cap_018 CONFLICTING_DECISIONS is its child"},
-    {"id": "E9", "as_of": "2027-03-04T23:59", "setup": [], "call": "list_tickets", "args": {"state": "all", "flat": true},
-     "match": {"subject.tag": "UPS-2B", "source": "finding"},
-     "expect": {"interrupt": false, "need_by": null}, "forbid": {},
-     "why": "no blocked successor known in B1 -> need_by None -> digest only, never an interrupt (medium severity)"}
-  ],
-  "deps": [], "wrong_room": [], "court": [], "brief": [], "promises": []
+ "_doc": "Story eval for the ticket engine. Written from truth/scenarios.md before the code. Never edit an entry to make a check pass; fix the engine or mark it xfail with the reason. Entry: {id, as_of, setup, call, args, match, expect, forbid, why}.",
+ "engine": [
+  {
+   "id": "E1",
+   "as_of": "2027-03-08T23:59",
+   "setup": [],
+   "call": "list_tickets",
+   "args": {
+    "role": "superintendent",
+    "flat": true
+   },
+   "match": {
+    "subject.tag": "CRAH-101-03",
+    "kind": "fix"
+   },
+   "expect": {
+    "source": "finding",
+    "severity": "critical",
+    "proof.kind": "photo_serial_room",
+    "doer.role": "rigging_crew",
+    "accountable": "superintendent",
+    "verifier_role": "superintendent",
+    "proof.serial": "2412-CW-60409",
+    "proof.room_id": "L1-DH-101"
+   },
+   "forbid": {
+    "state": "verified"
+   },
+   "why": "scenarios.md:79 cap_029 nameplate CRAH-101-03 in Data Hall 102, specified for hall 101 -> WRONG_LOCATION"
+  },
+  {
+   "id": "E5a",
+   "as_of": "2027-03-05T12:00",
+   "setup": [
+    {
+     "action": "assign",
+     "by_role": "project_manager",
+     "at": "2027-03-04T07:35",
+     "match": {
+      "subject.tag": "UPS-2B",
+      "source": "finding"
+     }
+    }
+   ],
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "subject.tag": "UPS-2B",
+    "source": "finding"
+   },
+   "expect": {
+    "state": "assigned"
+   },
+   "forbid": {
+    "state": "proof_submitted"
+   },
+   "why": "scenarios.md:53 cap_014 UPS-2B crate still in warehouse bay 03 -> STALE_RECORD; nothing proves it fixed on 5 Mar"
+  },
+  {
+   "id": "E5b",
+   "as_of": "2027-03-10T18:00",
+   "setup": [
+    {
+     "action": "assign",
+     "by_role": "project_manager",
+     "at": "2027-03-04T07:35",
+     "match": {
+      "subject.tag": "UPS-2B",
+      "source": "finding"
+     }
+    }
+   ],
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "subject.tag": "UPS-2B",
+    "source": "finding"
+   },
+   "expect": {
+    "state": "proof_submitted",
+    "precheck.passed": true,
+    "precheck.capture_id": "cap_034",
+    "verified_at": null
+   },
+   "forbid": {
+    "state": "verified"
+   },
+   "why": "scenarios.md:93 cap_034 UPS-2B nameplate in UPS Room B -> VERIFIED_MATCH; a pre-check, a person still accepts"
+  },
+  {
+   "id": "E6",
+   "as_of": "2027-03-04T11:36",
+   "setup": [
+    {
+     "action": "assign",
+     "by_role": "project_manager",
+     "at": "2027-03-04T07:35",
+     "match": {
+      "subject.tag": "UPS-2B",
+      "source": "finding"
+     }
+    }
+   ],
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "subject.tag": "UPS-2B",
+    "source": "finding"
+   },
+   "expect": {
+    "escalated": true,
+    "escalation_level": 1
+   },
+   "forbid": {},
+   "why": "ack window 4 working hours from 07:35; no ack by 11:35 -> superintendent"
+  },
+  {
+   "id": "E7",
+   "as_of": "2027-03-05T18:00",
+   "setup": [],
+   "call": "list_tickets",
+   "args": {
+    "state": "all"
+   },
+   "match": {
+    "subject.tag": "CRAH-102-02",
+    "source": "finding"
+   },
+   "expect": {
+    "kind": "fix",
+    "parent_id": null,
+    "children.len": 1
+   },
+   "forbid": {},
+   "why": "scenarios.md:41 cap_006 DAMAGED_ON_ARRIVAL CRAH-102-02 is the root cause; scenarios.md:62 cap_018 CONFLICTING_DECISIONS is its child"
+  },
+  {
+   "id": "E9",
+   "as_of": "2027-03-04T23:59",
+   "setup": [],
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "subject.tag": "UPS-2B",
+    "source": "finding"
+   },
+   "expect": {
+    "interrupt": false,
+    "need_by": null
+   },
+   "forbid": {},
+   "why": "no blocked successor known in B1 -> need_by None -> digest only, never an interrupt (medium severity)"
+  }
+ ],
+ "deps": [
+  {
+   "id": "D4",
+   "as_of": "2027-03-04T18:00",
+   "setup": [],
+   "call": "dependencies",
+   "args": {
+    "tag": "GEN-03"
+   },
+   "match": {
+    "kind": "risk",
+    "step": "st:GEN-03:delivered",
+    "blocking": "st:A-1010"
+   },
+   "expect": {
+    "owner": "superintendent",
+    "slack": -2,
+    "days_ahead": 2,
+    "options.len": 3
+   },
+   "forbid": {},
+   "why": "GEN-03 delivery Sat 6 Mar (DEL-0403) lands before pad 3 cures (A-1010 finishes Mon 8 Mar)"
+  },
+  {
+   "id": "D5",
+   "as_of": "2027-03-05T18:00",
+   "setup": [],
+   "call": "dependencies",
+   "args": {
+    "tag": "UPS-2B"
+   },
+   "match": {
+    "kind": "risk",
+    "step": "st:UPS-2B:set",
+    "blocking": "st:UPS-2B:delivered"
+   },
+   "expect": {
+    "owner": "receiving_clerk"
+   },
+   "forbid": {},
+   "why": "scenarios.md:53 UPS-2B crate still in WH-BAY-03 although DEL-0412 says received; set A-1620 is Mon 8 Mar"
+  },
+  {
+   "id": "D5x",
+   "as_of": "2027-03-05T18:00",
+   "setup": [],
+   "call": "dependencies",
+   "args": {
+    "tag": "PDU-2A"
+   },
+   "match": {
+    "kind": "chain"
+   },
+   "expect": {
+    "risks": 0
+   },
+   "forbid": {},
+   "why": "DEL-0410 is due 8 Mar, the same day as A-1520: a same-day delivery is normal, no risk"
+  },
+  {
+   "id": "D7",
+   "as_of": "2027-03-05T18:00",
+   "setup": [],
+   "call": "dependencies",
+   "args": {
+    "tag": "UPS-2B"
+   },
+   "match": {
+    "kind": "chain"
+   },
+   "expect": {
+    "sentence": "UPS-2B set (A-1620, Mon 8 Mar, rigging crew) ← UPS-2B on site (receiving clerk): DEL-0412 says received 26 Feb, but the 4 Mar photo shows it in Warehouse Bay 03."
+   },
+   "forbid": {},
+   "why": "the who's-blocking-whom sentence cites the record and the photo"
+  },
+  {
+   "id": "D12",
+   "as_of": "2027-03-08T18:00",
+   "setup": [],
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true,
+    "source": "dependency"
+   },
+   "match": {
+    "kind": "gate",
+    "step_id": "st:TX-2:energized"
+   },
+   "expect": {
+    "proof.kind": "signed_permit",
+    "proof.safety": true
+   },
+   "forbid": {
+    "state": "verified"
+   },
+   "why": "scenarios: TX-2 nameplate 2500 kVA vs 3000 kVA (cap_024); Strata never energizes"
+  }
+ ],
+ "wrong_room": [],
+ "court": [],
+ "brief": [],
+ "promises": []
 }

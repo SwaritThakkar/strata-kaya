@@ -61,3 +61,5 @@ Downloaded through the Commons API (`scripts/data/fetch_photos.py`) with a descr
 - **Voice notes and the meeting** use macOS `say` with several built-in voices (one per synthetic role), converted with ffmpeg to 16 kHz mono WAV. The meeting is stitched per turn with natural pauses, fillers, nicknames and a reversal. Transcripts with timings are in `truth/` only.
 - **The site-walk video** is a set of Ken-Burns pans over capture-style frames built from the real photos, stitched with ffmpeg, with `say` narration aligned per segment. Segment timings go to `truth/video_segments_<capture>.json`, never into `captures/`.
 - **Drawings** (`planned/drawings/*.svg`, plus PDF exports through rsvg-convert) are generated floor plans: column grid, room polygons (`id` = svg_element_id, `data-room`), doors, equipment symbols (`data-tag`), north arrow and title block.
+
+- planned/steps.csv: added 16 Dec 2026 for ordered dependencies; dates written from scenarios.md; not read by the findings engine.
