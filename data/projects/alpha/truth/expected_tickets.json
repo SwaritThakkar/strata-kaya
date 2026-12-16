@@ -349,7 +349,102 @@
    "why": "accept as built: the records (equipment list, drawing A-101, schedule) must follow the site; the engineer confirms"
   }
  ],
- "court": [],
+ "court": [
+  {
+   "id": "K1",
+   "as_of": "2027-03-05T08:00",
+   "setup": [],
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "kind": "pick",
+    "subject.tag": "CRAH-102-02"
+   },
+   "expect": {
+    "source": "conflict",
+    "doer.role": "project_manager",
+    "accountable": "project_manager",
+    "source_ids.len": 3,
+    "options.0.id": "A",
+    "options.1.id": "B",
+    "options.2.id": "need_engineer",
+    "options.0.source.decision_ids.0": "dec:cap_016#d3",
+    "options.0.source.capture_id": "cap_016",
+    "options.1.source.capture_id": "cap_018",
+    "options.0.impact.schedule": "A-1510"
+   },
+   "forbid": {
+    "state": "verified"
+   },
+   "why": "scenarios.md:58,62 D4 (meeting, RMA) vs D5 (voice note, keep it): three CONFLICTING_DECISIONS findings, one pick for the project manager (authority for a cancel)"
+  },
+  {
+   "id": "K6",
+   "as_of": "2027-03-05T09:00",
+   "setup": [
+    {
+     "action": "choose_option",
+     "by_role": "project_manager",
+     "at": "2027-03-05T09:00",
+     "option_id": "A",
+     "match": {
+      "kind": "pick",
+      "subject.tag": "CRAH-102-02"
+     }
+    }
+   ],
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "kind": "pick",
+    "subject.tag": "CRAH-102-02"
+   },
+   "expect": {
+    "state": "verified",
+    "chosen_option": "A"
+   },
+   "forbid": {},
+   "why": "a pick is a decision, not work: the record is the proof, verified on the pick by the authorised role"
+  },
+  {
+   "id": "K8",
+   "as_of": "2027-03-05T09:00",
+   "setup": [
+    {
+     "action": "choose_option",
+     "by_role": "project_manager",
+     "at": "2027-03-05T09:00",
+     "option_id": "need_engineer",
+     "match": {
+      "kind": "pick",
+      "subject.tag": "CRAH-102-02"
+     }
+    }
+   ],
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "kind": "records",
+    "source": "conflict"
+   },
+   "expect": {
+    "doer.role": "project_engineer",
+    "state": "assigned",
+    "need_by_basis": "A-1510 planned finish Tue 9 Mar"
+   },
+   "forbid": {},
+   "why": "Need the engineer: an RFI for the project engineer, needed before A-1510's planned finish; the pick stays open"
+  }
+ ],
  "brief": [],
  "promises": []
 }

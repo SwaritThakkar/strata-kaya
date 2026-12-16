@@ -1,0 +1,8 @@
+{
+ "cancel": "project_manager",
+ "move": "project_manager",
+ "restore": "project_manager",
+ "hold": "superintendent",
+ "sequence": "superintendent",
+ "default": "project_manager"
+}

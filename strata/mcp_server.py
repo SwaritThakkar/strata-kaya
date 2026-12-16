@@ -717,7 +717,11 @@ Which tool when:
 3. ingest_capture(file, ticket_id=..., by_role=...) to submit a photo as the proof for a ticket.
 4. tickets(action="verify", ticket_id=..., by_role=...) only as a role other than the doer (two-person rule).
 5. inbox(role=...) for a role's in-app messages (holds such as DO NOT CONNECT, released steps).
-6. Never claim anything was "sent". Notifications are in-app only; say "queued in-app for the <role>".
+6. changes(action="list") for what waits on the project manager: changes heard on site to approve or reject, and
+   conflicting decisions to pick between. Put human_question to that person; never approve or pick on your own.
+   changes(action="pick", finding_id=..., keep="A"|"B"|<decision id>|"need_engineer", by_role=...) records their
+   pick: the other decision stays on record as superseded history and the listed roles get the final answer in-app.
+7. Never claim anything was "sent". Notifications are in-app only; say "queued in-app for the <role>".
 Strata never releases a gate step (energized, first start): a person signs it off.
 """
 
@@ -1245,6 +1249,89 @@ async def tickets(
     env = await asyncio.to_thread(tickets_call, action, project_id, ticket_id=ticket_id, role=role, state=state,
                                   source=source, by_role=by_role, note=note, capture_id=capture_id,
                                   option_id=option_id, as_of=as_of)
+    return to_result(env)
+
+
+ChangesActionLit = Literal["list", "approve", "reject", "pick"]
+
+
+def changes_call(action: str, project_id: str | None, *, change_id: str | None = None, finding_id: str | None = None,
+                 keep: str | None = None, by_role: str | None = None, note: str | None = None,
+                 as_of: str | None = None, include_answered: bool = False) -> Envelope:
+    """Shared by the MCP `changes` tool and the REST changes / conflicts routes. Always returns an Envelope."""
+    tool = "changes"
+    bad = _role_error(tool, project_id, by_role, "by_role")
+    if bad:
+        return bad
+    if action == "list":
+        def fn(svc: Any, rt: ProjectRuntime) -> Any:
+            t = parse_dt(as_of, rt.tz, "as_of")
+            env = svc.pending_changes(as_of=t, include_answered=include_answered)
+            picks = svc.open_picks(t or svc.now) if callable(getattr(svc, "open_picks", None)) else []
+            if not picks or env.status == Status.error:
+                return env
+            tags = ", ".join(sorted({(p.proof.tag or "?") for p in picks}))
+            first = picks[0]
+            q = (f"Which decision stands for {first.proof.tag}: "
+                 + " or ".join(f"({o.id}) {o.label}" for o in first.options if o.source) + "?")
+            env.timeline = [p.model_dump(mode="json") for p in picks] + list(env.timeline or [])
+            env.summary = (f"{len(picks)} conflicting decision(s) to pick between ({tags}); " + env.summary[:1].lower()
+                           + env.summary[1:])
+            env.status, env.needs_human = Status.needs_human, True
+            env.human_question = q
+            return env
+        return run_tool(tool, project_id, fn)
+    if not by_role:
+        return error_envelope(tool, project_id, f"changes(action='{action}') needs by_role: who is deciding. Nothing changed.")
+    if action in ("approve", "reject"):
+        if not change_id:
+            return error_envelope(tool, project_id, f"changes(action='{action}') needs change_id (a 'chg_...' id from "
+                                  "list). Nothing changed.")
+        verb = "approve_change" if action == "approve" else "reject_change"
+        return run_ticket_write(tool, project_id, lambda svc, rt: getattr(svc, verb)(
+            change_id, by_role, note=note, at=parse_dt(as_of, rt.tz, "as_of")))
+    if action == "pick":
+        if not finding_id or not keep:
+            return error_envelope(tool, project_id, "changes(action='pick') needs finding_id (a CONFLICTING_DECISIONS "
+                                  "'fd_...' id, or the pick ticket id) and keep ('A', 'B', a decision id or "
+                                  "'need_engineer'). Nothing changed.")
+        return run_ticket_write(tool, project_id, lambda svc, rt: svc.pick_decision(
+            finding_id, keep, by_role, note=note, at=parse_dt(as_of, rt.tz, "as_of")))
+    return error_envelope(tool, project_id, f"Unknown action '{action}'. Use list, approve, reject or pick.")
+
+
+@mcp.tool(title="Changes: approve, reject, or pick between conflicting decisions", annotations=WRITE)
+async def changes(
+    action: Annotated[ChangesActionLit, Field(description="list reads; approve / reject answer one change heard on site (project manager); pick keeps one of two conflicting decisions (the role with authority, usually the project manager).")],
+    change_id: Annotated[str | None, Field(description="approve / reject: the change id ('chg_...') from list.")] = None,
+    finding_id: Annotated[str | None, Field(description="pick: a CONFLICTING_DECISIONS finding id ('fd_...') or the pick ticket id ('tk_...').")] = None,
+    keep: Annotated[str | None, Field(description="pick: 'A' (the earlier decision), 'B' (the later one), a decision id from either side, or 'need_engineer' (an RFI; the pick stays open).")] = None,
+    by_role: Annotated[str | None, Field(description="Who is deciding (required for every write): " + ", ".join(ROLES) + ".")] = None,
+    note: Annotated[str | None, Field(description="A short note kept with the answer.")] = None,
+    as_of: IsoTime = None,
+    include_answered: Annotated[bool, Field(description="list only: also return answered and overtaken changes.")] = False,
+    project_id: ProjectId = None,
+    ctx: Context | None = None,
+) -> EnvelopeResult:
+    """What waits on the project manager, and their answer. A change is a decision heard on site (a meeting, a
+    voice note, a whiteboard) that would change the records: move, cancel, hold or restore an item. A pick is
+    two decisions about the same item that disagree, where the later one never said it replaces the earlier.
+
+    action="list" returns pick tickets first (kind "pick": options A and B each carry the quote, when it was said,
+    the source kind, the audio seconds of the clip and an impact preview: records it changes, tickets it
+    supersedes, roles told, work already done), then ChangeRequests. needs_human is true while anything waits:
+    put human_question to the person, never answer it yourself. approve / reject record the project manager's
+    answer to one change. pick records the authorised role's choice: the losing decision stays on record as
+    superseded history, its conflict findings resolve, and every role that heard either decision gets the final
+    answer in-app. A wrong role is refused with nothing changed. Strata never sends SMS or email.
+    """
+    if action != "list":
+        denied = write_denied("changes", project_id, ctx)
+        if denied:
+            return to_result(denied)
+    env = await asyncio.to_thread(changes_call, action, project_id, change_id=change_id, finding_id=finding_id,
+                                  keep=keep, by_role=by_role, note=note, as_of=as_of,
+                                  include_answered=include_answered)
     return to_result(env)
 
 

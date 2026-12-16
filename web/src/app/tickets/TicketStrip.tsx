@@ -3,7 +3,7 @@ import { CaretRight } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { cx } from '../../design/primitives'
 import type { Ticket } from '../../types'
-import { needByLine, useWork } from './work'
+import { needByLine, pickedSide, useWork } from './work'
 
 const SHOW = 3
 
@@ -51,7 +51,8 @@ function Group({ title, rows: tickets, onOpen }: { title: string; rows: Ticket[]
 function Row({ t, onOpen }: { t: Ticket; onOpen?: (t: Ticket) => void }) {
   const selected = useWork((s) => s.selected === t.id)
   const tz = useWork((s) => s.tz)
-  const nb = needByLine(t, tz)
+  const decided = !!pickedSide(t)
+  const nb = decided ? null : needByLine(t, tz)
   return (
     <li>
       <button
@@ -65,7 +66,8 @@ function Row({ t, onOpen }: { t: Ticket; onOpen?: (t: Ticket) => void }) {
       >
         <span className="line-clamp-2 text-md text-ink">{t.title}</span>
         <span className="mt-1 flex items-center gap-2 text-xs">
-          {t.severity === 'critical' && <span className="text-conflict">Critical</span>}
+          {decided && <span className="text-positive">Decided</span>}
+          {t.severity === 'critical' && !decided && <span className="text-conflict">Critical</span>}
           {t.escalated && t.severity !== 'critical' && <span className="text-ink-2">Overdue</span>}
           {nb && <span className="truncate text-ink-3">{nb.replace(/ because .*/, '')}</span>}
           {t.children.length > 0 && <span className="ml-auto shrink-0 font-mono tnum text-ink-3">+{t.children.length} linked</span>}

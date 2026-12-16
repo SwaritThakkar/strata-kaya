@@ -63,3 +63,4 @@ Downloaded through the Commons API (`scripts/data/fetch_photos.py`) with a descr
 - **Drawings** (`planned/drawings/*.svg`, plus PDF exports through rsvg-convert) are generated floor plans: column grid, room polygons (`id` = svg_element_id, `data-room`), doors, equipment symbols (`data-tag`), north arrow and title block.
 
 - planned/steps.csv: added 16 Dec 2026 for ordered dependencies; dates written from scenarios.md; not read by the findings engine.
+- planned/authority.json: added 16 Dec 2026 for contradicting decisions; who may pick between two decisions, by the earlier decision's action; read only by the ticket engine.

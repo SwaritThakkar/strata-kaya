@@ -527,6 +527,13 @@ class Strata(WorkflowMixin, DepsMixin, TicketMixin):
                          "superseded_edges": p.get("superseded_edges") or [], "conflicts_with": p.get("conflicts_with") or [],
                          "status": "superseded" if superseded_by else "conflicting" if p.get("conflicts_with") else "active",
                          "superseded_by": superseded_by, "confidence": p.get("confidence")})
+        picks = self._pick_outcomes(until_t) if rows else {}
+        for r in rows:  # a pick between conflicting decisions: the loser is superseded history, the winner stands
+            o = picks.get(r["decision_id"])
+            if o and not o["won"]:
+                r.update(status="superseded", superseded_by=f"pick:{o['ticket_id']}")
+            elif o and r["status"] == "conflicting":
+                r["status"] = "active"
         findings = [f for f in stored.values()
                     if f.code in (FindingCode.decision_not_in_system, FindingCode.conflicting_decisions)
                     and set(f.node_ids) & dec_ids and f.detected_at <= until_t]

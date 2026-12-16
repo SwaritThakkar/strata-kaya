@@ -449,6 +449,31 @@ class Precheck(BaseModel):
     evidence_ids: list[str] = Field(default_factory=list)
 
 
+class DecisionSource(BaseModel):
+    """One side of a decision conflict (B6): what was said, when, and where to hear it."""
+
+    decision_ids: list[str]
+    quotes: list[str]
+    said_at: datetime
+    capture_id: str | None = None
+    source_kind: str | None = None  # meeting, voice, video, whiteboard ...
+    speaker_role: str | None = None  # None: the recording does not say who spoke
+    evidence_id: str | None = None  # the cited clip (the first decision's evidence)
+    t_start: float | None = None  # audio seconds, when the evidence is audio or video
+    t_end: float | None = None
+    summary: str = ""  # "Send it back on RMA, do not set it"
+
+
+class OptionImpact(BaseModel):
+    """What picking an option changes, derived from the graph (B6 impact preview)."""
+
+    records: list[RecordChange] = Field(default_factory=list)  # the winner's record changes
+    supersedes: list[str] = Field(default_factory=list)  # ticket ids that cite the losing decision
+    told: list[str] = Field(default_factory=list)  # roles that get the final answer in-app
+    schedule: str | None = None  # the affected schedule activity
+    work_done: str = ""  # site work on the subject since the decision was said
+
+
 class TicketOption(BaseModel):
     id: str
     label: str
@@ -456,6 +481,8 @@ class TicketOption(BaseModel):
     owner_role: str | None = None
     effect: str = ""
     proof_kind: str | None = None  # what proves this option was carried out
+    source: DecisionSource | None = None  # pick tickets: the decision this option keeps
+    impact: OptionImpact | None = None
 
 
 class Ticket(BaseModel):
@@ -463,6 +490,7 @@ class Ticket(BaseModel):
     kind: Literal["fix", "prerequisite", "promise", "pick", "records", "inspection", "gate", "proof_request"]
     source: Literal["finding", "change", "promise", "dependency", "conflict", "closeout"]
     source_id: str
+    source_ids: list[str] = Field(default_factory=list)  # every finding behind it (a pick groups several)
     parent_id: str | None = None
     children: list[str] = Field(default_factory=list)
     title: str

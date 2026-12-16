@@ -24,8 +24,8 @@ from strata.diff import engine, rules
 from strata.diff.context import DiffContext, change_id
 from strata.graph.util import from_iso, iso, short_hash
 from strata.schema import (
-    ROLES, BriefLine, ChangeRequest, DraftAction, EdgeType, Envelope, Finding, FindingCode, Layer, Loop, LoopEvent,
-    Node, NodeType, Notification, RecordChange, Severity, Status,
+    ROLES, TICKET_OPEN, BriefLine, ChangeRequest, DraftAction, EdgeType, Envelope, Finding, FindingCode, Layer, Loop,
+    LoopEvent, Node, NodeType, Notification, Party, ProofSpec, RecordChange, Severity, Status, Ticket,
 )
 
 SEV_RANK = {"critical": 0, "high": 1, "medium": 2, "info": 3}
@@ -326,6 +326,131 @@ class WorkflowMixin:
         return [DraftAction(id="da_" + short_hash(c.id, verdict, k, ti, ro, n=12), kind=k, title=ti, to_role=ro, body=b)
                 for k, ti, ro, b in out]
 
+    # ================================================================ contradicting decisions (B6)
+    def _court_for(self, ref: str, t: datetime) -> Ticket | None:
+        """The pick ticket for a conflict finding id ('fd_...') or the ticket id itself ('tk_...')."""
+        ref = (ref or "").strip()
+        for x in self._tickets(t):
+            if x.kind == "pick" and x.source == "conflict" and (x.id == ref or ref in x.source_ids):
+                return x
+        return None
+
+    @staticmethod
+    def _pick_option(tk: Ticket, keep: str) -> str | None:
+        k = (keep or "").strip()
+        for o in tk.options:
+            if k == o.id or k.lower() == o.id.lower() or (o.source and k in o.source.decision_ids):
+                return o.id
+        return None
+
+    def pick_decision(self, finding_id: str, keep: str, by_role: str, note: str | None = None,
+                      at: datetime | str | None = None) -> Envelope:
+        """The authorised role keeps one of two conflicting decisions (or asks the engineer). The loser stays on
+        record as superseded history; everyone who heard either decision gets the final answer in-app."""
+        from strata.tickets import NEED_ENGINEER, PICKS, _day as day_of, _who as who
+        t0 = self._start()
+        tool = "pick_decision"
+        if by_role not in ROLES:
+            return self._error(tool, t0, f"Unknown role '{by_role}'. Roles: {', '.join(ROLES)}.")
+        with self._lock:
+            now = self.now
+            tk = self._court_for(finding_id, now)
+            if tk is None:
+                return self._error(tool, t0, f"No conflicting decisions to pick for '{finding_id}'. Pass a "
+                                   "CONFLICTING_DECISIONS finding id or its pick ticket id.", Status.no_match)
+            t = max(min(self._t(at) or now, now), tk.opened_at)
+            role = tk.accountable
+            if by_role != role:
+                return self._error(tool, t0, f"Only the {who(role)} can pick between these decisions (authority "
+                                   f"for this kind of change). Nothing changed.")
+            oid = self._pick_option(tk, keep)
+            if oid is None:
+                ids = ", ".join(o.id for o in tk.options)
+                return self._error(tool, t0, f"keep must be one of {ids}, or a decision id from either side. "
+                                   "Nothing changed.")
+            prev = tk.chosen_option
+            if prev in PICKS or prev == oid:
+                if prev == oid:
+                    return self._pick_env(tool, t0, tk, already=True)
+                return self._error(tool, t0, f"Already picked: option {prev} by the {who(role)}. A different "
+                                   "pick needs the pick reopened first. Nothing changed.")
+            tz = self._tz()
+            if oid == NEED_ENGINEER:
+                with self.store:
+                    self._ticket_event(tk.id, "option_chosen", by_role, note, t, option_id=oid)
+                    self._engineer_rfi(tk, t)
+            else:
+                win = next(o for o in tk.options if o.id == oid)
+                lose = next(o for o in tk.options if o.id in PICKS and o.id != oid)
+                eq = tk.subject.id if tk.subject else ""
+                tag = tk.proof.tag or "the item"
+                who_r = "PM" if role == "project_manager" else who(role)
+                summary, cancel, room, rma = self._stance(self._dec_nodes(win.source.decision_ids))
+                phrase = ("goes back" + (" on RMA" if rma else "") + "; do not set it") if cancel else \
+                    ("stays" + (f"; set it in {room}" if room else ""))
+                title = f"Final: {tag} {phrase} ({who(by_role)}, {day_of(t, tz)})."
+                quote = lambda qs: " ".join(f"\u201c{q}\u201d" for q in qs)  # noqa: E731
+                body = (f"The {who(by_role)} kept {quote(win.source.quotes)} ({day_of(win.source.said_at, tz)}). "
+                        f"Superseded: {quote(lose.source.quotes)} ({day_of(lose.source.said_at, tz)}), kept on record "
+                        "as history. In-app only." + (f" Note: {note}" if note else ""))
+                wall = datetime.now(timezone.utc).isoformat()
+                with self.store:
+                    self._ticket_event(tk.id, "option_chosen", by_role, note, t, option_id=oid)
+                    for side, verdict, why in ((win, "approved", note or f"picked by the {who(by_role)}"),
+                                               (lose, "rejected", f"superseded by {who_r} pick"
+                                                + (f": {note}" if note else ""))):
+                        for d in side.source.decision_ids:
+                            self.store.conn.execute(
+                                "INSERT OR IGNORE INTO change_answers VALUES(?,?,?,?,?,?,?,?,?)",
+                                (change_id(d, eq), d, eq, verdict, by_role, why, iso(t), wall,
+                                 json.dumps({"action_ids": [], "pick": tk.id})))
+                    for r in tk.waiting_roles:
+                        self._ticket_notify(r, "decision_final", tk, t, False, title=title, body=body)
+                    self.store.log_change(t, "decision_picked", tk.id, {"by_role": by_role, "option": oid,
+                                                                       "decisions": win.source.decision_ids})
+                for fid in tk.source_ids:
+                    self.store.resolve_finding(fid, f"picked {oid} by {who(by_role)}", by_role, t)
+                engine.run(self.store, now, self.info.timezone)
+            tk2 = self._court_for(tk.id, now) or tk
+            return self._pick_env(tool, t0, tk2, already=False)
+
+    def _engineer_rfi(self, tk: Ticket, t: datetime) -> None:
+        tag = tk.proof.tag or "the item"
+        a, b = (o.source for o in tk.options[:2])
+        rfi = Ticket(
+            id=self._ticket_id("conflict", tk.id, "need_engineer"), kind="records", source="conflict",
+            source_id=tk.source_id, source_ids=tk.source_ids, title=f"Engineer's answer: which decision stands for {tag}",
+            body=(f"\u201c{' '.join(a.quotes)}\u201d or \u201c{' '.join(b.quotes)}\u201d? Answer the RFI; the "
+                  f"{tk.accountable.replace('_', ' ')} then picks. The hold on setting {tag} stays."),
+            subject=tk.subject, doer=Party(role="project_engineer"), accountable=tk.accountable,
+            verifier_role=tk.accountable,
+            proof=ProofSpec(kind="document_report", tag=tag, finding_id=tk.proof.finding_id, report_type="RFI answer",
+                            text=f"Upload the RFI answer for {tag}."),
+            need_by=tk.need_by, need_by_basis=tk.need_by_basis, blocks=tk.blocks, opened_at=t, updated_at=t,
+            severity=Severity.high, evidence_ids=tk.evidence_ids)
+        self._open_ticket(rfi, t)
+        if self._ticket_event(rfi.id, "assigned", tk.accountable, "the project manager needs the engineer", t):
+            self._ticket_notify("project_engineer", "ticket_assigned", rfi, t, False)
+
+    def _pick_env(self, tool: str, t0: float, tk: Ticket, already: bool) -> Envelope:
+        from strata.tickets import NEED_ENGINEER
+        o = next((x for x in tk.options if x.id == tk.chosen_option), None)
+        if tk.chosen_option == NEED_ENGINEER:
+            s = f"Waiting for the engineer: an RFI for {tk.proof.tag} is with the project engineer; the pick stays open."
+        elif o is not None:
+            told = ", ".join(r.replace("_", " ") for r in tk.waiting_roles)
+            what = o.source.summary if o.source else o.label
+            s = f"Decided: {what[:1].lower()}{what[1:]}. The other decision is superseded history." \
+                + (f" Final answer queued in-app for: {told}." if told else "")
+        else:
+            s = f"{tk.title}: {tk.state.replace('_', ' ')}."
+        return self._env(tool, t0, summary=("Already picked; nothing changed. " if already else "") + s,
+                         entities=[tk.subject] if tk.subject else [], timeline=[tk.model_dump(mode="json")],
+                         extra_evidence=tk.evidence_ids, status=Status.ok, needs_human=False, confidence=1.0)
+
+    def open_picks(self, t: datetime) -> list[Ticket]:
+        return [x for x in self._tickets(t) if x.kind == "pick" and x.source == "conflict" and x.state in TICKET_OPEN]
+
     # ================================================================ loops
     @staticmethod
     def _loop_id(a: DraftAction | str) -> str:
@@ -506,7 +631,10 @@ class WorkflowMixin:
     def _sync_notifications(self) -> None:
         """Changes that needed approval and critical findings, as inbox items at the time they happened."""
         with self.store:
+            answers = self.store.change_answers()
             for c in self._changes(self.now):  # every change was pending when it was said
+                if c.action == "restore" and (answers.get(c.id) or {}).get("payload", {}).get("pick"):
+                    continue  # only listed because a pick settled it; nobody is asked again
                 self._notify("project_manager", "approval_needed", f"Approve or reject: {c.plain.rstrip('.')}",
                              f"{self._said(c)}: \"{c.quote}\".", c.said_at, change_id=c.id,
                              evidence_ids=c.evidence_ids[:2])

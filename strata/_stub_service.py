@@ -430,6 +430,19 @@ class StubStrata:
                      "evidence_ids": []}]
         return self._env("dependencies", f"STUB dependencies for {tag or 'the site'}.", timeline=rows)
 
+    def pending_changes(self, as_of: datetime | None = None, include_answered: bool = False) -> Envelope:
+        return self._env("pending_changes", "STUB 0 change(s) waiting for approval.", timeline=[])
+
+    def approve_change(self, change_id: str, by_role: str, note: str | None = None, at: datetime | None = None) -> Envelope:
+        return self._env("approve_change", f"STUB approved {change_id} by {by_role}.", timeline=[])
+
+    def reject_change(self, change_id: str, by_role: str, note: str | None = None, at: datetime | None = None) -> Envelope:
+        return self._env("reject_change", f"STUB rejected {change_id} by {by_role}.", timeline=[])
+
+    def pick_decision(self, finding_id: str, keep: str, by_role: str, note: str | None = None,
+                      at: datetime | None = None) -> Envelope:
+        return self._env("pick_decision", f"STUB kept {keep} for {finding_id} by {by_role}.", timeline=[])
+
     def notifications(self, role: str, as_of: datetime | None = None, unread_only: bool = False, limit: int = 50) -> Envelope:
         return self._env("notifications", f"STUB 0 unread for the {role}.", timeline=[])
 

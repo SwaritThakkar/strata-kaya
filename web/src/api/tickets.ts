@@ -40,4 +40,12 @@ export const ticketsApi = {
     req(`/api/projects/${pid}/dependencies${q({ tag: o.tag, days: o.days, role: o.role, as_of: o.asOf })}`),
   inbox: (pid: string, role: string, unreadOnly = false) => req(`/api/projects/${pid}/inbox${q({ role, unread_only: unreadOnly || null })}`),
   markRead: (pid: string, role: string, ids?: string[]) => req(`/api/projects/${pid}/inbox/read`, json({ role, ids })),
+  /** What waits on the project manager: pick tickets first, then changes heard on site. */
+  changes: (pid: string, o: { includeAnswered?: boolean; asOf?: string | null } = {}) =>
+    req(`/api/projects/${pid}/changes${q({ view: 'approvals', include_answered: o.includeAnswered || null, as_of: o.asOf })}`),
+  answerChange: (pid: string, cid: string, verdict: 'approve' | 'reject', body: { by_role: string; note?: string }) =>
+    req(`/api/projects/${pid}/changes/${encodeURIComponent(cid)}/${verdict}`, json(body)),
+  /** Keep one of two conflicting decisions: keep = 'A' | 'B' | 'need_engineer'. `ref` is a finding id or the pick ticket id. */
+  pick: (pid: string, ref: string, body: { keep: string; by_role: string; note?: string }) =>
+    req(`/api/projects/${pid}/conflicts/${encodeURIComponent(ref)}/pick`, json(body)),
 }

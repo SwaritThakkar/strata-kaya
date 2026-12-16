@@ -6,8 +6,9 @@ import { Button, cx, Details } from '../../design/primitives'
 import type { Evidence, Ticket } from '../../types'
 import EvidenceView from '../Evidence'
 import { useConsole } from '../store'
+import CourtCard from './CourtCard'
 import StepRibbon, { useChain } from './StepRibbon'
-import { isWrongRoom, needByLine, primaryFor, proofVerdict, STATE_WORD, useWork, who } from './work'
+import { isPick, isWrongRoom, needByLine, pickedSide, pickLine, primaryFor, proofVerdict, STATE_WORD, useWork, who } from './work'
 
 const HOLD_ROLES = ['mechanical_foreman', 'electrical_foreman']
 
@@ -23,7 +24,8 @@ export default function TicketSheet({ ticket: t, preview }: { ticket: Ticket; pr
   const pm = role === 'project_manager'
   const primary = primaryFor(t, role)
   const verdict = t.state === 'proof_submitted' ? proofVerdict(t) : null
-  const sentence = (open && needByLine(t, tz)) || STATE_WORD[t.state]
+  const pick = isPick(t)
+  const sentence = (pick && pickLine(t, tz)) || (open && needByLine(t, tz)) || STATE_WORD[t.state]
   const wr = isWrongRoom(t)
   const evidence = useMemo(
     () => [...t.evidence_ids, ...t.proof_evidence_ids].map((id) => snapEvidence[id]).filter(Boolean) as Evidence[],
@@ -35,7 +37,7 @@ export default function TicketSheet({ ticket: t, preview }: { ticket: Ticket; pr
     <div className="flex h-full min-h-0 flex-col">
       <div className="px-5 pb-3 pt-4">
         {(t.state === 'verified' || (t.severity === 'critical' && open)) && (
-          <div className={cx('text-sm', t.state === 'verified' ? 'text-positive' : 'text-conflict')}>{t.state === 'verified' ? 'Verified' : 'Critical'}</div>
+          <div className={cx('text-sm', t.state === 'verified' ? 'text-positive' : 'text-conflict')}>{t.state === 'verified' ? (pickedSide(t) ? 'Decided' : 'Verified') : 'Critical'}</div>
         )}
         <h2 className="mt-0.5 text-lg font-medium">{t.title}</h2>
         <p className="mt-1 text-md text-ink-2">{verdict?.text ?? sentence}</p>
@@ -47,7 +49,12 @@ export default function TicketSheet({ ticket: t, preview }: { ticket: Ticket; pr
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-8">
-        {open && (
+        {pick && (
+          <div className="mb-5">
+            <CourtCard t={t} />
+          </div>
+        )}
+        {open && !pick && (
           <div className="mb-5 flex flex-wrap items-center gap-2">
             {wr && t.state === 'draft' ? (
               <>
@@ -77,7 +84,7 @@ export default function TicketSheet({ ticket: t, preview }: { ticket: Ticket; pr
             ) : null}
           </div>
         )}
-        {error && !busy && <p className="-mt-3 mb-4 text-md text-conflict">{error}</p>}
+        {error && !busy && !pick && <p className="-mt-3 mb-4 text-md text-conflict">{error}</p>}
 
         {chain && chain.steps.length > 0 && (
           <div className="mb-5">
@@ -110,7 +117,7 @@ export default function TicketSheet({ ticket: t, preview }: { ticket: Ticket; pr
           </dl>
           {t.body && <p className="mt-3 text-sm text-ink-2">{t.body}</p>}
           {t.close_reason && <p className="mt-3 text-sm text-ink-2">{t.close_reason}</p>}
-          {t.options.length > 0 && (
+          {t.options.length > 0 && !pick && (
             <section className="mt-5">
               <h3 className="text-sm font-medium text-ink">Options</h3>
               <ul className="mt-2 flex flex-col gap-2 text-sm">

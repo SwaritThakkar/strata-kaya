@@ -21,9 +21,9 @@ pytestmark = pytest.mark.anyio
 TOOLS = {
     "ingest_capture", "ingest_site_walk", "verify_location", "where_is", "what_was_decided",
     "get_changes", "site_snapshot", "explain_finding", "resolve_finding", "graph_context", "resolve_reference",
-    "ask_site", "tickets", "dependencies", "inbox",
+    "ask_site", "tickets", "dependencies", "inbox", "changes",
 }
-WRITERS = {"ingest_capture", "ingest_site_walk", "resolve_finding", "ask_site", "tickets", "inbox"}
+WRITERS = {"ingest_capture", "ingest_site_walk", "resolve_finding", "ask_site", "tickets", "inbox", "changes"}
 
 
 def env_of(result) -> Envelope:
@@ -102,6 +102,9 @@ async def test_call_every_tool(project):
             ("dependencies", {"tag": "EQ-9"}),
             ("inbox", {"role": "superintendent"}),
             ("inbox", {"role": "superintendent", "mark_read": ["all"]}),
+            ("changes", {"action": "list"}),
+            ("changes", {"action": "approve", "change_id": "chg_stub0001", "by_role": "project_manager"}),
+            ("changes", {"action": "pick", "finding_id": "fd_stub", "keep": "A", "by_role": "project_manager"}),
             ("ingest_capture", {"file": "captures/photo1.jpg", "ticket_id": "tk_stub0001", "by_role": "rigging_crew"}),
         ]
         for name, args in calls:
@@ -131,6 +134,8 @@ async def test_errors_come_back_as_envelopes(project):
             ("tickets", {"action": "verify", "ticket_id": "tk_stub0001"}, "needs by_role"),
             ("tickets", {"action": "list", "role": "boss"}, "Unknown role"),
             ("inbox", {"role": "boss"}, "Unknown role"),
+            ("changes", {"action": "pick", "by_role": "project_manager"}, "needs finding_id"),
+            ("changes", {"action": "reject", "change_id": "chg_x"}, "needs by_role"),
             ("ingest_capture", {"file": "captures/photo1.jpg", "ticket_id": "tk_x", "by_role": "boss"}, "Unknown role"),
         ]
         for name, args, needle in cases:

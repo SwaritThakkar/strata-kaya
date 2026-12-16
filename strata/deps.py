@@ -833,7 +833,7 @@ class DepsMixin:
 
     # ------------------------------------------------------------ hooks for the ticket engine
     def _ticket_need_by(self, tk: Ticket, t: datetime):
-        if tk.source == "dependency":
+        if tk.source == "dependency" or (tk.source == "conflict" and tk.need_by is not None):
             return tk.need_by, tk.need_by_basis
         if tk.source in ("finding", "conflict") and tk.subject and tk.subject.tag:
             g = self._deps(t)
@@ -947,7 +947,8 @@ class DepsMixin:
                              {"id": s, "name": g.steps[s].name, "label": g.steps[s].label, "state": g.state(s).state,
                               "reason": g.state(s).reason, "start": g.steps[s].start.isoformat() if g.steps[s].start else None,
                               "end": g.steps[s].end.isoformat() if g.steps[s].end else None,
-                              "owner": g.steps[s].owner_role, "cx": g.steps[s].cx, "itp": g.steps[s].itp}
+                              "owner": g.steps[s].owner_role, "cx": g.steps[s].cx, "itp": g.steps[s].itp,
+                              "activity_id": g.steps[s].activity_id}
                              for s in mine]})
             risks = [r for r in risks if r.tag == tag or g.steps[r.step].tag == tag]
         rows += [r.row() for r in risks]

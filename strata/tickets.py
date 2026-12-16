@@ -20,8 +20,8 @@ from datetime import datetime, time, timedelta, timezone
 from strata import config
 from strata.graph.util import from_iso, iso, short_hash
 from strata.schema import (
-    ROLES, TICKET_OPEN, DraftAction, EdgeType, Envelope, Finding, FindingCode, LoopEvent, Party, Precheck, ProofSpec,
-    Severity, Status, Ticket, TicketOption,
+    ROLES, TICKET_OPEN, DecisionSource, DraftAction, EdgeType, Envelope, Finding, FindingCode, LoopEvent, Node,
+    OptionImpact, Party, Precheck, ProofSpec, Severity, Status, Ticket, TicketOption,
 )
 
 SEV_RANK = {"critical": 0, "high": 1, "medium": 2, "info": 3}
@@ -56,6 +56,17 @@ UNDO_AFTER = {"mechanical_foreman": "drain, cut and re-pull pipe and power",
               "electrical_foreman": "de-terminate and re-pull the cables"}
 STEP_WORD = {"connected": "connect", "inspected_L2": "L2 inspection", "tested": "test", "anchored": "anchor"}
 
+# contradicting decisions (B6)
+TEMPORARY = re.compile(r"\b(for now|temporar(y|ily))\b", re.I)
+AUTHORITY_DEFAULT = {"cancel": "project_manager", "move": "project_manager", "restore": "project_manager",
+                     "hold": "superintendent", "sequence": "superintendent", "default": "project_manager"}
+AUTHORITY_ACTION = {"move": "move", "keep_as_drawn": "restore", "cancel": "cancel", "hold": "hold",
+                    "approve": "restore", "release": "restore", "substitute": "move"}
+VISUAL_KINDS = ("photo", "nameplate", "video")
+PICKS = ("A", "B")
+NEED_ENGINEER = "need_engineer"
+SOURCE_WORD = {"meeting": "meeting", "voice": "voice note", "video": "site walk", "whiteboard": "whiteboard"}
+
 # event status -> state it moves the ticket to (None = no state change)
 EVENT_STATE = {"assigned": "assigned", "acknowledged": "acknowledged", "started": "in_progress",
                "submitted": "proof_submitted", "verified": "verified", "proof_rejected": "in_progress",
@@ -76,6 +87,11 @@ def _alnum(s: str | None) -> str:
 
 def _who(role: str) -> str:
     return role.replace("_", " ")
+
+
+def is_temporary(quote: str | None) -> bool:
+    """Temporary staging ("for now", "temporary") is never settled as a contradiction."""
+    return bool(TEMPORARY.search(quote or ""))
 
 
 def wrong_room_gate(state: str | None, room_kind: str | None) -> bool:
@@ -203,7 +219,11 @@ class TicketMixin:
              tk.source_id if tk.source == "change" else None, tk.doer.role, iso(at), json.dumps(meta)))
         if cur.rowcount and tk.kind in config.AUTO_ASSIGN_KINDS:
             self._ticket_event(tk.id, "assigned", None, "assigned automatically", at)
-            self._ticket_notify(tk.doer.role, "ticket_assigned", tk, at, self._interrupt(tk, at)[0])
+            if tk.kind == "pick":
+                self._ticket_notify(tk.doer.role, "pick_needed", tk, at, self._interrupt(tk, at)[0],
+                                    title=f"Pick one: {tk.title}")
+            else:
+                self._ticket_notify(tk.doer.role, "ticket_assigned", tk, at, self._interrupt(tk, at)[0])
         if cur.rowcount and self._is_wrong_room(tk):
             self._hold_notices(tk, at)
         return tk.id
@@ -258,27 +278,240 @@ class TicketMixin:
                       updated_at=f.detected_at, severity=f.severity, evidence_ids=_claim_evidence(f),
                       drafts=self.store.actions_for(f.action_ids))
 
-    def _conflict_tickets(self, findings: list[Finding]) -> list[Ticket]:
-        """One pick ticket per item with conflicting decisions (B6 adds options and authority routing)."""
-        groups: dict[str, list[Finding]] = {}
-        for f in findings:
-            if f.code == FindingCode.conflicting_decisions and f.subject:
-                groups.setdefault(f.subject.id, []).append(f)
+    # ================================================================ contradicting decisions (B6)
+    def _authority(self) -> dict:
+        path = self.project_dir / "planned" / "authority.json"
+        try:
+            data = json.loads(path.read_text())
+        except (OSError, ValueError):
+            data = {}
+        return {**AUTHORITY_DEFAULT, **{k: v for k, v in data.items() if v in ROLES}}
+
+    def _authority_role(self, action: str | None) -> str:
+        auth = self._authority()
+        return auth.get(AUTHORITY_ACTION.get(action or "", action or ""), auth["default"])
+
+    def _court_groups(self, findings: list[Finding]) -> list[tuple[str, str, list[Finding], list[str]]]:
+        """(subject, earlier decision, conflict findings, later decisions): one pick per subject and earlier
+        decision. Only CONTRADICTS pairs (no override words, so nobody knew); temporary staging never goes here."""
+        groups: dict[tuple[str, str], tuple[list[Finding], list[str]]] = {}
+        for f in sorted(findings, key=lambda f: (f.detected_at, f.id)):
+            if f.code != FindingCode.conflicting_decisions or not f.subject:
+                continue
+            e = next((x for x in (self.store.get_edge(i) for i in f.edge_ids) if x and x.type == EdgeType.contradicts),
+                     None)
+            if e is None:
+                continue
+            later, earlier = self.store.get_node(e.src), self.store.get_node(e.dst)
+            if later is None or earlier is None or any(is_temporary(n.props.get("quote")) for n in (later, earlier)):
+                continue
+            fs, ls = groups.setdefault((f.subject.id, earlier.id), ([], []))
+            fs.append(f)
+            if later.id not in ls:
+                ls.append(later.id)
+        return [(sid, eid, fs, ls) for (sid, eid), (fs, ls) in groups.items()]
+
+    def _dec_nodes(self, ids: list[str]) -> list[Node]:
+        ns = [n for n in (self.store.get_node(i) for i in ids) if n is not None]
+        return sorted(ns, key=lambda n: (n.recorded_at, n.props.get("t_start") or 0, n.id))
+
+    @staticmethod
+    def _stance(nodes: list[Node]) -> tuple[str, bool, str | None, bool]:
+        """(summary, cancels, room it sets the unit in, rma) for one side of a conflict."""
+        bits, cancel, room = [], False, None
+        rma = any("rma" in (n.props.get("quote") or "").lower() for n in nodes)
+        for n in nodes:
+            a, to = n.props.get("action"), n.props.get("to_room")
+            if a == "cancel":
+                cancel = True
+                bits.append("send it back" + (" on RMA" if rma else "") + ", do not set it")
+            elif a in ("approve", "release"):
+                bits.append("keep it")
+            elif a == "move" and to:
+                room = room or to
+                bits.append(f"set it in {to}")
+            elif a == "hold":
+                bits.append("hold it")
+            elif a == "keep_as_drawn":
+                bits.append("keep it where the drawing has it")
+        text = ", ".join(dict.fromkeys(bits)) or "as said"
+        return text[:1].upper() + text[1:], cancel, room, rma
+
+    def _decision_side(self, ids: list[str]) -> DecisionSource:
+        nodes = self._dec_nodes(ids)
+        n0 = nodes[0]
+        p = n0.props
+        ev = self.store.get_evidence(n0.evidence_ids[0]) if n0.evidence_ids else None
+        timed = ev is not None and ev.source_kind in ("audio", "video")
+        return DecisionSource(
+            decision_ids=[n.id for n in nodes], quotes=[n.props.get("quote") or "" for n in nodes],
+            said_at=n0.recorded_at, capture_id=p.get("capture_id"), source_kind=p.get("capture_kind"),
+            speaker_role=p.get("speaker_role"), evidence_id=ev.id if ev else None,
+            t_start=ev.locator.t_start if timed else None, t_end=ev.locator.t_end if timed else None,
+            summary=self._stance(nodes)[0])
+
+    def _heard_by(self, decision_ids: list[str], subject_id: str | None = None,
+                  exclude: tuple[str, ...] = ()) -> list[str]:
+        """Listed roles (attendance isn't recorded): roles named in either recording, roles holding tickets or
+        in-app messages that cite either decision, and the roles every change of that kind is told to."""
+        from strata.extract.textparse import role_in
+        from strata.diff.context import change_id
+        from strata.workflow import NOTIFY_ROLES
+        nodes = self._dec_nodes(decision_ids)
+        roles: list[str] = []
+        for cid in dict.fromkeys(n.props.get("capture_id") for n in nodes if n.props.get("capture_id")):
+            cap = self.store.get_node(f"cap:{cid}")
+            sha = cap.props.get("sha256") if cap else None
+            if not sha:
+                continue
+            for (raw,) in self.store.conn.execute("SELECT json FROM evidence WHERE json LIKE ?", (f'%"{sha}"%',)):
+                r = role_in(json.loads(raw).get("excerpt") or "")
+                if r in ROLES:
+                    roles.append(r)
+        evs = {e for n in nodes for e in n.evidence_ids}
+        chg = {change_id(n.id, subject_id) for n in nodes} if subject_id else set()
+        for (raw,) in self.store.conn.execute("SELECT json FROM loops"):
+            m = json.loads(raw)
+            if "source" in m and m.get("source") != "conflict" and evs & set(m.get("evidence_ids") or []):
+                roles += [(m.get("doer") or {}).get("role"), m.get("accountable")]
+        for (raw,) in self.store.conn.execute("SELECT json FROM notifications"):
+            n = json.loads(raw)
+            if n.get("change_id") in chg or evs & set(n.get("evidence_ids") or []):
+                roles.append(n.get("role"))
+        for n in nodes:
+            roles += NOTIFY_ROLES.get(AUTHORITY_ACTION.get(n.props.get("action") or "", ""), [])
+        return [r for r in dict.fromkeys(roles) if r and r in ROLES and r not in exclude]
+
+    def _work_done(self, subject_id: str, since: datetime, t: datetime) -> str:
+        """Site work seen on the subject after a decision was said (photos, nameplates, the site walk)."""
+        seen = []
+        for e in self.store.edges(type=EdgeType.depicts, dst=subject_id):
+            n = self.store.get_node(e.src)
+            cid = n.props.get("capture_id") if n else None
+            cap = self.store.get_node(f"cap:{cid}") if cid else None
+            if not cap or cap.props.get("kind") not in VISUAL_KINDS or n.recorded_at > t:
+                continue
+            rooms = [x.dst.removeprefix("room:") for x in self.store.edges(type=EdgeType.observed_at, src=n.id)]
+            seen.append((n.recorded_at, cid, rooms[0] if rooms else None, n.props))
+        seen.sort(key=lambda x: (x[0], x[1]))
+        after = [x for x in seen if x[0] > since]
+        if after:
+            _, cid, room, pr = after[-1]
+            return (f"{len(after)} sighting(s) since it was said; latest {pr.get('state') or 'seen'}"
+                    + (f" in {room}" if room else "") + f" ({cid}).")
+        if not seen:
+            return "None since it was said."
+        _, cid, room, pr = seen[-1]
+        how = "damaged " if pr.get("damage") else ""
+        return f"None since it was said. Last seen {how}at {room or 'an unknown place'} ({cid})."
+
+    def _cites(self, ids: set[str]) -> list[str]:
+        """Ticket ids (other than conflict tickets) whose evidence cites one of these decisions."""
+        nodes = self._dec_nodes(sorted(ids))
+        evs = {e for n in nodes for e in n.evidence_ids}
         out = []
-        for sid, fs in sorted(groups.items()):
-            fs.sort(key=lambda f: (f.detected_at, f.id))
-            f0 = fs[0]
-            tag = f0.subject.tag or f0.subject.label
-            sev = min((f.severity for f in fs), key=lambda s: SEV_RANK[s.value])
-            out.append(Ticket(
-                id=self._ticket_id("conflict", sid), kind="pick", source="conflict", source_id=sid,
-                title=f"Decide what happens to {tag}: the decisions conflict", body=f0.explanation, subject=f0.subject,
-                doer=Party(role="project_engineer"), accountable="project_manager", verifier_role="project_manager",
-                proof=ProofSpec(kind="pick", tag=tag, finding_id=f0.id, text=f"One decision for {tag}, picked by the "
-                                "person with authority."),
-                opened_at=f0.detected_at, updated_at=f0.detected_at, severity=sev,
-                evidence_ids=list(dict.fromkeys(e for f in fs for e in _claim_evidence(f))),
-                drafts=self.store.actions_for([a for f in fs for a in f.action_ids])))
+        for tid, raw in self.store.conn.execute("SELECT id, json FROM loops ORDER BY opened_at, id"):
+            m = json.loads(raw)
+            if "source" in m and m.get("source") != "conflict" and evs & set(m.get("evidence_ids") or []):
+                out.append(tid)
+        return out
+
+    def _impact(self, win: DecisionSource, lose: DecisionSource, subject_id: str, t: datetime, told: list[str],
+                schedule: str | None) -> OptionImpact:
+        recs, seen = [], set()
+        for c in self._changes(t):
+            if c.decision_id in win.decision_ids and c.subject and c.subject.id == subject_id:
+                for r in c.record_changes:
+                    if r.text not in seen:
+                        seen.add(r.text)
+                        recs.append(r)
+        return OptionImpact(records=recs, supersedes=self._cites(set(lose.decision_ids)), told=told,
+                            schedule=schedule, work_done=self._work_done(subject_id, win.said_at, t))
+
+    def _set_need_by(self, tag: str, t: datetime) -> tuple[str | None, datetime | None, str | None]:
+        """(activity id, need-by, basis): decide before the planned set finishes (07:00 on its finish day)."""
+        g = self._deps(t)
+        st = g.steps.get(f"st:{tag}:set")
+        if st is None:
+            return None, None, None
+        day = st.end or st.start
+        if day is None:
+            return st.activity_id, None, None
+        return (st.activity_id, self._local(day, config.WORK_START),
+                f"{st.activity_id or 'the set'} planned finish {_day(self._local(day, config.WORK_START), self._tz())}")
+
+    def _court_ticket(self, sid: str, earlier: str, fs: list[Finding], later: list[str], t: datetime,
+                      first: bool = True) -> Ticket:
+        f0 = fs[0]
+        tag = f0.subject.tag or f0.subject.label
+        a, b = self._decision_side([earlier]), self._decision_side(later)
+        en = self.store.get_node(earlier)
+        role = self._authority_role(en.props.get("action") if en else None)
+        told = self._heard_by([earlier, *later], sid, exclude=(role,))
+        act, need_by, basis = self._set_need_by(tag, t)
+        sev = min((f.severity for f in fs), key=lambda s: SEV_RANK[s.value])
+        tz = self._tz()
+
+        def label(x: DecisionSource) -> str:
+            return f"{x.summary} ({SOURCE_WORD.get(x.source_kind or '', 'on site')}, {_day(x.said_at, tz)})"
+        eng = (f"An RFI goes to the project engineer, needed by {_day(need_by, tz)}. " if need_by else
+               "An RFI goes to the project engineer. ") + f"The hold on setting {tag} stays; this stays open."
+        opts = [TicketOption(id="A", label=label(a), owner_role=role, cost_driver="decision", source=a,
+                             effect=f"Keep the {SOURCE_WORD.get(a.source_kind or '', 'earlier')} decision; the "
+                                    "later one is kept as superseded history.", proof_kind="pick",
+                             impact=self._impact(a, b, sid, t, told, act)),
+                TicketOption(id="B", label=label(b), owner_role=role, cost_driver="decision", source=b,
+                             effect=f"Keep the {SOURCE_WORD.get(b.source_kind or '', 'later')} decision; the earlier "
+                                    "one is kept as superseded history.", proof_kind="pick",
+                             impact=self._impact(b, a, sid, t, told, act)),
+                TicketOption(id=NEED_ENGINEER, label="Need the engineer", owner_role="project_engineer",
+                             cost_driver="RFI", effect=eng, proof_kind="document_report",
+                             impact=OptionImpact(told=["project_engineer"], schedule=act))]
+
+        def said(x: DecisionSource) -> str:
+            text = " ".join(f"\u201c{q}\u201d" for q in x.quotes)
+            return (f"{_day(x.said_at, tz)} {SOURCE_WORD.get(x.source_kind or '', 'capture')}: {text}"
+                    + ("" if x.quotes and x.quotes[-1].rstrip()[-1:] in ".!?" else "."))
+        body = (f"{said(a)} Then {said(b)} The later one does not say it replaces the earlier one. Heard by "
+                f"(listed roles; attendance isn't recorded): {', '.join(_who(r) for r in told)}.")
+        return Ticket(
+            id=self._ticket_id("conflict", sid, "" if first else earlier), kind="pick", source="conflict",
+            source_id=sid, source_ids=[f.id for f in fs], title=f"Decide what happens to {tag}: the decisions conflict",
+            body=body, subject=f0.subject, doer=Party(role=role), accountable=role, verifier_role=role,
+            proof=ProofSpec(kind="pick", tag=tag, finding_id=f0.id,
+                            text=f"One decision for {tag}, picked by the {_who(role)}."),
+            need_by=need_by, need_by_basis=basis, blocks=[f"st:{tag}:set"] if act or need_by else [],
+            waiting_roles=told, options=opts, opened_at=f0.detected_at, updated_at=f0.detected_at, severity=sev,
+            evidence_ids=list(dict.fromkeys(e for f in fs for e in _claim_evidence(f))),
+            drafts=self.store.actions_for([x for f in fs for x in f.action_ids]))
+
+    def _court_source(self, t: datetime, findings: list[Finding] | None = None) -> list[Ticket]:
+        """One pick ticket per subject and earlier decision, routed to whoever has authority."""
+        if findings is None:
+            findings = [f for f in self.store.findings(states=None) if f.detected_at <= t]
+        out, firsts = [], set()
+        for sid, earlier, fs, later in sorted(self._court_groups(findings), key=lambda g: (g[2][0].detected_at, g[0])):
+            out.append(self._court_ticket(sid, earlier, fs, later, t, first=sid not in firsts))
+            firsts.add(sid)
+        return out
+
+    def _pick_outcomes(self, t: datetime) -> dict[str, dict]:
+        """decision id -> {ticket_id, option, won, at, by_role} for every final pick (A / B) made by t."""
+        last: dict[str, tuple] = {}
+        for raw, note, at, by in self.store.conn.execute(
+                "SELECT l.json, e.note, e.at, e.by_role FROM loop_events e JOIN loops l ON l.id = e.loop_id "
+                "WHERE e.status = 'option_chosen' AND e.at <= ? AND l.json LIKE '%\"kind\": \"pick\"%' "
+                "ORDER BY e.at, e.rowid", (iso(t),)):
+            m = json.loads(raw)
+            oid = _dec_note(note)[2]
+            if oid in PICKS:
+                last[m.get("id")] = (m, oid, from_iso(at), by)
+        out: dict[str, dict] = {}
+        for tid, (m, oid, at, by) in last.items():
+            for o in m.get("options") or []:
+                src = o.get("source") or {}
+                for d in src.get("decision_ids") or []:
+                    out[d] = {"ticket_id": tid, "option": oid, "won": o.get("id") == oid, "at": at, "by_role": by}
         return out
 
     # ================================================================ wrong-room install (B3)
@@ -449,7 +682,7 @@ class TicketMixin:
         findings = [f for f in self.store.findings(states=None) if f.detected_at <= t]
         tks = [x for x in (self._finding_ticket(f) for f in findings if f.code != FindingCode.wrong_location)
                if x is not None]
-        tks += self._conflict_tickets(findings)
+        tks += self._court_source(t, findings)
         for src in self._ticket_sources:
             tks += src(self, t)
         if not tks:
@@ -466,7 +699,7 @@ class TicketMixin:
                                          "('finding_superseded','finding_resolved') AND sim_time <= ? GROUP BY ref_id",
                                          (iso(t),)):
             ends[r["ref_id"]] = from_iso(r["s"])
-        return {"t": t, "findings": fs, "ends": ends, "cap_t": {}}
+        return {"t": t, "findings": fs, "ends": ends, "cap_t": {}, "picks": None}
 
     def _cap_time(self, ctx: dict, cid: str) -> datetime | None:
         if cid not in ctx["cap_t"]:
@@ -591,6 +824,8 @@ class TicketMixin:
     def _fold(self, row, ctx: dict, write: bool = True) -> Ticket:
         t = ctx["t"]
         tk = Ticket.model_validate(json.loads(row["json"]))
+        if tk.kind == "pick" and tk.source == "conflict":
+            tk = self._court_refresh(tk, ctx)
         wrong_room = self._is_wrong_room(tk)
         if write and wrong_room:
             self._wr_sightings(tk, ctx)
@@ -610,7 +845,9 @@ class TicketMixin:
                 manual += 1
             elif e.status == "option_chosen":
                 chosen, chosen_at = e.option_id, e.at
-                if tk.proof.kind == "pick":
+                if tk.proof.kind == "pick" and e.option_id == NEED_ENGINEER:
+                    state = "in_progress" if state in TICKET_OPEN else state  # waiting for the engineer
+                elif tk.proof.kind == "pick":
                     state, verified_at = "verified", e.at
                 return
             elif e.status == "submitted":
@@ -664,12 +901,19 @@ class TicketMixin:
             if tk.source == "finding":
                 end = ctx["ends"].get(tk.source_id)
             elif tk.source == "conflict":
-                ids = [f.id for f in ctx["findings"].values() if f.code == FindingCode.conflicting_decisions
-                       and f.subject and f.subject.id == tk.source_id]
+                ids = [i for i in tk.source_ids if i in ctx["findings"]] or [
+                    f.id for f in ctx["findings"].values() if f.code == FindingCode.conflicting_decisions
+                    and f.subject and f.subject.id == tk.source_id]
                 if ids and all(i in ctx["ends"] for i in ids):
                     end = max(ctx["ends"][i] for i in ids)
             if end is not None:
                 state, closed_at, reason = "superseded", end, "The issue no longer shows: records and site agree now."
+        if state in TICKET_OPEN and tk.source != "conflict":
+            lost = self._lost_pick(tk, ctx)
+            if lost:
+                state, closed_at, reason = "superseded", lost["at"], (
+                    f"Superseded: the {_who(lost['by_role'] or 'project_manager')} picked the other decision on "
+                    f"{_day(lost['at'], self._tz())}.")
         if wrong_room and chosen == "accept_as_built" and state in TICKET_OPEN:
             state, closed_at = "superseded", chosen_at
             reason = "Move superseded: the project manager accepted it as built; the records ticket follows."
@@ -682,7 +926,7 @@ class TicketMixin:
         level, ack_by = 0, None
         if assigned_at is not None:
             ack_by = self._add_work_hours(assigned_at, config.ACK_WORKING_HOURS)
-        if state in TICKET_OPEN and tk.kind != "promise":
+        if state in TICKET_OPEN and tk.kind not in ("promise", "pick"):  # a pick never climbs to a lower role
             if state == "assigned" and ack_by is not None and t > ack_by:
                 level = 1
                 lvl2 = self._add_work_hours(ack_by, config.ACK_WORKING_HOURS)
@@ -709,6 +953,33 @@ class TicketMixin:
             "proof_evidence_ids": pc.evidence_ids if pc else []})
         intr, why = self._interrupt(tk, t) if state in TICKET_OPEN else (False, None)
         return tk.model_copy(update={"interrupt": intr, "interrupt_reason": why})
+
+    def _court_refresh(self, tk: Ticket, ctx: dict) -> Ticket:
+        """A pick ticket's sides, impact and heard-by follow the graph (and old rows get the B6 fields)."""
+        fs = [f for f in ctx["findings"].values() if f.code == FindingCode.conflicting_decisions and f.subject
+              and f.subject.id == tk.source_id]
+        fresh = next((x for x in self._court_source(ctx["t"], fs) if x.id == tk.id), None)
+        if fresh is None:
+            return tk
+        return tk.model_copy(update={k: getattr(fresh, k) for k in (
+            "title", "body", "doer", "accountable", "verifier_role", "proof", "options", "waiting_roles", "blocks",
+            "need_by", "need_by_basis", "source_ids", "evidence_ids")})
+
+    def _lost_pick(self, tk: Ticket, ctx: dict) -> dict | None:
+        """The pick outcome that superseded the decision this ticket cites, if any."""
+        if ctx["picks"] is None:
+            ctx["picks"] = self._pick_outcomes(ctx["t"])
+        if not ctx["picks"]:
+            return None
+        lost = {d: o for d, o in ctx["picks"].items() if not o["won"]}
+        if not lost:
+            return None
+        ev = set(tk.evidence_ids)
+        for d, o in lost.items():
+            n = self.store.get_node(d)
+            if n and ev & set(n.evidence_ids):
+                return o
+        return None
 
     @staticmethod
     def _assign_parents(tickets: list[Ticket]) -> list[Ticket]:
@@ -802,6 +1073,8 @@ class TicketMixin:
                     return self._error(tool, t0, f"No ticket {ticket_id}.", Status.no_match)
                 t = tk_now.opened_at
                 tk = next(x for x in self._tickets(t) if x.id == ticket_id)
+            if action == "choose_option" and tk.kind == "pick" and tk.source == "conflict":
+                return self.pick_decision(tk.id, keep=option_id or "", by_role=by_role, note=note, at=t)
             doer, pm = tk.doer.role, "project_manager"
             # actor rules (checked before anything is written)
             if action in ("assign", "choose_option", "close_without_proof") and by_role != pm:

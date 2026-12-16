@@ -76,6 +76,11 @@ export const STATE_WORD: Record<string, string> = {
 }
 
 export const isWrongRoom = (t: Ticket) => t.kind === 'fix' && t.options.some((o) => o.id === 'move')
+/** Two decisions that disagree, waiting for one pick by the role with authority (B6). */
+export const isPick = (t: Ticket) => t.kind === 'pick' && t.source === 'conflict'
+const FINAL = ['A', 'B']
+/** A pick that is settled: one side kept, the other superseded history. */
+export const pickedSide = (t: Ticket) => (isPick(t) && t.chosen_option && FINAL.includes(t.chosen_option) ? t.chosen_option : null)
 export const photoProof = (t: Ticket) => t.proof.kind === 'photo_serial_room' || t.proof.kind === 'photo_room'
 
 /** The one primary thing this role can do on this ticket now, if any. */
@@ -87,11 +92,23 @@ export type Primary =
   | { kind: 'ack'; label: string }
 export function primaryFor(t: Ticket, role: string): Primary | null {
   const pm = role === 'project_manager'
+  if (isPick(t)) return null // the pick card carries its own one-tap choices
   if (t.state === 'draft' && pm) return isWrongRoom(t) ? { kind: 'approve_move', label: 'Approve the move' } : { kind: 'assign', label: `Assign to the ${who(t.doer.role)}` }
   if (t.state === 'proof_submitted' && role === t.verifier_role && role !== t.doer.role) return { kind: 'verify', label: 'Verify' }
   if (['assigned', 'acknowledged', 'in_progress'].includes(t.state) && (role === t.doer.role || pm) && photoProof(t)) return { kind: 'proof', label: 'Done with photo' }
   if (t.state === 'assigned' && role === t.doer.role) return { kind: 'ack', label: 'Acknowledge' }
   return null
+}
+
+/** The one sentence on a pick: what waits, or what was kept. */
+export function pickLine(t: Ticket, tz: string) {
+  const side = pickedSide(t)
+  const o = side ? t.options.find((x) => x.id === side) : null
+  const what = o?.source?.summary ?? o?.label
+  if (what) return `Decided: ${what.charAt(0).toLowerCase()}${what.slice(1)}. The other decision stays on record as superseded history.`
+  if (t.chosen_option === 'need_engineer') return 'Waiting for the engineer. The hold on setting it stays.'
+  const nb = needByLine(t, tz)
+  return `Two decisions disagree and the later one doesn't say it replaces the earlier one. Keep one${nb ? `; ${nb.charAt(0).toLowerCase()}${nb.slice(1)}` : ''}.`
 }
 
 /** The pre-check line after a proof photo: what was read, and who accepts it. */
@@ -114,8 +131,10 @@ interface WorkState {
   tz: string
   status: 'idle' | 'loading' | 'ready' | 'offline'
   tickets: Ticket[]
-  /** project manager only: drafts that wait for a decision (approve the move, accept as built) */
+  /** drafts that wait for the project manager (approve the move, accept as built), and picks between
+   * conflicting decisions for the role with authority. Picks made this session stay, settled, until reload. */
   decide: Ticket[]
+  picked: Record<string, Ticket>
   inbox: Notification[]
   busy: string | null
   error: string | null
@@ -126,6 +145,7 @@ interface WorkState {
   select: (id: string | null) => void
   act: (t: Ticket, action: TicketActionName, extra?: { option_id?: string; note?: string }) => Promise<Envelope | null>
   approveMove: (t: Ticket) => Promise<void>
+  pick: (t: Ticket, keep: string) => Promise<Ticket | null>
   proof: (t: Ticket, file: File) => Promise<Ticket | null>
   markRead: () => Promise<void>
 }
@@ -141,6 +161,7 @@ export const useWork = create<WorkState>((set, get) => ({
   status: 'idle',
   tickets: [],
   decide: [],
+  picked: {},
   inbox: [],
   busy: null,
   error: null,
@@ -152,7 +173,7 @@ export const useWork = create<WorkState>((set, get) => ({
     } catch {
       /* storage blocked */
     }
-    set({ role: r, tickets: [], decide: [], inbox: [] })
+    set({ role: r, tickets: [], decide: [], inbox: [], picked: {} })
     void get().refresh()
   },
 
@@ -191,17 +212,22 @@ export const useWork = create<WorkState>((set, get) => ({
     const { pid, role } = get()
     try {
       const pm = role === 'project_manager'
-      const [tl, ib, everyone] = await Promise.all([
+      const [tl, ib, everyone, flat] = await Promise.all([
         ticketsApi.list(pid, { role }),
         ticketsApi.inbox(pid, role),
         pm ? ticketsApi.list(pid, { state: 'draft' }) : Promise.resolve(null),
+        ticketsApi.list(pid, { role, flat: true }),
       ])
       if (get().role !== role) return
       if (tl.status === 'error') throw new Error(tl.summary)
-      const decide = everyone ? ticketsOf(everyone).filter((t) => t.state === 'draft' && (t.options.length > 0 || t.drafts.some((d) => d.requires_approval))) : []
-      const ids = new Set(decide.map((t) => t.id))
+      const drafts = everyone ? ticketsOf(everyone).filter((t) => !isPick(t) && t.state === 'draft' && (t.options.length > 0 || t.drafts.some((d) => d.requires_approval))) : []
+      // picks for the role with authority: open ones, plus the ones settled this session (shown greyed)
+      const open = flat.status === 'error' ? [] : ticketsOf(flat).filter((t) => isPick(t) && t.doer.role === role && !pickedSide(t))
+      const settled = Object.values(get().picked).filter((t) => t.doer.role === role && !open.some((o) => o.id === t.id))
+      const decide = [...open, ...drafts]
+      const ids = new Set([...decide, ...settled].map((t) => t.id))
       set({
-        decide: rank(decide, role),
+        decide: [...settled, ...rank(decide, role)],
         tickets: rank(ticketsOf(tl).filter((t) => !ids.has(t.id)), role),
         inbox: ib.status === 'error' ? [] : notificationsOf(ib),
         status: 'ready',
@@ -233,6 +259,27 @@ export const useWork = create<WorkState>((set, get) => ({
   approveMove: async (t) => {
     const env = await get().act(t, 'choose_option', { option_id: 'move' })
     if (env && env.status !== 'error') await get().act(t, 'assign')
+  },
+
+  pick: async (t, keep) => {
+    const { pid, role } = get()
+    set({ busy: t.id, error: null })
+    try {
+      const env = await ticketsApi.pick(pid, t.id, { keep, by_role: role })
+      if (env.status === 'error' || env.status === 'no_match') {
+        set({ error: env.summary })
+        return null
+      }
+      const done = ticketsOf(env)[0] ?? null
+      if (done && pickedSide(done)) set({ picked: { ...get().picked, [done.id]: done } })
+      await get().refresh()
+      return done
+    } catch (e) {
+      set({ error: String((e as Error).message ?? e) })
+      return null
+    } finally {
+      set({ busy: null })
+    }
   },
 
   proof: async (t, file) => {

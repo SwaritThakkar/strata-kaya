@@ -29,6 +29,7 @@ from strata.mcp_server import (
     ProjectNotFound,
     ProjectRuntime,
     _guarded,
+    changes_call,
     demo_entry_for,
     dependencies_call,
     inbox_call,
@@ -359,8 +360,42 @@ async def timeline(pid: str) -> JSONResponse:
 
 
 @app.get("/api/projects/{pid}/changes")
-async def changes(pid: str, cursor: str | None = None, limit: int = Query(50, ge=1, le=500)) -> JSONResponse:
+async def changes(pid: str, cursor: str | None = None, limit: int = Query(50, ge=1, le=500),
+                  view: Literal["feed", "approvals"] = "feed", include_answered: bool = False,
+                  as_of: str | None = None) -> JSONResponse:
+    """view=feed (default): new findings since `cursor` (the push feed). view=approvals: what waits on the project
+    manager, the MCP `changes list` twin: pick tickets for conflicting decisions first, then ChangeRequests."""
+    if view == "approvals":
+        return respond(await asyncio.to_thread(changes_call, "list", pid, include_answered=include_answered,
+                                               as_of=as_of or None))
     return await _tool("get_changes", pid, lambda svc, rt: svc.get_changes(cursor=cursor or None, limit=limit))
+
+
+class AnswerBody(BaseModel):
+    by_role: str
+    note: str | None = None
+
+
+@app.post("/api/projects/{pid}/changes/{cid}/{verdict}")
+async def answer_change(pid: str, cid: str, verdict: Literal["approve", "reject"], body: AnswerBody) -> JSONResponse:
+    """The project manager's answer to one change. A refused answer is a 200 Envelope with status=error."""
+    env = await asyncio.to_thread(changes_call, verdict, pid, change_id=cid, by_role=body.by_role, note=body.note)
+    return respond(env, 404 if env.summary.startswith("Unknown project") else 200)
+
+
+class PickBody(BaseModel):
+    keep: str
+    by_role: str
+    note: str | None = None
+
+
+@app.post("/api/projects/{pid}/conflicts/{fid}/pick")
+async def pick_conflict(pid: str, fid: str, body: PickBody) -> JSONResponse:
+    """Keep one of two conflicting decisions: keep = A | B | a decision id | need_engineer. `fid` is a
+    CONFLICTING_DECISIONS finding id or the pick ticket id. A refused pick is a 200 Envelope with status=error."""
+    env = await asyncio.to_thread(changes_call, "pick", pid, finding_id=fid, keep=body.keep, by_role=body.by_role,
+                                  note=body.note)
+    return respond(env, 404 if env.summary.startswith("Unknown project") else 200)
 
 
 @app.get("/api/projects/{pid}/rooms/{room_id}/verify")

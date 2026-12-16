@@ -1,7 +1,7 @@
 # Strata over MCP
 
 Strata is an MCP server. Amber, Claude Desktop, or any MCP client connects to it and gets
-fifteen tools that answer questions about the physical job site and run the work that follows from them. Every tool returns one `Envelope`
+sixteen tools that answer questions about the physical job site and run the work that follows from them. Every tool returns one `Envelope`
 (see [`strata/schema.py`](../strata/schema.py)): structured, cited, and carrying a confidence score.
 
 ## Connect
@@ -85,6 +85,7 @@ without an offset is read in the project's timezone.
 | `ask_site` | write (only a confirmed report writes) | `question?`, `image_base64?`, `audio_base64?`, `filename?`, `session_id?`, `room_hint?`, `role?` | `answer` (AskAnswer): `text`, `spoken`, `citations`, `steps`, `grounded`, `session_id`, `follow_ups`, `draft_capture` |
 | `tickets` | write, not idempotent | `action` (`list`, `get`, `assign`, `ack`, `start`, `submit_proof`, `verify`, `reject_proof`, `choose_option`, `close_without_proof`, `escalate`, `reopen`, `authorize`); `ticket_id?`; `role?`, `state?` (default `open`), `source?` (list); `by_role` (every write); `note?`; `capture_id?`; `option_id?`; `as_of?` | `timeline` = Tickets (doer, accountable, verifier, proof spec, `need_by`, `options`, `drafts`, `precheck`, `events`). A refused action is an `error` Envelope saying why; nothing changes |
 | `dependencies` | read-only, idempotent | `tag?`, `activity_id?`, `lookahead_days` (1–14, default 3), `frontier_role?`, `as_of?` | with `tag`: `summary` = who is blocking whom, `timeline` = a `chain` row (ordered steps: state, owner, Cx level, hold/witness) then `risk` rows. Without: every risk in the look-ahead and the `frontier` (ready now) |
+| `changes` | write, not idempotent | `action` (`list`, `approve`, `reject`, `pick`); `change_id?` (approve / reject); `finding_id?` (pick: a `CONFLICTING_DECISIONS` finding id or the pick ticket id); `keep?` (`A`, `B`, a decision id, or `need_engineer`); `by_role` (every write); `note?`; `as_of?`; `include_answered?` (list) | list: `timeline` = open pick tickets first (options A / B each carry `source`: quotes, `said_at`, `source_kind`, `speaker_role`, `evidence_id`, `t_start`, and `impact`: `records`, `supersedes`, `told`, `schedule`, `work_done`), then ChangeRequests; `needs_human` + `human_question` while anything waits. pick: the loser stays on record as superseded history, its conflict findings resolve, the listed roles get the final answer in-app. A wrong role is an `error` Envelope; nothing changes |
 | `inbox` | write (mark read only), idempotent | `role`, `unread_only?`, `mark_read?` (ids or `["all"]`), `as_of?` | `timeline` = Notifications, newest first (`kind`, `title`, `body`, `ticket_id`, `interrupt`, `read`). In-app only: Strata never sends anything outside |
 
 The tool names are the contract names in CONTRACT §8. Clients namespace them by server, for
@@ -97,7 +98,10 @@ example `mcp__strata__where_is` in Claude, so they don't need a `strata_` prefix
 3. `ingest_capture(file, ticket_id=…)` to submit a photo as proof.
 4. `tickets(action="verify")` only as a role other than the doer: the two-person rule refuses the doer.
 5. `inbox(role=…)` for holds (`DO NOT CONNECT …`), released steps and verifications.
-6. Never say anything was "sent": notifications are in-app only ("queued in-app for the superintendent").
+6. `changes(action="list")` for what waits on the project manager: changes to approve or reject, and conflicting
+   decisions to pick between. Ask the person; never approve or pick on their behalf. Then
+   `changes(action="pick", finding_id=…, keep="A"|"B"|"need_engineer", by_role="project_manager")` records the pick.
+7. Never say anything was "sent": notifications are in-app only ("queued in-app for the superintendent").
 
 Strata never releases a gate step (energized, first start) by itself; the authorized role signs it off.
 

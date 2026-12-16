@@ -324,6 +324,38 @@ export interface Precheck {
   evidence_ids: string[]
 }
 
+export interface RecordChange {
+  record: string
+  ref?: string | null
+  before?: string | null
+  after?: string | null
+  text: string
+  evidence_ids: string[]
+}
+
+/** One side of a decision conflict: what was said, when, and where to hear it. */
+export interface DecisionSource {
+  decision_ids: string[]
+  quotes: string[]
+  said_at: ISODate
+  capture_id?: string | null
+  source_kind?: string | null
+  speaker_role?: string | null
+  evidence_id?: string | null
+  t_start?: number | null
+  t_end?: number | null
+  summary: string
+}
+
+/** What picking an option changes (records, superseded tickets, roles told, work already done). */
+export interface OptionImpact {
+  records: RecordChange[]
+  supersedes: string[]
+  told: string[]
+  schedule?: string | null
+  work_done: string
+}
+
 export interface TicketOption {
   id: string
   label: string
@@ -331,6 +363,8 @@ export interface TicketOption {
   owner_role?: string | null
   effect: string
   proof_kind?: string | null
+  source?: DecisionSource | null
+  impact?: OptionImpact | null
 }
 
 export interface TicketEvent {
@@ -347,6 +381,7 @@ export interface Ticket {
   kind: 'fix' | 'prerequisite' | 'promise' | 'pick' | 'records' | 'inspection' | 'gate' | 'proof_request'
   source: 'finding' | 'change' | 'promise' | 'dependency' | 'conflict' | 'closeout'
   source_id: string
+  source_ids?: string[]
   parent_id?: string | null
   children: string[]
   title: string

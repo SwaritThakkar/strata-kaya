@@ -4,7 +4,8 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { ListChecks, X } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { cx } from '../design/primitives'
-import { isWrongRoom, needByLine, primaryFor, proofVerdict, roleLabel, STATE_WORD, useWork, who } from '../app/tickets/work'
+import CourtCard from '../app/tickets/CourtCard'
+import { isPick, isWrongRoom, needByLine, pickLine, primaryFor, proofVerdict, roleLabel, STATE_WORD, useWork, who } from '../app/tickets/work'
 import type { Ticket } from '../types'
 import ProofCamera from './ProofCamera'
 import RoleSwitch from '../app/tickets/RoleSwitch'
@@ -122,14 +123,20 @@ function Task({ t }: { t: Ticket }) {
   const busy = useWork((s) => s.busy === t.id)
   const p = primaryFor(t, role)
   const verdict = t.state === 'proof_submitted' ? proofVerdict(t) : null
-  const line = verdict?.text ?? needByLine(t, tz) ?? STATE_WORD[t.state]
+  const pick = isPick(t)
+  const line = (pick && pickLine(t, tz)) || (verdict?.text ?? needByLine(t, tz) ?? STATE_WORD[t.state])
   const act = useWork.getState()
   const btn = 'inline-flex h-11 items-center justify-center rounded-control px-4 text-md font-medium transition-[background-color] duration-1 ease-out disabled:opacity-40'
   return (
     <li className="rounded-card border border-line bg-surface p-4 text-md">
-      {t.severity === 'critical' && <p className="text-md text-conflict">Critical</p>}
+      {t.severity === 'critical' && t.state !== 'verified' && <p className="text-md text-conflict">Critical</p>}
       <p className="text-md text-ink">{t.title}</p>
       <p className="mt-1 text-md text-ink-2">{line}</p>
+      {pick && (
+        <div className="mt-3">
+          <CourtCard t={t} touch />
+        </div>
+      )}
       {p && (
         <div className="mt-3 flex flex-wrap gap-2">
           {p.kind === 'proof' ? (
