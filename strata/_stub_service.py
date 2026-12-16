@@ -449,6 +449,9 @@ class StubStrata:
     def mark_notifications_read(self, role: str, ids: list[str] | None = None) -> Envelope:
         return self._env("mark_notifications_read", "STUB 0 marked read.", timeline=[{"marked": 0}])
 
+    def build_steps(self, action: str = "next", **_: Any) -> Envelope:
+        return self._env("build_steps", "STUB no instruction book.", status=Status.no_match, timeline=[])
+
     def demo_ingest(self, name: str, ticket_id: str | None = None, sim_time: datetime | None = None,
                     by_role: str | None = None) -> Envelope:
         return self._env("demo_ingest", f"STUB no demo capture '{name}'.", status=Status.no_match)

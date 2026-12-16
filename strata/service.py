@@ -26,6 +26,7 @@ from strata.ingest.planned import PlannedLoader
 from strata.ingest.project import capture_path, load_project, read_manifest, rel_to_project
 from strata.resolve.entity import EquipProfile, Mention, resolve
 from strata.resolve.text import alnum
+from strata.build_steps import BuildStepsMixin
 from strata.checklist import ChecklistMixin
 from strata.crew import CrewMixin
 from strata.deps import DepsMixin
@@ -39,8 +40,9 @@ from strata.schema import (
 TAG_LIKE = __import__("re").compile(r"^[A-Za-z]{1,6}[- ]?[0-9OIl]{1,4}[A-Za-z]{0,2}$")
 
 
-class Strata(ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixin, TicketMixin):
-    _ticket_sources = (DepsMixin._deps_source, TicketMixin._wrong_room_source, ChecklistMixin._cascade_source)
+class Strata(BuildStepsMixin, ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixin, TicketMixin):
+    _ticket_sources = (DepsMixin._deps_source, TicketMixin._wrong_room_source, ChecklistMixin._cascade_source,
+                      BuildStepsMixin._steps_source)
 
     def __init__(self, project_dir: str | Path, db_path: str | Path | None = None, provider: str = "auto"):
         self.project_dir = Path(project_dir).resolve()
@@ -224,7 +226,9 @@ class Strata(ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixin, TicketMixin):
                        device_id: str | None = None, location_hint: str | None = None,
                        note: str | None = None, ticket_id: str | None = None,
                        by_role: str | None = None, capture_id: str | None = None,
-                       hint_source: str | None = None) -> Envelope:
+                       hint_source: str | None = None, step_id: str | None = None) -> Envelope:
+        if step_id:  # Build Steps: this capture claims a step (strata/build_steps.py judges it)
+            return self._ingest_step(file, step_id, kind, sim_time, by_role, note, location_hint)
         if (kind.value if isinstance(kind, CaptureKind) else kind) == "flight":  # Site Fly (strata/fly.py)
             from strata import fly
             return fly.ingest_flight(self, file, sim_time=self._t(sim_time))
@@ -245,6 +249,23 @@ class Strata(ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixin, TicketMixin):
                         self._ticket_event(ticket_id, "submitted", by_role or tk.doer.role, None,
                                            cn.recorded_at if cn else self.now, capture_id=r["capture_id"])
             return self._ingest_env("ingest_capture", t0, r)
+
+    def _ingest_step(self, file, step_id, kind, sim_time, by_role, note, location_hint) -> Envelope:
+        from strata import build_steps
+        m = next((r for r in build_steps.manifest(self.project_dir) if file and (
+            str(file) in (r["capture_id"], r.get("file")) or (r.get("file") and str(file).endswith(r["file"])))), None)
+        if m is not None:  # a step capture from captures/steps (its read is cached in the manifest)
+            return self.prove_step(step_id, by_role, m.get("text"), m["capture_id"], sim_time or m["sim_time"])
+        p = self._resolve_path(file) if file else None
+        if p is None or p.suffix.lower() in (".txt", ".md"):
+            text = " ".join(x for x in (p.read_text() if p and p.exists() else None, note) if x)
+            return self.prove_step(step_id, by_role, text or None, None, sim_time)
+        env = self.ingest_capture(str(p), kind=kind, sim_time=sim_time, location_hint=location_hint, note=note)
+        if env.status == Status.error:
+            return env
+        cid = (env.timeline or [{}])[0].get("capture_id")
+        return self.prove_step(step_id, by_role, note, cid, (self.store.get_node(f"cap:{cid}").recorded_at
+                                                             if cid and self.store.get_node(f"cap:{cid}") else sim_time))
 
     def demo_ingest(self, name: str, ticket_id: str | None = None, sim_time: datetime | str | None = None,
                     by_role: str | None = None) -> Envelope:

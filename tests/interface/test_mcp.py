@@ -21,7 +21,7 @@ pytestmark = pytest.mark.anyio
 TOOLS = {
     "ingest_capture", "ingest_site_walk", "verify_location", "where_is", "what_was_decided",
     "get_changes", "site_snapshot", "explain_finding", "resolve_finding", "graph_context", "resolve_reference",
-    "ask_site", "tickets", "dependencies", "inbox", "changes", "checklist", "crew_scores", "site_fly",
+    "ask_site", "tickets", "dependencies", "inbox", "changes", "checklist", "crew_scores", "site_fly", "build_steps",
 }
 WRITERS = {"ingest_capture", "ingest_site_walk", "resolve_finding", "ask_site", "tickets", "inbox", "changes",
            "checklist", "site_fly"}

@@ -1,0 +1,34 @@
+element_id,type,name,area,level_id,room_id,grid,drawing_sheet,start,done,piece_mark,crew,x,y,w,h,note
+PAD-GEN-03,pad,Generator pad 3,yard,SITE,SITE-YARD-GEN,,C-101,2027-02-24,through:cylinder_test,,concrete_foreman,433,194,134,72,schedule A-1010
+GEN-03,equipment,Generator GEN-03,yard,SITE,SITE-YARD-GEN,,C-101,,,,,445,206,110,48,equipment chain (strata/deps.py)
+T-07,trench,Duct-bank trench T-07 to the building,yard,SITE,SITE-YARD-GEN,,C-101,2027-03-01,stake_out;excavate;inspected,,civil_foreman,492,266,16,184,daily report logs the inspection; no compaction test logged
+DB-07,duct_bank,Duct bank DB-07 (4 x 4in conduits),yard,SITE,SITE-YARD-GEN,,C-101,2027-03-05,through:encase,,electrical_foreman,496,268,8,180,
+F-C3,footing,Footing F-C3,dh101,L1,L1-DH-101,C/3,A-101,2027-02-25,through:pour,,concrete_foreman,272,162,36,36,
+F-C4,footing,Footing F-C4,dh101,L1,L1-DH-101,C/4,A-101,2027-02-26,through:pour,,concrete_foreman,272,362,36,36,
+F-D3,footing,Footing F-D3,dh101,L1,L1-DH-101,D/3,A-101,2027-02-08,through:cylinder_test,,concrete_foreman,422,162,36,36,
+F-D4,footing,Footing F-D4,dh101,L1,L1-DH-101,D/4,A-101,2027-02-08,through:cylinder_test,,concrete_foreman,422,362,36,36,
+AR-C3,anchor_rods,Anchor rods at C/3,dh101,L1,L1-DH-101,C/3,A-101,2027-02-27,through:survey,,steel_foreman,284,174,12,12,4 rods
+AR-C4,anchor_rods,Anchor rods at C/4,dh101,L1,L1-DH-101,C/4,A-101,2027-02-28,set_rods,,steel_foreman,284,374,12,12,4 rods
+AR-D3,anchor_rods,Anchor rods at D/3,dh101,L1,L1-DH-101,D/3,A-101,2027-02-10,through:survey,,steel_foreman,434,174,12,12,4 rods
+AR-D4,anchor_rods,Anchor rods at D/4,dh101,L1,L1-DH-101,D/4,A-101,2027-02-10,through:survey,,steel_foreman,434,374,12,12,4 rods
+C-C3,column,Column C-C3,dh101,L1,L1-DH-101,C/3,A-101,2027-03-11,,C-C3,steel_foreman,282,172,16,16,
+C-C4,column,Column C-C4,dh101,L1,L1-DH-101,C/4,A-101,2027-03-11,,C-C4,steel_foreman,282,372,16,16,
+C-D3,column,Column C-D3,dh101,L1,L1-DH-101,D/3,A-101,2027-03-01,through:inspected,C-D3,steel_foreman,432,172,16,16,
+C-D4,column,Column C-D4,dh101,L1,L1-DH-101,D/4,A-101,2027-03-01,through:inspected,C-D4,steel_foreman,432,372,16,16,
+GR-C3,grout,Base plate grout C/3,dh101,L1,L1-DH-101,C/3,A-101,2027-03-12,,,concrete_foreman,276,166,28,28,
+GR-C4,grout,Base plate grout C/4,dh101,L1,L1-DH-101,C/4,A-101,2027-03-12,,,concrete_foreman,276,366,28,28,
+GR-D3,grout,Base plate grout D/3,dh101,L1,L1-DH-101,D/3,A-101,2027-03-02,through:cured,,concrete_foreman,426,166,28,28,
+GR-D4,grout,Base plate grout D/4,dh101,L1,L1-DH-101,D/4,A-101,2027-03-02,through:cured,,concrete_foreman,426,366,28,28,
+B-2-11,beam,Beam B-2-11 (line 3),dh101,L1,L1-DH-101,C-D/3,A-101,2027-03-13,,B-2-11,steel_foreman,298,176,126,8,
+B-2-12,beam,Beam B-2-12 (line 4),dh101,L1,L1-DH-101,C-D/4,A-101,2027-03-13,,B-2-12,steel_foreman,298,376,126,8,
+B-2-13,beam,Beam B-2-13 (line C),dh101,L1,L1-DH-101,C/3-4,A-101,2027-03-13,,B-2-13,steel_foreman,286,188,8,184,
+B-2-14,beam,Beam B-2-14 (line D),dh101,L1,L1-DH-101,D/3-4,A-101,2027-03-08,,B-2-14,steel_foreman,436,188,8,184,
+B-2-15,beam,Beam B-2-15 (infill),dh101,L1,L1-DH-101,C.3/3-4,A-101,2027-03-15,,B-2-15,steel_foreman,336,184,8,192,
+B-2-16,beam,Beam B-2-16 (infill),dh101,L1,L1-DH-101,C.6/3-4,A-101,2027-03-15,,B-2-16,steel_foreman,386,184,8,192,
+DECK-2,deck,Roof deck bay C-D/3-4,dh101,L1,L1-DH-101,C-D/3-4,A-101,2027-03-17,,,steel_foreman,290,180,150,200,
+HKP-101-03,pad,Housekeeping pad for CRAH-101-03,dh101,L1,L1-DH-101,,A-101,2027-02-01,through:cylinder_test,,concrete_foreman,156,341,42,86,
+CRAH-101-03,equipment,CRAH-101-03,dh101,L1,L1-DH-101,,A-101,,,,,160,345,34,78,equipment chain (strata/deps.py)
+CHW-101-03,pipe,Chilled-water piping to CRAH-101-03,dh101,L1,L1-DH-101,,A-101,2027-03-04,through:rough_in,,mechanical_foreman,198,380,70,6,
+W-111-N,wall,North wall of Main Electrical Room 111,elec111,L1,L1-ELEC-111,,A-101,2027-03-01,through:framing,,drywall_foreman,590,334,300,12,
+CND-111-N,conduit,Conduit rough-in in wall W-111-N,elec111,L1,L1-ELEC-111,,A-101,2027-03-02,through:test,,electrical_foreman,600,350,280,5,
+FA-111-N,conduit,Fire-alarm rough-in in wall W-111-N,elec111,L1,L1-ELEC-111,,A-101,2027-03-02,through:test,,electrical_foreman,600,360,280,5,

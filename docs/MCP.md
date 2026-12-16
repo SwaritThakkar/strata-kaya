@@ -71,7 +71,7 @@ without an offset is read in the project's timezone.
 
 | Tool | Annotations | Arguments | Returns (Envelope fields that matter) |
 |---|---|---|---|
-| `ingest_capture` | write | `file` (path, absolute or project-relative) **or** `content_base64` + `filename`; `kind` (`photo`, `nameplate`, `slip`, `voice`, `meeting`, `video`, `whiteboard`, `document`); `sim_time`; `device_id`; `location_hint`; `note`; `ticket_id?` (the capture is that ticket's proof); `by_role?` | `findings` the capture caused, `graph_delta`, `evidence`, `actions`; with `ticket_id` the ticket moves to `proof_submitted` with a pre-check |
+| `ingest_capture` | write | `file` (path, absolute or project-relative) **or** `content_base64` + `filename`; `kind` (`photo`, `nameplate`, `slip`, `voice`, `meeting`, `video`, `whiteboard`, `document`); `sim_time`; `device_id`; `location_hint`; `note`; `ticket_id?` (the capture is that ticket's proof); `by_role?`; `step_id?` (Build Steps: the capture or `note` claims that step; judged in order) | `findings` the capture caused, `graph_delta`, `evidence`, `actions`; with `ticket_id` the ticket moves to `proof_submitted` with a pre-check |
 | `ingest_site_walk` | write | `file` or `content_base64` + `filename` (video or audio); `started_at`; `device_id` | as above; decisions heard in narration, evidence with `frame_ts` / `t_start` |
 | `verify_location` | read-only, idempotent | `room_id`, `as_of?` | one finding per item in or planned for the room: `VERIFIED_MATCH`, `WRONG_LOCATION`, `SPEC_MISMATCH`, `DECISION_NOT_IN_SYSTEM`, ... |
 | `where_is` | read-only, idempotent | `query` (tag, serial, PO, description), `as_of?` | a `LOCATED` finding; `timeline` of sightings and moves; `AMBIGUOUS_IDENTITY` with `candidates` when unsure |
@@ -90,6 +90,7 @@ without an offset is read in the project's timezone.
 | `checklist` | write, not idempotent | `action` (`list`, `cascade`, `ack`, `done`, `cant_do`); `role` (list); `change_id` (cascade); `ticket_id` + `by_role` (ack / done / cant_do); `note` (required for `cant_do`); `capture_id?` (done); `date?`; `as_of?` | list: `item` rows for the role by need-by (`status`: told, acked, late, never_acked, cant_do, to_check) and, for the project manager, `change` rows first (`total`, `done`, `late`, `never_acked`, `cant_do` with reasons, `closed`, `children`). An approved change opens one item per affected role; every child's state rolls up to the PM in-app |
 | `site_fly` | write, not idempotent | `action` (`list`, `status`, `get`, `request`); `flight_id` (get, status); `verdict?` (`match`, `updates`, `contradicts`, `unknown`; comma-separated), `t_from?`, `t_to?` (get, seconds); `area?`, `note?`, `by_role?` (request) | get: `timeline[0]` = the flight with `tags` (`t_start`, `t_end`, `label`, `room_id`, `planned_room_id`, `entity_id`, `verdict`, `boxes` [{t, bbox}], `evidence_ids` with frame_ts + bbox locators, and `finding_id` + `ticket_id` for updates / contradictions). status: per-flight progress while frames are read. request: an in-app ticket for the `drone_operator` role and the operator card (phone shown as text; Strata never dials or texts). Add a flight with `ingest_capture(kind="flight", file=…)` |
 | `crew_scores` | read-only, idempotent | `period?` (`all`, `week`, or an ISO date), `as_of?` | `timeline` = one `crew` row per role (`assigned`, `done_on_time`, `done_late`, `late`, `median_ack_h`, `first_pass`, `reopened`, `open_now`, `points`, `weeks`, `rank`, and `events`: the ticket events behind every number) plus a `rules` row. Fewer than 3 tasks: `note` = "not enough work yet", no rank |
+| `build_steps` | read-only, idempotent | `action` (`next`, `list`, `explain`, `why_blocked`); `element?` (element id or step id); `crew?` (a role: only its steps; `project_manager` / `superintendent` see all); `level?`; `area?` (`yard`, `dh101`, `elec111` or a room id); `as_of?` | the instruction book. `step` rows (`id`, `element`, `label`, `owner`, `date`, `state` = `done`/`ready`/`curing`/`waiting`/`caught`, `reason`, `rule`, `cite`, `proof`, `n`, `of`), `element` rows (`box` on `sheet`, `status`, `current`), `catch` rows (`wrong_piece`, `out_of_order`, `too_early`, `skipped`; `sentence`, `rule`, `ticket_id`, `fixed`), `risk` (3-day look-ahead), `crew` ("Next up: …"), `rule` (plain words for a trade crew), `progress`. Prove a step with `ingest_capture(step_id=…)` |
 
 The tool names are the contract names in CONTRACT §8. Clients namespace them by server, for
 example `mcp__strata__where_is` in Claude, so they don't need a `strata_` prefix.
@@ -113,6 +114,10 @@ example `mcp__strata__where_is` in Claude, so they don't need a `strata_` prefix
    content hash); `site_fly(action="status")` while it reads; `site_fly(action="get", flight_id=…, verdict="contradicts")`
    for what contradicts the records, then `tickets(action="get", ticket_id=…)`; `site_fly(action="request", area=…)` asks
    the drone operator in-app and returns their card (phone as text, never dialled).
+
+11. Build Steps: `build_steps(action="next", crew=…)` for "what do I do next?"; `build_steps(action="list", area=…)`
+   for the booklet (Step N of M, plan, catches, look-ahead); `build_steps(action="why_blocked", element=…)` for "why
+   can't we pour?"; `ingest_capture(step_id=…, note=… or file=…)` proves a step. Caught work becomes a ticket.
 
 Strata never releases a gate step (energized, first start) by itself; the authorized role signs it off.
 

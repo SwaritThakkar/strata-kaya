@@ -26,53 +26,9 @@ from strata.schema import (
     EdgeType, Envelope, FindingCode, Layer, NodeType, Party, ProofSpec, Severity, Status, Ticket, TicketOption,
 )
 
-# (step, Cx level, ITP point, default owner, proof kind, report type)
+from strata.templates import TEMPLATES, TYPE_TEMPLATE  # noqa: E402  (the one template library)
+
 _SITE = "site"
-TEMPLATES: dict[str, dict] = {
-    "pad_mounted": {"outdoor_storage_ok": True, "site": "pad_cured", "steps": [
-        ("pad_cured", None, None, "superintendent", "document_report", "cylinder break report at or above design strength"),
-        ("submittal_ok", None, None, "project_engineer", "record_change", None),
-        ("delivered", "L2", None, "receiving_clerk", "photo_room", None),
-        ("set", None, None, "rigging_crew", "photo_serial_room", None),
-        ("anchored", None, None, "rigging_crew", "document_report", "anchor inspection / torque log"),
-        ("inspected_L2", "L2", "hold", "commissioning_agent", "document_report", "L2 inspection report"),
-        ("connected", "L3", "witness", "electrical_foreman", "document_report", "termination report"),
-        ("tested", "L4", "hold", "commissioning_agent", "document_report", "load-bank / functional test report"),
-        ("energized", None, "gate", "superintendent", "signed_permit", "energization permit + LOTO removal")]},
-    "indoor_electrical": {"outdoor_storage_ok": False, "site": "room_ready", "steps": [
-        ("room_ready", None, None, "superintendent", "photo_room", None),
-        ("submittal_ok", None, None, "project_engineer", "record_change", None),
-        ("delivered", "L2", None, "receiving_clerk", "photo_room", None),
-        ("set", None, None, "rigging_crew", "photo_serial_room", None),
-        ("anchored", None, None, "rigging_crew", "document_report", "anchor inspection / torque log"),
-        ("inspected_L2", "L2", "hold", "commissioning_agent", "document_report", "L2 inspection report"),
-        ("connected", "L3", "witness", "electrical_foreman", "document_report", "termination report"),
-        ("tested", "L4", "hold", "commissioning_agent", "document_report", "megger / IR report"),
-        ("energized", None, "gate", "superintendent", "signed_permit", "energization permit + LOTO removal")]},
-    "battery_cabinet": {"outdoor_storage_ok": False, "site": "room_ready", "steps": [
-        ("room_ready", None, None, "superintendent", "photo_room", None),
-        ("submittal_ok", None, None, "project_engineer", "record_change", None),
-        ("delivered", "L2", None, "receiving_clerk", "photo_room", None),
-        ("set", None, None, "rigging_crew", "photo_serial_room", None),
-        ("anchored", None, None, "rigging_crew", "document_report", "anchor inspection / torque log"),
-        ("inspected_L2", "L2", "hold", "commissioning_agent", "document_report", "L2 inspection report"),
-        ("connected", None, None, "electrical_foreman", "document_report", "termination report"),
-        ("tested", "L4", "hold", "commissioning_agent", "document_report", "battery acceptance test report")]},
-    "mechanical": {"outdoor_storage_ok": False, "site": "room_ready", "steps": [
-        ("room_ready", None, None, "superintendent", "photo_room", None),
-        ("submittal_ok", None, None, "project_engineer", "record_change", None),
-        ("delivered", "L2", None, "receiving_clerk", "photo_room", None),
-        ("set", None, None, "rigging_crew", "photo_serial_room", None),
-        ("anchored", None, None, "rigging_crew", "document_report", "anchor inspection / torque log"),
-        ("inspected_L2", "L2", "hold", "commissioning_agent", "document_report", "L2 inspection report"),
-        ("connected", "L3", "witness", "mechanical_foreman", "document_report", "pipe + power report"),
-        ("tested", "L4", "hold", "commissioning_agent", "document_report", "functional test report"),
-        ("first_start", None, "gate", "superintendent", "signed_permit", "first start permit + LOTO removal")]},
-}
-TYPE_TEMPLATE = {"generator": "pad_mounted", "transformer": "pad_mounted", "mv_switchgear": "indoor_electrical",
-                 "lv_switchboard": "indoor_electrical", "ats": "indoor_electrical", "ups": "indoor_electrical",
-                 "pdu": "indoor_electrical", "busway": "indoor_electrical", "battery_cabinet": "battery_cabinet",
-                 "chiller": "mechanical", "crah": "mechanical", "pump": "mechanical"}
 CX_LEGEND = {"L1": "factory witness: not tracked in this data", "L2": "delivered and inspected",
              "L3": "connected (witness)", "L4": "tested (hold)", "L5": "integrated systems test: not tracked in this data"}
 SITE_STEPS = ("pad_cured", "room_ready")

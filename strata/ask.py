@@ -942,6 +942,8 @@ TASKS = re.compile(r"\b(my (tasks?|tickets?|work|jobs?|to-?do)|what'?s on me|wha
                    r"(what'?s|what is|anything) waiting on me|on my plate|on my (check)?list|my checklist)\b", re.I)
 BLOCKING = re.compile(r"\b(what'?s blocking|what is blocking|what blocks|who'?s blocking|who is blocking|"
                       r"what'?s holding up|what is holding up|why can'?t (we|they|i|the crew))\b", re.I)
+NEXT_STEP = re.compile(r"\b(what do i do next|what should i do next|what'?s next for me|what is next for me|"
+                       r"my next step|next step for me|what'?s my next step)\b", re.I)
 TICKET_READS = ("list", "get")
 
 
@@ -1166,6 +1168,15 @@ class AskAgent:
         rq = tidy(q)
 
         # 2c. work: "what's on me", "what's blocking X" (read-only tickets / dependencies, no model) ----------
+        if image is None and not forced and NEXT_STEP.search(q) and role:  # Build Steps: the next step card
+            env, _ = await self._run_step("build_steps", {"action": "next", "crew": role}, steps, envs, facts, say)
+            if env.status == Status.ok:
+                card = next((r for r in env.timeline or [] if r.get("kind") == "next"), None)
+                if card:
+                    facts.add(env.summary, [], "build_steps", weight=4)
+                return await self._emit_final(say, finish(text=env.summary, plain=True,
+                                                          follow=["What's on me?"] + ([f"What's blocking {card['element']}?"]
+                                                                                      if card else [])))
         if image is None and not forced and (TASKS.search(q) or BLOCKING.search(q)):
             work = await self._work(q, rq, role, vocab, tz, steps, envs, facts, say)
             if work is not None:
@@ -1246,7 +1257,13 @@ class AskAgent:
         """Tickets for the asking role, or the blocking sentence for an item. Read-only, deterministic."""
         if BLOCKING.search(q):
             tags, _ = vocab.find_tags(rq)
-            if not tags:
+            if not tags:  # a building element (Build Steps): "why can't we strip F-C4?"
+                m = re.search(r"\b([A-Z]{1,4}-[A-Z0-9]{1,4}(?:-[A-Z0-9]{1,4})?)\b", q.upper())
+                if m:
+                    env, _ = await self._run_step("build_steps", {"action": "why_blocked", "element": m.group(1)},
+                                                  steps, envs, facts, say)
+                    if env.status == Status.ok:
+                        return {"text": env.summary, "plain": True, "follow": ["What do I do next?"]}
                 return None  # no item named: the normal path answers it
             tag = tags[0]["tag"]
             env, _ = await self._run_step("dependencies", {"tag": tag}, steps, envs, facts, say)

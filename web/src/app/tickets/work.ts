@@ -14,6 +14,11 @@ export const ROLE_OPTIONS = [
   'electrical_foreman',
   'commissioning_agent',
   'receiving_clerk',
+  'civil_foreman',
+  'concrete_foreman',
+  'steel_foreman',
+  'drywall_foreman',
+  'special_inspector',
 ] as const
 export const who = (role: string) => role.replace(/_/g, ' ')
 export const roleLabel = (role: string) => who(role).replace(/^./, (c) => c.toUpperCase())

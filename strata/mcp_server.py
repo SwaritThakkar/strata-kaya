@@ -732,6 +732,11 @@ Which tool when:
    shows progress; site_fly(action="get", flight_id=..., verdict="contradicts") lists tags with their finding_id and
    ticket_id (follow up with tickets); site_fly(action="request", area=...) asks the drone operator in-app and returns
    the operator card with a phone shown as text. Never dial or text it.
+11. Build Steps (the instruction book for every trade): build_steps(action="next", crew=...) for "what do I do
+   next?"; build_steps(action="list", area=...) for the booklet (Step N of M, the plan, catches, look-ahead);
+   build_steps(action="why_blocked", element=...) for "why can't we pour / set / board?"; build_steps(action=
+   "explain", element=...) for one element. Prove a step with ingest_capture(step_id=..., file=... or note=...):
+   out-of-order, too-early, skipped and wrong-piece work is caught and becomes a ticket (tickets tool).
 Strata never releases a gate step (energized, first start): a person signs it off.
 """
 
@@ -825,6 +830,12 @@ async def ingest_capture(
                           "proof_submitted and Strata pre-checks the photo (tag, serial, room). A person still verifies."),
     ] = None,
     by_role: Annotated[str | None, Field(description="Role submitting the proof (defaults to the ticket's doer), e.g. 'rigging_crew'.")] = None,
+    step_id: Annotated[
+        str | None,
+        Field(description="A Build Steps step id ('bs:W-111-N:board', from build_steps): this capture claims that step "
+                          "is done. Strata judges it in order: it proves the step, or it is caught (out_of_order, "
+                          "too_early, skipped, wrong_piece) and a ticket opens. A text note can go in `note` with no file."),
+    ] = None,
     project_id: ProjectId = None,
     ctx: Context | None = None,
 ) -> EnvelopeResult:
@@ -848,6 +859,19 @@ async def ingest_capture(
         return to_result(denied)
     if by_role is not None and by_role not in ROLES:
         return to_result(error_envelope("ingest_capture", project_id, f"Unknown role '{by_role}'. Roles: {', '.join(ROLES)}."))
+
+    if step_id:  # Build Steps: the capture claims a step; SSE `step` + any ticket it opens
+        def prove(svc: Any, rt: ProjectRuntime) -> Any:
+            path = None
+            if file or content_base64:
+                path = str(resolve_input_file(rt, file, content_base64, filename)) if content_base64 or not \
+                    str(file).startswith("stc_") else file
+            return svc.ingest_capture(path, kind=CaptureKind(kind) if kind else None,
+                                      sim_time=parse_dt(sim_time, rt.tz, "sim_time"), by_role=by_role, note=note,
+                                      location_hint=location_hint, step_id=step_id)
+        env = await asyncio.to_thread(run_ticket_write, "ingest_capture", project_id, prove)
+        publish_step(project_id, env)
+        return to_result(env)
 
     if kind == "flight":  # Site Fly: model reads run off the engine thread, progress on the stream
         from strata.fly_ops import ingest_flight_call
@@ -1518,6 +1542,73 @@ async def crew_scores(
     rather than judging it.
     """
     env = await asyncio.to_thread(crew_call, project_id, period=period, as_of=as_of)
+    return to_result(env)
+
+
+# ---------------------------------------------------------------- Build Steps (the instruction book)
+
+BuildActionLit = Literal["next", "list", "explain", "why_blocked"]
+
+
+def publish_step(project_id: str | None, env: Envelope) -> None:
+    """SSE `step` {source, step: row} after a step capture is judged."""
+    if env.status == Status.error:
+        return
+    try:
+        rt = get_runtime(env.project_id or project_id)
+    except ProjectNotFound:
+        return
+    for r in env.timeline or []:
+        if isinstance(r, dict) and r.get("kind") == "proof":
+            rt.publish("step", {"source": "ingest_capture", "step": r})
+
+
+def build_steps_call(action: str, project_id: str | None, *, element: str | None = None, crew: str | None = None,
+                     level: str | None = None, area: str | None = None, as_of: str | None = None,
+                     step_id: str | None = None) -> Envelope:
+    """Shared by the MCP `build_steps` tool and the REST /steps and /elements routes."""
+    if action not in ("next", "list", "explain", "why_blocked"):
+        return error_envelope("build_steps", project_id, f"Unknown action '{action}'. Use next, list, explain or why_blocked.")
+    bad = _role_error("build_steps", project_id, crew, "crew")
+    if bad:
+        return bad
+    return run_tool("build_steps", project_id, lambda svc, rt: svc.build_steps(
+        action, element=element, crew=crew, level=level, area=area, step_id=step_id,
+        as_of=parse_dt(as_of, rt.tz, "as_of")))
+
+
+@mcp.tool(title="Build Steps: the site's instruction book, every trade", annotations=READ)
+async def build_steps(
+    action: Annotated[BuildActionLit, Field(description="next (the next ready step, plus one 'next up' row per crew) | "
+                                                        "list (every step in scope, Step N of M, the plan's elements, "
+                                                        "catches, look-ahead risks, progress per trade; for a trade "
+                                                        "crew also 'rules for my trade') | explain (one element: its "
+                                                        "chain, links, captures, catches, KG place) | why_blocked "
+                                                        "(the blocking sentence for an element or step)")],
+    element: Annotated[str | None, Field(description="Element id (e.g. 'W-111-N', 'F-C4', 'B-2-14', 'T-07', "
+                                                     "'CRAH-101-03') or a step id ('bs:F-C4:strip').")] = None,
+    crew: Annotated[str | None, Field(description="A role: only that crew's steps (and, in list, the rules for its "
+                                                  "trade). project_manager / superintendent see the whole book.")] = None,
+    level: Annotated[str | None, Field(description="Level id, e.g. 'L1' or 'SITE'.")] = None,
+    area: Annotated[str | None, Field(description="Area id ('yard', 'dh101', 'elec111') or a room id.")] = None,
+    as_of: IsoTime = None,
+    project_id: ProjectId = None,
+) -> EnvelopeResult:
+    """The whole site as an instruction book: every element (footing, column, beam, wall, trench, duct bank, pipe,
+    equipment) has its ordered steps from one template library (6 trades, rules cited: OSHA 1926 Subpart R, ACI,
+    IBC inspection holds), linked across elements (a beam needs both columns bolted; board needs the rough-in
+    inspected) and to the equipment chains of `dependencies`.
+
+    Rows (timeline): `step` {id, element, label, owner, date, state: done | ready | curing | waiting | caught,
+    reason, rule, cite, proof, n, of}; `element` {id, box (plan x,y,w,h on `sheet`), status, current}; `catch`
+    {catch: wrong_piece | out_of_order | too_early | skipped, sentence, rule, cite, capture_id, ticket_id, fixed};
+    `risk` (look-ahead: due in 3 days with an unproven blocker); `crew` {role, sentence 'Next up: ...'}; `rule`
+    (plain words, for a trade crew); `progress`. Every catch is a ticket: follow up with tickets(action="get").
+    To prove a step use ingest_capture(step_id=..., file=... or note=...): Strata judges the order; it never
+    marks a step done on its own.
+    """
+    env = await asyncio.to_thread(build_steps_call, action, project_id, element=element, crew=crew, level=level,
+                                  area=area, as_of=as_of)
     return to_result(env)
 
 

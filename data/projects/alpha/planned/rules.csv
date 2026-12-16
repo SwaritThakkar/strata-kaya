@@ -1,0 +1,49 @@
+from_element,from_step,to_element,to_step,kind,rule,note
+T-07,excavate,DB-07,place_conduit,supports,,conduits go into the open trench
+T-07,compaction_test,DB-07,place_conduit,supports,compaction,bedding on tested subgrade
+DB-07,encase,T-07,backfill,encloses,ibc_110,backfill buries the duct bank
+PAD-GEN-03,cylinder_test,GEN-03,set,cure_wait,aci_308,the generator sits on a cured pad
+AR-C3,set_rods,F-C3,pour,inspection_hold,osha_755a1,rods are cast in
+AR-C4,set_rods,F-C4,pour,inspection_hold,osha_755a1,rods are cast in
+AR-D3,set_rods,F-D3,pour,inspection_hold,osha_755a1,rods are cast in
+AR-D4,set_rods,F-D4,pour,inspection_hold,osha_755a1,rods are cast in
+F-C3,strip,AR-C3,survey,trade_follows,,
+F-C4,strip,AR-C4,survey,trade_follows,,
+F-D3,strip,AR-D3,survey,trade_follows,,
+F-D4,strip,AR-D4,survey,trade_follows,,
+F-C3,cylinder_test,C-C3,set,cure_wait,osha_752a1,75% strength before steel
+F-C4,cylinder_test,C-C4,set,cure_wait,osha_752a1,75% strength before steel
+F-D3,cylinder_test,C-D3,set,cure_wait,osha_752a1,75% strength before steel
+F-D4,cylinder_test,C-D4,set,cure_wait,osha_752a1,75% strength before steel
+AR-C3,survey,C-C3,set,inspection_hold,osha_752b,
+AR-C4,survey,C-C4,set,inspection_hold,osha_752b,
+AR-D3,survey,C-D3,set,inspection_hold,osha_752b,
+AR-D4,survey,C-D4,set,inspection_hold,osha_752b,
+C-C3,plumb,GR-C3,grout,trade_follows,,
+C-C4,plumb,GR-C4,grout,trade_follows,,
+C-D3,plumb,GR-D3,grout,trade_follows,,
+C-D4,plumb,GR-D4,grout,trade_follows,,
+C-C3,bolt_up,B-2-11,set,supports,,
+C-D3,bolt_up,B-2-11,set,supports,,
+C-C4,bolt_up,B-2-12,set,supports,,
+C-D4,bolt_up,B-2-12,set,supports,,
+C-C3,bolt_up,B-2-13,set,supports,,
+C-C4,bolt_up,B-2-13,set,supports,,
+C-D3,bolt_up,B-2-14,set,supports,,
+C-D4,bolt_up,B-2-14,set,supports,,
+B-2-11,two_bolts,B-2-15,set,supports,osha_756a1,
+B-2-12,two_bolts,B-2-15,set,supports,osha_756a1,
+B-2-11,two_bolts,B-2-16,set,supports,osha_756a1,
+B-2-12,two_bolts,B-2-16,set,supports,osha_756a1,
+B-2-11,bolt_up,DECK-2,land,supports,osha_754e,
+B-2-12,bolt_up,DECK-2,land,supports,osha_754e,
+B-2-13,bolt_up,DECK-2,land,supports,osha_754e,
+B-2-14,bolt_up,DECK-2,land,supports,osha_754e,
+B-2-15,bolt_up,DECK-2,land,supports,osha_754e,
+B-2-16,bolt_up,DECK-2,land,supports,osha_754e,
+HKP-101-03,cylinder_test,CRAH-101-03,set,cure_wait,aci_308,
+CHW-101-03,inspected,CRAH-101-03,connected,inspection_hold,pressure,pipe tested before hook-up
+W-111-N,framing,CND-111-N,rough_in,supports,,
+W-111-N,framing,FA-111-N,rough_in,supports,,
+CND-111-N,inspected,W-111-N,board,encloses,ibc_110,no close-in before the rough-in sign-off
+FA-111-N,inspected,W-111-N,board,encloses,ibc_110,no close-in before the rough-in sign-off

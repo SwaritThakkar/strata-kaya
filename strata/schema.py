@@ -262,7 +262,8 @@ class AskAnswer(BaseModel):
 
 ROLES = ("project_manager", "superintendent", "receiving_clerk", "rigging_crew", "project_engineer",
          "mechanical_foreman", "electrical_foreman", "mep_coordinator", "warehouse_lead", "commissioning_agent",
-         "drone_operator")  # Site Fly: flies the site on request (in-app ticket only)
+         "drone_operator",  # Site Fly: flies the site on request (in-app ticket only)
+         "civil_foreman", "concrete_foreman", "steel_foreman", "drywall_foreman", "special_inspector")  # Build Steps
 
 
 class RecordChange(BaseModel):

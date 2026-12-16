@@ -84,3 +84,11 @@
 .sheet canvas {
   outline: none;
 }
+
+/* Steps plan: state tones from the tokens (no new hues) */
+:root {
+  --steps-bad: rgb(var(--c-conflict));
+  --steps-on: rgb(var(--c-decision));
+  --steps-done: rgb(var(--c-ink-3));
+  --steps-todo: rgb(var(--c-ink-2));
+}

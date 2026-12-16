@@ -12,7 +12,7 @@ from pathlib import Path
 
 from strata.service import Strata
 
-SECTIONS = ("engine", "deps", "wrong_room", "court", "brief", "promises")
+SECTIONS = ("engine", "deps", "wrong_room", "court", "brief", "promises", "steps")
 ROOT = Path(__file__).resolve().parents[1]
 
 

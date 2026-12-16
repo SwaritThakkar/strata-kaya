@@ -446,5 +446,310 @@
   }
  ],
  "brief": [],
- "promises": []
+ "promises": [],
+ "steps": [
+  {
+   "id": "S1",
+   "as_of": "2027-03-10T18:00",
+   "call": "build_steps",
+   "args": {
+    "action": "list"
+   },
+   "match": {
+    "kind": "catch",
+    "step": "bs:F-C4:strip"
+   },
+   "expect": {
+    "catch": "too_early",
+    "day": 2,
+    "wait": 7,
+    "capture_id": "stc_01",
+    "blocking": "bs:F-C4:cylinder_test"
+   },
+   "why": "10_build_steps.md planted 2: voice note 'stripped forms on F-C4' on day 2 of a 7-day cure (ACI 308, project spec)"
+  },
+  {
+   "id": "S2",
+   "as_of": "2027-03-10T18:00",
+   "call": "build_steps",
+   "args": {
+    "action": "list"
+   },
+   "match": {
+    "kind": "catch",
+    "step": "bs:W-111-N:board"
+   },
+   "expect": {
+    "catch": "out_of_order",
+    "blocking": "bs:CND-111-N:inspected",
+    "capture_id": "stc_02"
+   },
+   "why": "planted 1: W-111-N boarded before the rough-in inspection (IBC 110.1)"
+  },
+  {
+   "id": "S3",
+   "as_of": "2027-03-10T18:00",
+   "call": "build_steps",
+   "args": {
+    "action": "list"
+   },
+   "match": {
+    "kind": "catch",
+    "step": "bs:B-2-14:set"
+   },
+   "expect": {
+    "catch": "wrong_piece",
+    "piece_read": "B-2-15",
+    "piece_planned": "B-2-14",
+    "capture_id": "stc_03"
+   },
+   "why": "planted 3: piece-mark photo at D/3-4 reads B-2-15 where B-2-14 belongs"
+  },
+  {
+   "id": "S4",
+   "as_of": "2027-03-10T18:00",
+   "call": "build_steps",
+   "args": {
+    "action": "list"
+   },
+   "match": {
+    "kind": "catch",
+    "step": "bs:T-07:backfill"
+   },
+   "expect": {
+    "catch": "skipped",
+    "blocking": "bs:T-07:compaction_test",
+    "capture_id": "stc_06"
+   },
+   "why": "planted 4: T-07 backfilled with no compaction test logged (the daily report logs the inspection only)"
+  },
+  {
+   "id": "S5",
+   "as_of": "2027-03-10T18:00",
+   "call": "build_steps",
+   "args": {
+    "action": "list"
+   },
+   "match": {
+    "kind": "step",
+    "id": "bs:F-C3:strip"
+   },
+   "expect": {
+    "state": "done",
+    "source": "observation"
+   },
+   "why": "near-miss on a sibling in the same data: F-C3 stripped on day 8 of 7: in order, must not fire"
+  },
+  {
+   "id": "S6",
+   "as_of": "2027-03-10T18:00",
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "source_id": "steps:stc_01:bs:F-C4:strip"
+   },
+   "expect": {
+    "kind": "fix",
+    "doer.role": "special_inspector",
+    "proof.kind": "document_report",
+    "step_id": "bs:F-C4:cylinder_test",
+    "need_by_basis": "C-C4 set column on Thu 11 Mar",
+    "blocks.0": "bs:F-C4:strip"
+   },
+   "why": "each catch is a ticket with an owner, a proof and a need-by from the next dated step downstream"
+  },
+  {
+   "id": "S7",
+   "as_of": "2027-03-10T18:00",
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "source_id": "steps:stc_03:bs:B-2-14:set"
+   },
+   "expect": {
+    "doer.role": "steel_foreman",
+    "proof.kind": "photo_serial_room",
+    "step_id": "bs:B-2-14:set"
+   },
+   "why": "wrong piece: the steel foreman swaps it; the proof is a photo of the right piece mark in place"
+  },
+  {
+   "id": "S8",
+   "as_of": "2027-03-10T18:00",
+   "call": "build_steps",
+   "args": {
+    "action": "list"
+   },
+   "match": {
+    "kind": "risk",
+    "blocking": "bs:CND-111-N:inspected"
+   },
+   "expect": {
+    "step": "bs:W-111-N:tape",
+    "owner": "special_inspector"
+   },
+   "why": "look-ahead: W-111-N tape is due within 3 days and the rough-in inspection (due 8 Mar) is not proven"
+  },
+  {
+   "id": "S9",
+   "as_of": "2027-03-10T18:00",
+   "call": "list_tickets",
+   "args": {
+    "state": "all",
+    "flat": true
+   },
+   "match": {
+    "source_id": "steps:lookahead:bs:CHW-101-03:inspected<-bs:CHW-101-03:pressure_test"
+   },
+   "expect": {
+    "kind": "prerequisite",
+    "doer.role": "mechanical_foreman",
+    "state": "assigned"
+   },
+   "why": "look-ahead ticket: the CHW pressure test (due 8 Mar) blocks the pipe inspection, then CRAH-101-03 connect"
+  },
+  {
+   "id": "N1",
+   "as_of": "2027-03-09T12:00",
+   "call": "build_steps",
+   "args": {
+    "action": "list",
+    "captures": [
+     {
+      "capture_id": "nm1a",
+      "sim_time": "2027-03-08T16:00:00-05:00",
+      "kind": "voice",
+      "text": "Rough-in inspection passed CND-111-N and FA-111-N."
+     },
+     {
+      "capture_id": "nm1b",
+      "sim_time": "2027-03-09T08:00:00-05:00",
+      "kind": "voice",
+      "text": "W-111-N board hung, first layer."
+     }
+    ]
+   },
+   "match": {
+    "kind": "step",
+    "id": "bs:W-111-N:board"
+   },
+   "expect": {
+    "state": "done",
+    "source": "observation"
+   },
+   "why": "near-miss 1: boarded the day after the rough-in sign-off: must not fire"
+  },
+  {
+   "id": "N2",
+   "as_of": "2027-03-10T12:00",
+   "call": "build_steps",
+   "args": {
+    "action": "list",
+    "captures": [
+     {
+      "capture_id": "nm2",
+      "sim_time": "2027-03-10T08:00:00-05:00",
+      "kind": "voice",
+      "text": "Stripped the forms on F-C4 this morning, day 8."
+     }
+    ]
+   },
+   "match": {
+    "kind": "step",
+    "id": "bs:F-C4:strip"
+   },
+   "expect": {
+    "state": "done",
+    "source": "observation"
+   },
+   "why": "near-miss 2: stripped on day 8 of a 7-day cure: must not fire"
+  },
+  {
+   "id": "N3",
+   "as_of": "2027-03-08T12:00",
+   "call": "build_steps",
+   "args": {
+    "action": "list",
+    "captures": [
+     {
+      "capture_id": "nm3",
+      "sim_time": "2027-03-08T10:20:00-05:00",
+      "kind": "voice",
+      "text": "PIECE MARK B-2-14",
+      "location_hint": "D/3-4"
+     }
+    ]
+   },
+   "match": {
+    "kind": "step",
+    "id": "bs:B-2-14:set"
+   },
+   "expect": {
+    "state": "done",
+    "source": "observation"
+   },
+   "why": "near-miss 3: the correct piece at D/3-4: must not fire"
+  },
+  {
+   "id": "N4",
+   "as_of": "2027-03-09T18:00",
+   "call": "build_steps",
+   "args": {
+    "action": "list",
+    "captures": [
+     {
+      "capture_id": "nm4a",
+      "sim_time": "2027-03-04T15:00:00-05:00",
+      "kind": "voice",
+      "text": "Compaction test T-07 passed, 96% modified Proctor."
+     },
+     {
+      "capture_id": "nm4b",
+      "sim_time": "2027-03-09T14:00:00-05:00",
+      "kind": "voice",
+      "text": "Backfill T-07 complete."
+     }
+    ]
+   },
+   "match": {
+    "kind": "step",
+    "id": "bs:T-07:backfill"
+   },
+   "expect": {
+    "state": "done",
+    "source": "observation"
+   },
+   "why": "near-miss 4: compaction test logged first: must not fire"
+  },
+  {
+   "id": "N5",
+   "as_of": "2027-03-09T18:00",
+   "call": "build_steps",
+   "args": {
+    "action": "list",
+    "captures": [
+     {
+      "capture_id": "nm5",
+      "sim_time": "2027-03-09T14:00:00-05:00",
+      "kind": "voice",
+      "text": "Crew tidied up around the yard, all good."
+     }
+    ]
+   },
+   "match": {
+    "kind": "read",
+    "capture_id": "nm5"
+   },
+   "expect": {
+    "verdict": "unread"
+   },
+   "why": "unknown never counts as wrong: a note that names no element is not judged"
+  }
+ ]
 }

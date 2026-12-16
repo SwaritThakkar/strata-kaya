@@ -1,11 +1,12 @@
 // The console (/app) for project managers. Five places, one rail:
-// Today (what needs attention), Site (floor plans), Graph (the knowledge graph), Timeline, Records.
+// Today (what needs attention), Site (floor plans), Graph (the knowledge graph), Timeline, Records, Steps (the
+// instruction book), Checklist, Crew, Site Fly.
 // Ask is always one keystroke away in a side drawer.
 import { BracketsCurly, ChatCircleText, ClockCounterClockwise, Graph, ListChecks, MagnifyingGlass, MapTrifold, Moon, Sun, Table, CheckSquare, UsersThree } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { lazy, Suspense, useEffect } from 'react'
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { AirplaneInFlight } from '@phosphor-icons/react'
+import { AirplaneInFlight, Stack } from '@phosphor-icons/react'
 import { API_URL } from '../api/client'
 import { cx, IconButton, Keycap } from '../design/primitives'
 import { setTheme, useResolvedTheme } from '../design/theme'
@@ -25,6 +26,7 @@ import SiteView from './views/SiteView'
 import TimelineView from './views/TimelineView'
 import Today from './views/Today'
 import FlyView from './views/FlyView'
+import StepsView from './steps/StepsView'
 
 const GraphView = lazy(() => import('./graph/GraphView'))
 const AskPanel = lazy(() => import('../ask/AskPanel'))
@@ -35,6 +37,7 @@ const PLACES = [
   { to: '/app/graph', label: 'Graph', icon: Graph, key: '3' },
   { to: '/app/timeline', label: 'Timeline', icon: ClockCounterClockwise, key: '4' },
   { to: '/app/records', label: 'Records', icon: Table, key: '5' },
+  { to: '/app/steps', label: 'Steps', icon: Stack, key: '6' },
   { to: '/app/checklist', label: 'Checklist', icon: CheckSquare, key: '7' },
   { to: '/app/crew', label: 'Crew', icon: UsersThree, key: '9' },
   { to: '/app/fly', label: 'Site Fly', icon: AirplaneInFlight, key: '8' },
@@ -133,6 +136,7 @@ export default function Console() {
               <Route path="checklist" element={<ChecklistView />} />
               <Route path="crew" element={<CrewView />} />
               <Route path="fly" element={<FlyView />} />
+              <Route path="steps" element={<StepsView />} />
             </Routes>
           ) : status === 'waking' ? (
             <Waking />

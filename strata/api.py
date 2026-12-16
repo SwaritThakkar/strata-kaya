@@ -29,7 +29,9 @@ from strata.mcp_server import (
     ProjectNotFound,
     ProjectRuntime,
     _guarded,
+    build_steps_call,
     changes_call,
+    publish_step,
     checklist_call,
     crew_call,
     demo_entry_for,
@@ -547,6 +549,51 @@ async def crew(pid: str, period: str | None = None, as_of: str | None = None) ->
     return respond(await asyncio.to_thread(crew_call, pid, period=period or None, as_of=as_of or None))
 
 
+# ---------------------------------------------------------------- Build Steps (MCP `build_steps` twin)
+
+
+@app.get("/api/projects/{pid}/steps")
+async def steps(pid: str, action: str = "list", element: str | None = None, crew: str | None = None,
+                level: str | None = None, area: str | None = None, as_of: str | None = None) -> JSONResponse:
+    """The instruction book: action=list (booklet, plan elements, catches, risks, progress) or next (crew rows)."""
+    return respond(await asyncio.to_thread(build_steps_call, action, pid, element=element or None, crew=crew or None,
+                                           level=level or None, area=area or None, as_of=as_of or None))
+
+
+@app.get("/api/projects/{pid}/steps/{step_id}")
+async def step(pid: str, step_id: str, view: str = "explain", as_of: str | None = None) -> JSONResponse:
+    """One step: its element's chain, evidence and why it is blocked (view=why_blocked for the sentence only)."""
+    return respond(await asyncio.to_thread(build_steps_call, "why_blocked" if view == "why_blocked" else "explain",
+                                           pid, element=step_id, step_id=step_id, as_of=as_of or None))
+
+
+@app.get("/api/projects/{pid}/elements/{eid}")
+async def element(pid: str, eid: str, as_of: str | None = None) -> JSONResponse:
+    return respond(await asyncio.to_thread(build_steps_call, "explain", pid, element=eid, as_of=as_of or None))
+
+
+class StepProofBody(BaseModel):
+    by_role: str
+    note: str | None = None
+    capture_id: str | None = None  # a step capture from captures/steps (stage kit)
+    sim_time: str | None = None
+
+
+@app.post("/api/projects/{pid}/steps/{step_id}/proof")
+async def step_proof(pid: str, step_id: str, body: StepProofBody) -> JSONResponse:
+    """Prove a step (ingest_capture with step_id): judged in order, caught work opens a ticket. SSE `step`."""
+    if body.by_role not in ROLES:
+        return respond(error_envelope("ingest_capture", pid, f"Unknown role '{body.by_role}'."), 422)
+
+    def fn(svc, rt):
+        from strata.mcp_server import parse_dt
+        return svc.ingest_capture(body.capture_id, by_role=body.by_role, note=body.note, step_id=step_id,
+                                  sim_time=parse_dt(body.sim_time, rt.tz, "sim_time"))
+    env = await asyncio.to_thread(run_ticket_write, "ingest_capture", pid, fn)
+    publish_step(pid, env)
+    return respond(env)
+
+
 # ---------------------------------------------------------------- Site Fly (drone flights; MCP `site_fly` twin)
 
 
@@ -735,6 +782,7 @@ async def stream(pid: str, request: Request) -> EventSourceResponse | JSONRespon
     - `replay_started` / `replay_progress` {step,total,capture_id,sim_time} / `replay_done`
     - `ticket`           {source, ticket: Ticket}: after any ticket write (MCP or REST)
     - `notification`     {source, notification: Notification}: each new in-app message (never sent outside)
+    - `step`             {source, step: row}: a step capture was judged (proved, or caught with its ticket)
     """
     rt = _rt(pid)
     if isinstance(rt, JSONResponse):
