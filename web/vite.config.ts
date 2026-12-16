@@ -8,10 +8,16 @@ export default defineConfig({
     chunkSizeWarningLimit: 1600,
     rollupOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes('/node_modules/sigma') || id.includes('/node_modules/graphology')) return 'graph'
-          if (id.includes('/node_modules/framer-motion')) return 'motion'
-          if (id.includes('/node_modules/wavesurfer.js')) return 'wavesurfer'
+        // same named chunks as before, plus react on its own (highest priority) so a page that
+        // never uses framer-motion does not download it just to get react
+        codeSplitting: {
+          groups: [
+            // (vite's preload helper rides along, otherwise it lands in whichever chunk is first)
+            { name: 'react', test: /\/node_modules\/(react|react-dom|scheduler)\/|vite\/preload-helper/, priority: 30 },
+            { name: 'graph', test: /\/node_modules\/(sigma|graphology)/, priority: 20 },
+            { name: 'motion', test: /\/node_modules\/framer-motion/, priority: 20 },
+            { name: 'wavesurfer', test: /\/node_modules\/wavesurfer\.js/, priority: 20 },
+          ],
         },
       },
     },

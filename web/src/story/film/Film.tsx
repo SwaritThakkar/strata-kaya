@@ -12,7 +12,8 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { StoryData } from '../data'
 import { buildWorld, setLeader, type Built } from './build'
 import { buildKeys, CameraPath } from './camera'
-import { ease, film, lerp, span, win } from './clock'
+import { ease, film, lerp, smoother, span, win } from './clock'
+import { portraitCam, quadMatrix, SHEET_CORNERS, SHEET_Y, type Pt } from './sheetQuad'
 import { BUILDING, FLOOR, loadPlans, sheetMask, S, CX, CY, type LevelId, type Plans } from './sheets'
 
 export type FilmLabels = Record<string, HTMLElement | null>
@@ -288,6 +289,62 @@ function useAssets(onLoad?: (n: number) => void) {
   return assets
 }
 
+// dust drifting through the desk lamp: thousands of motes over the sheet, only the ones in the beam show
+function makeDust(n: number) {
+  const pos = new Float32Array(n * 3)
+  const seed = new Float32Array(n)
+  for (let i = 0; i < n; i++) {
+    // over the sheet only (it spans x -40.5..57, z -27.4..39.6), never over the bare desk
+    pos[i * 3] = -38 + Math.random() * 93
+    pos[i * 3 + 1] = Math.random() * 28
+    pos[i * 3 + 2] = -25 + Math.random() * 63
+    seed[i] = Math.random()
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+  g.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1))
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 }, uI: { value: 0 }, uLamp: { value: new THREE.Vector3() }, uDir: { value: new THREE.Vector3(0, -1, 0) }, uPx: { value: 1 } },
+    vertexShader: /* glsl */ `
+      attribute float aSeed; uniform float uTime; uniform vec3 uLamp; uniform vec3 uDir; uniform float uPx;
+      varying float vA;
+      void main(){
+        vec3 p = position; float s = aSeed;
+        p.x += sin(uTime * 0.11 + s * 12.0) * 2.2 + sin(uTime * 0.047 + s * 31.0) * 3.0;
+        p.z += cos(uTime * 0.09 + s * 17.0) * 2.2;
+        p.y = mod(p.y + uTime * (0.18 + 0.3 * fract(s * 7.3)), 28.0) + 0.4;
+        vec3 d = p - uLamp;
+        float beam = smoothstep(0.915, 0.985, dot(normalize(d), uDir));
+        // brighter near the paper where the pool of light is, gone at the very top
+        float fall = smoothstep(28.0, 12.0, p.y) * smoothstep(0.2, 2.5, p.y);
+        vA = beam * fall * (0.55 + 0.45 * sin(uTime * 0.9 + s * 40.0));
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_PointSize = (2.0 + 2.4 * fract(s * 3.1)) * uPx * (260.0 / -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform float uI; varying float vA;
+      void main(){
+        float r = length(gl_PointCoord - 0.5) * 2.0;
+        float a = 1.0 - smoothstep(0.0, 1.0, r);
+        gl_FragColor = vec4(vec3(1.0, 0.84, 0.62) * 1.25, a * a * vA * uI * 0.38);
+      }`,
+  })
+  const pts = new THREE.Points(g, mat)
+  pts.frustumCulled = false
+  pts.renderOrder = 25
+  return { pts, mat }
+}
+
+const LAMP_COOL = new THREE.Color(1, 0.6, 0.3)
+const LAMP_WARM = new THREE.Color('#ffefd9')
+const LAMP_FROM = new THREE.Vector3(-60, 0, 8)
+/** over CRAH-101-03 and the note, sheet (300, 470) */
+const LAMP_REST = new THREE.Vector3((300 - CX) * S, 0, (470 - CY) * S)
+
 const LABEL_SPOTS: Record<string, [number, number, number]> = {
   'w-gen': [-87.8, 7.2, -37.1],
   'w-tx': [-33, 5.2, -41.1],
@@ -309,6 +366,9 @@ function World({ data, labels, onReady, onLoad, quality }: Props) {
   const readyFrames = useRef(0)
   const loupeW = useRef(0)
   const lastRoom = useRef('')
+  const sheetCss = useRef({ m: '', v: '' })
+  const dust = useMemo(() => makeDust(film.mobile ? 900 : 2000), [])
+  useEffect(() => () => dust.pts.geometry.dispose(), [dust])
   const hi = quality === 'high'
 
   // loupe: a second camera rendering the x-ray state into a texture
@@ -397,6 +457,9 @@ function World({ data, labels, onReady, onLoad, quality }: Props) {
     if (!B) return
     const dt = Math.min(dtRaw, 1 / 20)
     if (!film.capture) film.time += dt
+    if (film.capture) film.intro = 99
+    else if (film.lit) film.intro += dt
+    const I = film.intro
     const p = film.p
     const s = S0.current
     compute(p, s, B.layout)
@@ -406,9 +469,10 @@ function World({ data, labels, onReady, onLoad, quality }: Props) {
     // pointer (desk lamp + loupe); touch and idle drift along a slow figure
     const P = film.pointer
     if (!P.inside || film.mobile) {
+      // a slow figure over the sheet itself, so the lamp keeps finding the drawing
       const tt = film.time * 0.22
-      P.tx = 0.25 + Math.sin(tt) * 0.32
-      P.ty = 0.05 + Math.sin(tt * 1.7) * 0.28
+      P.tx = 0.1 + Math.sin(tt) * 0.42
+      P.ty = -0.5 + Math.sin(tt * 1.7) * 0.16
     }
     if (film.capture) {
       P.x = P.tx
@@ -423,11 +487,11 @@ function World({ data, labels, onReady, onLoad, quality }: Props) {
     let fov = k.fov
     if (film.mobile && aspect < 1) {
       if (p < 0.06) {
-        // portrait hero: the sheet fills the width, seen at the same angle
-        const d = 104 / (2 * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * aspect)
-        tmp.v.set(0, 0.53, 0.85).normalize()
-        tmp.tgt.set(8.2, 30, -2)
-        tmp.pos.set(8.2, 0, 6.1).addScaledVector(tmp.v, d)
+        // portrait hero: opens on a close crop of the data halls and the redline, then eases
+        // back to the whole sheet at the same angle before the first beat (p 0.015 to 0.05)
+        const c = portraitCam(aspect, 1 - ease(p, 0.015, 0.05))
+        tmp.pos.set(...c.pos)
+        tmp.tgt.set(...c.tgt)
       } else if (p < 0.715 || p > 0.92) {
         const f = Math.pow(1.5 / aspect, 0.8)
         tmp.pos.sub(tmp.tgt).multiplyScalar(f).add(tmp.tgt)
@@ -450,6 +514,8 @@ function World({ data, labels, onReady, onLoad, quality }: Props) {
     }
     pc.position.copy(C.pos)
     pc.fov = C.fov
+    // the portrait hero camera stands far back: a deeper near plane keeps the paper off the desk
+    pc.near = film.mobile && aspect < 1 && p < 0.06 ? 40 : 0.4
     // looking straight down, "up" is north (-z); blend to world up as the camera tilts
     tmp.v.subVectors(C.tgt, C.pos).normalize()
     const down = Math.max(0, -tmp.v.y)
@@ -461,6 +527,27 @@ function World({ data, labels, onReady, onLoad, quality }: Props) {
     if (shift !== 0) pc.setViewOffset(size.width, size.height, -size.width * shift, 0, size.width, size.height)
     else pc.clearViewOffset()
     pc.updateProjectionMatrix()
+
+    // the HTML sheet layer (paper before the film, the redline after) lies on the WebGL paper
+    const sheetEl = labels.current.sheet
+    if (sheetEl && p < 0.06) {
+      pc.updateMatrixWorld()
+      const q = SHEET_CORNERS.map(([x, z]) => {
+        tmp.v.set(x, SHEET_Y, z).project(pc)
+        return [(tmp.v.x * 0.5 + 0.5) * size.width, (-tmp.v.y * 0.5 + 0.5) * size.height] as Pt
+      }) as [Pt, Pt, Pt, Pt]
+      const m = quadMatrix(q)
+      if (m !== sheetCss.current.m) {
+        sheetCss.current.m = m
+        sheetEl.style.transform = m
+      }
+      const v = [span(I, 1.9, 2.9), span(I, 2.75, 3.25), span(I, 3.1, 3.8), 1 - ease(p, 0.012, 0.04)].map((n) => n.toFixed(3))
+      const key = v.join()
+      if (key !== sheetCss.current.v) {
+        sheetCss.current.v = key
+        ;['--rl', '--ra', '--rn', '--rs'].forEach((k, i) => sheetEl.style.setProperty(k, v[i]))
+      }
+    }
 
     // lights
     const kl = key.current
@@ -494,12 +581,28 @@ function World({ data, labels, onReady, onLoad, quality }: Props) {
     }
     const pw = ptr.current.world
     const lp = lamp.current
+    // the lamp comes on once the film takes over: it warms from amber to white as it
+    // rakes in from the left edge of the sheet to rest under the pointer
+    // it holds over the redline while that is drawn, then follows the pointer
+    const lampOn = smoother(span(I, 0.15, 1.9))
+    const sweep = smoother(span(I, 0, 2.4))
+    tmp.tgt.lerpVectors(LAMP_FROM, LAMP_REST, sweep).lerp(pw, ease(I, 4.2, 6.2))
     if (lp) {
-      lp.intensity = 5200 * s.lamp
-      lp.visible = s.lamp > 0.01
-      lp.position.set(pw.x - 6, 46, pw.z + 10)
-      lp.target.position.copy(pw)
+      lp.intensity = 5200 * s.lamp * lampOn
+      lp.visible = s.lamp * lampOn > 0.01
+      lp.color.copy(LAMP_COOL).lerp(LAMP_WARM, Math.sqrt(lampOn))
+      lp.position.set(tmp.tgt.x - 6, 46, tmp.tgt.z + 10)
+      lp.target.position.copy(tmp.tgt)
       lp.target.updateMatrixWorld()
+    }
+    const du = dust.mat.uniforms
+    du.uI.value = s.lamp * lampOn
+    dust.pts.visible = du.uI.value > 0.01
+    if (dust.pts.visible) {
+      du.uTime.value = film.time
+      du.uPx.value = gl.getPixelRatio()
+      du.uLamp.value.set(tmp.tgt.x - 6, 46, tmp.tgt.z + 10)
+      du.uDir.value.subVectors(tmp.tgt, du.uLamp.value).normalize()
     }
 
     apply(B, s, size.width, size.height)
@@ -638,6 +741,7 @@ function World({ data, labels, onReady, onLoad, quality }: Props) {
       <primitive object={B.root} />
       <primitive object={loupe.shade} />
       <primitive object={loupe.disc} />
+      <primitive object={dust.pts} />
       <directionalLight
         ref={key}
         castShadow

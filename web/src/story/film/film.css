@@ -617,3 +617,162 @@
 .fm-root .st-proof {
   padding-top: 0;
 }
+
+/* ---------------------------------------------------------------- hero
+   The sheet paints as HTML before three.js arrives and inks itself in; when the film is
+   lit the canvas fades up over it, the desk lamp comes on and the redline is drawn. */
+.fm-root[data-mode='film']:not(.fm-capture) .fm-canvas {
+  opacity: 0;
+  transition: opacity 1100ms var(--ease);
+}
+.fm-root[data-mode='film'].fm-lit .fm-canvas {
+  opacity: 1;
+}
+.fm-sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1600px;
+  height: 1100px;
+  transform-origin: 0 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.fm-sheet[style*='matrix3d'] {
+  visibility: visible;
+}
+.fm-sheet-paper {
+  position: absolute;
+  inset: 0;
+  /* sampled from the film's first lit frame, lamp still off */
+  --sheet-paper: #a6a39d;
+  background: var(--sheet-paper);
+  transition: opacity 1100ms var(--ease);
+}
+/* lamp-off vellum: a soft falloff toward the far edge, like the film before the lamp */
+.fm-sheet-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(110% 120% at 55% 10%, rgb(0 0 0 / 0) 35%, rgb(13 14 15 / 0.24) 100%);
+}
+.fm-lit .fm-sheet-paper {
+  opacity: 0;
+}
+.fm-sheet-ink,
+.fm-sheet-ink svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fm-sheet-ink {
+  --paper: transparent;
+  --ink: #42608c;
+  --ink-faint: rgb(66 96 140 / 0.5);
+  --room-fill: transparent;
+  --equip-fill: transparent;
+}
+.fm-sheet-ink .paper,
+.fm-sheet-ink .door-gap {
+  fill: var(--sheet-paper) !important;
+}
+.fm-sheet-ink .paper {
+  fill: transparent !important;
+}
+.fm-sheet-ink.inking [pathLength] {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: fm-ink 900ms cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  animation-delay: calc(200ms + var(--i, 0) * 900ms);
+}
+.fm-sheet-ink.inking text,
+.fm-sheet-ink.inking .grid {
+  opacity: 0;
+  animation: fm-ink-fade 700ms ease-out forwards;
+  animation-delay: calc(700ms + var(--i, 0) * 600ms);
+}
+.fm-sheet-ink.inking .grid {
+  animation-delay: 150ms;
+}
+.fm-sheet-ink:not(.inking) {
+  opacity: 0;
+}
+@keyframes fm-ink {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fm-ink-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* the redline: red pencil on the paper, multiplied in like real ink */
+.fm-redline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mix-blend-mode: multiply;
+  opacity: var(--rs, 1);
+}
+.fm-redline path {
+  fill: none;
+  stroke-width: 4.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  opacity: 0.92;
+}
+.fm-rl-loop {
+  stroke-dashoffset: calc(1 - var(--rl, 0));
+}
+.fm-rl-arrow {
+  stroke-dashoffset: calc(1 - var(--ra, 0));
+}
+.fm-rl-head {
+  stroke-dashoffset: calc(1 - clamp(0, var(--ra, 0) * 3 - 2, 1));
+}
+.fm-redline text {
+  font-family: var(--font-display);
+  font-style: italic;
+  opacity: var(--rn, 0);
+}
+.fm-rl-note {
+  font-size: 27px;
+}
+.fm-rl-sub {
+  font-size: 17px;
+}
+
+/* headline: the second sentence in italic, held back until its face has loaded */
+.fm-hero h1 > span,
+.fm-hero h1 > em {
+  display: block;
+}
+.fm-hero h1 > em {
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+.fm-hero h1:not([data-in]) {
+  visibility: hidden;
+}
+@media (max-width: 767px) {
+  /* the phone hero crops in close, so the pencil can be a little heavier */
+  .fm-redline path {
+    stroke-width: 5;
+  }
+  .fm-rl-note {
+    font-size: 32px;
+  }
+  .fm-rl-sub {
+    font-size: 20px;
+  }
+  .fm-hero h1 {
+    font-size: 40px;
+    line-height: 42px;
+  }
+}

@@ -10,6 +10,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      // the landing's display faces, requested with the HTML instead of after the JS (same URL as StoryPage)
+      if (location.pathname === '/') {
+        var l = document.createElement('link')
+        l.id = 'fm-fonts'
+        l.rel = 'stylesheet'
+        l.href = 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap'
+        document.head.appendChild(l)
+      }
+    </script>
     <title>Strata</title>
   </head>
   <body>

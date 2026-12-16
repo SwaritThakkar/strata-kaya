@@ -4,12 +4,16 @@
 export const film = {
   p: 0,
   /** smoothed pointer in NDC (-1..1), plus a raw target */
-  pointer: { x: 0.35, y: 0.1, tx: 0.35, ty: 0.1, inside: false },
+  pointer: { x: 0.1, y: -0.5, tx: 0.1, ty: -0.5, inside: false },
   mobile: false,
   /** deterministic mode for frame capture: no damping, no idle drift */
   capture: false,
   /** seconds since start, frozen in capture mode */
   time: 0,
+  /** the hero hands over from the HTML sheet to the canvas: the lamp comes on, then the redline */
+  lit: false,
+  /** seconds since `lit` */
+  intro: 0,
 }
 
 /** Shot ranges on the master progress. Each shot holds still for part of its range so copy can be read. */

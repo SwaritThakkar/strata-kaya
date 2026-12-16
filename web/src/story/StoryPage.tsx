@@ -10,6 +10,8 @@ import { loadBundle, siteTime } from './data'
 import { BoxedPhoto, Waveform } from './parts'
 import { envelopeTokens, renderTokens } from './envelope'
 import { FallbackStack } from './FallbackStack'
+import { HeroSheet } from './film/HeroSheet'
+import { heroQuad, quadMatrix } from './film/sheetQuad'
 import { film, smooth, span, win } from './film/clock'
 import type { FilmLabels } from './film/Film'
 import './story.css'
@@ -17,7 +19,10 @@ import './film/film.css'
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP)
 
-const Film = lazy(() => import('./film/Film'))
+// the three.js film is its own chunk: fetched once the hero has painted, mounted once the data is in
+const loadFilm = () => import('./film/Film')
+const Film = lazy(loadFilm)
+const FONTS = 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap'
 
 type Mode = 'film' | 'video' | 'still'
 
@@ -36,10 +41,13 @@ function lowPower() {
   return small && ((n.hardwareConcurrency ?? 8) <= 4 || (n.deviceMemory ?? 8) <= 3)
 }
 
-class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode; onFail?: () => void }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() {
     return { failed: true }
+  }
+  componentDidCatch() {
+    this.props.onFail?.()
   }
   render() {
     return this.state.failed ? this.props.fallback : this.props.children
@@ -72,6 +80,7 @@ export default function StoryPage() {
   const [loaded, setLoaded] = useState(0)
   const [ready, setReady] = useState(false)
   const [sceneFailed, setSceneFailed] = useState(false)
+  const [inked, setInked] = useState(false)
   const capture = useMemo(() => new URLSearchParams(window.location.search).has('capture'), [])
   const clean = useMemo(() => new URLSearchParams(window.location.search).has('clean'), [])
   const reduced = useMemo(() => prefersReducedMotion() && !capture, [capture])
@@ -83,15 +92,17 @@ export default function StoryPage() {
   const trackRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const hud = useRef<Record<string, HTMLElement | null>>({})
+  const sheetRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     document.title = 'Strata: the job site, remembered'
     // display serif + grotesk for the story only; the console keeps Plex
+    // (index.html already asks for these on `/`, so this only runs after a client-side route change)
     if (!document.getElementById('fm-fonts')) {
       const l = document.createElement('link')
       l.id = 'fm-fonts'
       l.rel = 'stylesheet'
-      l.href = 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap'
+      l.href = FONTS
       document.head.appendChild(l)
     }
     film.mobile = window.innerWidth < 768
@@ -122,6 +133,41 @@ export default function StoryPage() {
       document.documentElement.removeEventListener('pointerleave', leave)
     }
   }, [mode])
+
+  // fetch the film chunk once the hero has painted, alongside the story data
+  useEffect(() => {
+    if (mode !== 'film') return
+    let id = 0
+    const go = () => void loadFilm().catch(() => {})
+    const raf = requestAnimationFrame(() => {
+      id = window.setTimeout(go, 0)
+    })
+    return () => {
+      cancelAnimationFrame(raf)
+      clearTimeout(id)
+    }
+  }, [mode])
+
+  // until the film is lit, place the HTML sheet with the film's opening camera
+  useEffect(() => {
+    if (mode !== 'film' || capture) return
+    const place = () => {
+      const el = sheetRef.current
+      const stage = el?.parentElement
+      if (!el || !stage || film.lit) return
+      const r = stage.getBoundingClientRect()
+      el.style.transform = quadMatrix(heroQuad(r.width, r.height, window.innerWidth < 768, film.pointer.x, film.pointer.y))
+    }
+    place()
+    window.addEventListener('resize', place)
+    return () => window.removeEventListener('resize', place)
+  }, [mode, capture])
+
+  // the hand-over: once the drawing has inked in and the film has its first frames
+  const lit = mode === 'film' && ((ready && inked) || capture)
+  useEffect(() => {
+    film.lit = lit
+  }, [lit])
 
   // paints every film-driven DOM element from one progress value
   const paint = useCallback(
@@ -229,14 +275,6 @@ export default function StoryPage() {
         if (reduced) update(1)
       })
 
-      // the one entrance: the hero headline rises out of a mask once the film is ready
-      const h = root.current.querySelector<HTMLElement>('.fm-hero h1')
-      if (h && !reduced && !capture) {
-        const split = SplitText.create(h, { type: 'lines', mask: 'lines', linesClass: 'st-line' })
-        gsap.from(split.lines, { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: 0.08, delay: 0.25 })
-        gsap.from('.fm-hero .fm-after', { opacity: 0, y: 8, duration: 0.7, ease: 'power3.out', delay: 0.6, stagger: 0.08 })
-      }
-
       // capture hook for the video renderer and the screenshot script
       const w = window as unknown as { __film?: { seek: (p: number) => void; ready: () => boolean } }
       w.__film = {
@@ -262,11 +300,41 @@ export default function StoryPage() {
     { scope: root, dependencies: [bundle, reduced, capture, paint, tokens, tokenLen] },
   )
 
+  // the one entrance: the headline rises out of a mask as soon as its face has loaded
+  // (no waiting on the story data or the film)
+  useGSAP(
+    () => {
+      const el = root.current
+      const h = el?.querySelector<HTMLElement>('.fm-hero h1')
+      if (!el || !h) return
+      // a data attribute on the h1, not a class on the root: React owns the root's className
+      if (reduced || capture) {
+        h.dataset.in = ''
+        return
+      }
+      let live = true
+      const faces = Promise.all([document.fonts.load('400 100px "Instrument Serif"'), document.fonts.load('italic 400 100px "Instrument Serif"')])
+      const cap = new Promise((r) => setTimeout(r, 900))
+      Promise.race([faces, cap]).then(() => {
+        if (!live) return
+        const split = SplitText.create(h, { type: 'lines', mask: 'lines', linesClass: 'st-line' })
+        h.dataset.in = ''
+        gsap.from(split.lines, { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: 0.1, delay: 0.05 })
+        gsap.from('.fm-hero .fm-after', { opacity: 0, y: 8, duration: 0.7, ease: 'power3.out', delay: 0.45, stagger: 0.08 })
+      })
+      return () => {
+        live = false
+      }
+    },
+    { scope: root, dependencies: [reduced, capture] },
+  )
+
   const onReady = useCallback(() => {
     setReady(true)
     document.documentElement.dataset.film = 'ready'
   }, [])
   const onLoad = useCallback((n: number) => setLoaded(n), [])
+  const onInked = useCallback(() => setInked(true), [])
 
   if (failed) {
     return (
@@ -293,6 +361,9 @@ export default function StoryPage() {
   const SHORT: Record<string, string> = { L1: 'Data halls', L2: 'UPS, batteries', L3: 'Pumps', L4: 'Chiller plant' }
   const nameOf = (id: string) => SHORT[id] ?? levelName(id)?.name.split(' - ')[1] ?? ''
   const showFilm = mode === 'film' && !sceneFailed && !!data
+  // below-the-fold media waits until the film has what it needs
+  const later = ready || mode !== 'film' || sceneFailed
+  const crah = caps.find((c) => c.id === 'cap_029')
   const stillBg = (
     <div className="fm-still" aria-hidden>
       <img src={POSTER} alt="" onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')} />
@@ -301,7 +372,7 @@ export default function StoryPage() {
   )
 
   return (
-    <div ref={root} className={`st fm-root${reduced ? ' fm-reduced st-reduced' : ''}${capture ? ' fm-capture' : ''}${clean ? ' fm-clean' : ''}`} data-mode={mode}>
+    <div ref={root} className={`st fm-root${reduced ? ' fm-reduced st-reduced' : ''}${capture ? ' fm-capture' : ''}${clean ? ' fm-clean' : ''}${lit ? ' fm-lit' : ''}`} data-mode={mode}>
       <header className="st-nav">
         <a href="/" className="st-mark" aria-label="Strata home">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
@@ -325,12 +396,12 @@ export default function StoryPage() {
         <div className="fm-stage">
           <div className="fm-canvas" aria-hidden>
             {showFilm ? (
-              <SceneBoundary fallback={stillBg}>
+              <SceneBoundary fallback={stillBg} onFail={() => setSceneFailed(true)}>
                 <Suspense fallback={null}>
                   <Film data={data!} labels={labels} onReady={onReady} onLoad={onLoad} quality={film.mobile ? 'low' : 'high'} />
                 </Suspense>
               </SceneBoundary>
-            ) : mode === 'video' ? (
+            ) : mode === 'film' && !sceneFailed && !failed ? null /* the HTML sheet stands in while the data loads */ : mode === 'video' ? (
               <video ref={videoRef} className="fm-video" muted playsInline preload="auto" poster={POSTER} onError={() => setSceneFailed(true)}>
                 <source src={`${VIDEO}.webm`} type="video/webm" />
                 <source src={`${VIDEO}.mp4`} type="video/mp4" />
@@ -339,6 +410,20 @@ export default function StoryPage() {
               stillBg
             )}
           </div>
+
+          {/* the drawing on the desk, as HTML until the film takes over, then just the redline */}
+          {mode === 'film' && !sceneFailed && (
+            <div
+              className="fm-sheet"
+              aria-hidden
+              ref={(el) => {
+                sheetRef.current = el
+                labels.current.sheet = el
+              }}
+            >
+              <HeroSheet note="Found in 102" sub={crah ? `photo, ${siteTime(crah.t).day}` : 'site photo'} onInked={onInked} capture={capture} />
+            </div>
+          )}
 
           {/* labels that follow the scene: short, one per thing */}
           <div className="fm-labels" aria-hidden>
@@ -383,7 +468,9 @@ export default function StoryPage() {
           <div className="fm-scrim" aria-hidden />
           <div className="fm-copy">
             <div className="fm-block fm-hero" data-block="hero">
-              <h1>The site moved on. The records stayed put</h1>
+              <h1>
+                <span className="fm-h1-a">The site moved on.</span> <em className="fm-h1-b">The records stayed put.</em>
+              </h1>
               <p className="fm-lede fm-after">Strata keeps the plans, the site and what people said as one graph, and shows where they disagree.</p>
               <div className="st-actions fm-after">
                 <a href="/app" className="st-btn">
@@ -417,7 +504,7 @@ export default function StoryPage() {
               <h2>
                 On site, <span className="mono">CH-4B</span> sits on level 3
               </h2>
-              {seen && plateBox && (
+              {later && seen && plateBox && (
                 <div className="st-inset">
                   <BoxedPhoto source={seen.file} alt="Nameplate photo of a Trane CenTraVac chiller, tag CH-4B" boxes={tagBox ? [{ bbox: tagBox.bbox!, strong: true }] : []} focus={pad(plateBox.bbox!, 0.04)} />
                 </div>
@@ -520,7 +607,7 @@ export default function StoryPage() {
           {reduced ? (
             <img src={POSTER} alt="" />
           ) : (
-            <video autoPlay muted loop playsInline preload="none" poster={POSTER}>
+            <video autoPlay muted loop playsInline preload="none" poster={later ? POSTER : undefined}>
               <source src={`${VIDEO}.webm`} type="video/webm" />
               <source src={`${VIDEO}.mp4`} type="video/mp4" />
             </video>
