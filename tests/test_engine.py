@@ -227,6 +227,27 @@ def test_resolution_confusables_ordinals_nicknames(proj):
     assert resolve(Mention(tag="ZZ-12"), profs).outcome == "unmatched"
 
 
+def test_spoken_teen_tag_applies_relocation(proj):
+    # Add the one tag needed by this regression without changing the shared fixture.
+    equipment = proj.project_dir / "planned" / "equipment.csv"
+    with equipment.open("a", encoding="utf-8") as rows:
+        rows.write("HWP-17A,pump,Acme Pumps,AP-200,{},B1-PUMP-11,S-1,,,\n")
+    proj.load_planned()
+
+    quote = "Move H W P seventeen A to fan room twelve instead of pump bay eleven."
+    cap(proj, "teen_move.wav", "meeting", 0, {
+        "segments": [{"t_start": 0, "t_end": 4, "text": quote, "confidence": 0.9}],
+        "decisions": [{"action": "move", "quote": quote, "subject_mentions": ["H W P seventeen A"],
+                       "to_location": "fan room twelve", "from_location": "pump bay eleven",
+                       "confidence": 0.9, "loc": {"t_start": 0, "t_end": 4}}],
+    })
+    cap(proj, "teen_plate.jpg", "nameplate", 10, {"items": [item("HWP-17A")]}, hint="B1-FAN-12")
+
+    findings = codes(proj)
+    assert ("DECISION_NOT_IN_SYSTEM", "HWP-17A") in findings
+    assert ("WRONG_LOCATION", "HWP-17A") not in findings
+
+
 def test_resolve_reference_and_graph_context(proj):
     cap(proj, "p5.jpg", "photo", 0, {"items": [item("PMP-1")]}, hint="B1-PUMP-11")
     r = proj.resolve_reference("the Acme unit")
