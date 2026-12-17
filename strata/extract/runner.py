@@ -11,6 +11,7 @@ provider:
 from __future__ import annotations
 
 import json
+import locale
 import time
 from pathlib import Path
 
@@ -53,6 +54,15 @@ class UsageTracker:
 
 def cache_file(sha: str, version: str, base: Path | None = None) -> Path:
     return (base or config.EXTRACT_CACHE_DIR) / f"{sha}_{version}.json"
+
+
+def read_cached_extraction(path: Path) -> Extraction:
+    data = path.read_bytes()
+    try:
+        payload = data.decode("utf-8")
+    except UnicodeDecodeError:
+        payload = data.decode(locale.getencoding())  # caches written before UTF-8 was explicit
+    return Extraction.model_validate_json(payload)
 
 
 class Extractor:
@@ -102,7 +112,7 @@ class Extractor:
         if self.mode in ("auto", "gemini", "cache"):
             cf = cache_file(sha, version)
             if cf.exists():
-                ex = Extraction.model_validate_json(cf.read_text())
+                ex = read_cached_extraction(cf)
                 self.usage.record(ex, cache_hit=True)
                 return self._with_frame_ts(ex, frame_ts)
             if self.mode == "cache":
@@ -117,7 +127,7 @@ class Extractor:
                         raise
                     ex = self._transcription_fallback(path, kind, frame_ts, str(err))
                 cf.parent.mkdir(parents=True, exist_ok=True)
-                cf.write_text(ex.model_dump_json(indent=1))
+                cf.write_text(ex.model_dump_json(indent=1), encoding="utf-8")
                 self.usage.record(ex, cache_hit=False)
                 return ex
             if self.mode == "gemini":
@@ -125,12 +135,12 @@ class Extractor:
         # local fallback (separate cache so it never masquerades as a model read)
         lf = cache_file(sha, version, config.LOCAL_EXTRACT_CACHE_DIR)
         if lf.exists():
-            ex = Extraction.model_validate_json(lf.read_text())
+            ex = read_cached_extraction(lf)
             self.usage.record(ex, cache_hit=True)
             return self._with_frame_ts(ex, frame_ts)
         ex = self._local_p().extract(path, kind, frame_ts)
         lf.parent.mkdir(parents=True, exist_ok=True)
-        lf.write_text(ex.model_dump_json(indent=1))
+        lf.write_text(ex.model_dump_json(indent=1), encoding="utf-8")
         self.usage.record(ex, cache_hit=False)
         return ex
 
@@ -151,6 +161,11 @@ class Extractor:
 
     # -------------------------------------------------------------- any capture
     def extract(self, path: Path, kind: str) -> Extraction:
+        if kind == "document" and path.suffix.lower() == ".txt":
+            lines = " ".join(path.read_text(encoding="utf-8-sig").split())
+            return textparse.from_segments(kind, config.PROMPT_VERSIONS[kind], "text", sha256_file(path), [
+                {"text": lines, "t_start": 0, "t_end": 0, "confidence": 1.0},
+            ] if lines else [], reported=True)
         if kind == "video":
             return self.extract_video(path)
         ex = self.extract_file(path, kind)
@@ -191,7 +206,7 @@ class Extractor:
         for base in (config.EXTRACT_CACHE_DIR, config.LOCAL_EXTRACT_CACHE_DIR):
             for f in sorted(base.glob(f"{sha}_*.json"), reverse=True):
                 try:
-                    old = Extraction.model_validate_json(f.read_text())
+                    old = read_cached_extraction(f)
                 except ValueError:
                     continue
                 if old.texts and old.prompt_version != ex.prompt_version:
@@ -233,7 +248,7 @@ class Extractor:
         cands = [lf] if self.mode == "local" else [cf] if self.mode in ("gemini", "cache") else [cf, lf]
         for c in cands:
             if c.exists():
-                ex = Extraction.model_validate_json(c.read_text())
+                ex = read_cached_extraction(c)
                 self.usage.record(ex, cache_hit=True)
                 return self._align_video(ex, path)
         if self.mode == "cache":
@@ -275,5 +290,5 @@ class Extractor:
             local = bool(models & {"rapidocr", "mlx-whisper"})
             out = lf if local else cf
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(merged.model_dump_json(indent=1))
+            out.write_text(merged.model_dump_json(indent=1), encoding="utf-8")
         return merged

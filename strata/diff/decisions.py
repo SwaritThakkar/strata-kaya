@@ -20,6 +20,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from strata import config
+from strata.diff.context import change_id
 from strata.graph.store import GraphStore
 from strata.ingest.planned import edge_id
 from strata.schema import Edge, EdgeType, GraphDelta, Layer, Node, NodeType
@@ -70,9 +71,12 @@ def incompatible(a: tuple | None, b: tuple | None) -> bool:
 
 def _earlier_decisions(store: GraphStore, t: datetime, eq: str, dec: Node) -> list[Node]:
     out = []
+    answers = store.change_answers(t)
     for e in store.edges(as_of=t, dst=eq, type=EdgeType.decided):
         n = store.get_node(e.src)
         if n is None or n.id == dec.id or n.type != NodeType.decision:
+            continue
+        if (answers.get(change_id(n.id, eq)) or {}).get("verdict") == "rejected":
             continue
         if n.props.get("capture_id") == dec.props.get("capture_id") and n.id > dec.id:
             continue
@@ -113,6 +117,7 @@ def apply_decision(store: GraphStore, dec: Node, t: datetime, delta: GraphDelta)
         # ------------------------------------------------ conflict / reversal against earlier decisions
         mine = stance(store, dec, eq)
         reversal_of: set[str] = set()
+        disputed = False
         for other in _earlier_decisions(store, t, eq, dec):
             theirs = stance(store, other, eq)
             if not incompatible(mine, theirs):
@@ -129,6 +134,7 @@ def apply_decision(store: GraphStore, dec: Node, t: datetime, delta: GraphDelta)
                 if store.add_edge(ce, sim_time=t):
                     delta.edges_added.append(ce)
                 conflicts.append(other.id)
+                disputed = True
 
         # ------------------------------------------------ effects
         target = None
@@ -153,11 +159,17 @@ def apply_decision(store: GraphStore, dec: Node, t: datetime, delta: GraphDelta)
                 notes.append(f"{eq} to be stored at {p['to_room']} (temporary, spec unchanged)")
                 continue
             current = _active(store, t, eq, EdgeType.specified_at)
+            if len(reversal_of) >= 2:
+                for edge in store.edges(as_of=t, type=EdgeType.contradicts):
+                    if edge.props.get("subject") == eq and {edge.src, edge.dst} <= reversal_of:
+                        if store.invalidate_edge(edge.id, t, dec.id, t):
+                            delta.edges_invalidated.append(edge.id)
             if current and all(e.dst == target for e in current):
                 notes.append(f"{eq} already specified at {target.split(':', 1)[1]}; decision confirms it")
                 continue
-            for old in current:
-                supersede(old)
+            if not disputed:
+                for old in current:
+                    supersede(old)
             add(decision_edge(EdgeType.specified_at, eq, target, action=action))
             continue
         if action in ("hold", "cancel", "approve", "release"):

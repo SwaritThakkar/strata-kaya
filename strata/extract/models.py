@@ -69,6 +69,7 @@ class XDoc(BaseModel):
     date: XField | None = None
     signature_present: XField | None = None  # "yes" | "no"
     notes: XField | None = None  # e.g. "2 crates short", exceptions written on the slip
+    counted_column: bool = False
 
 
 class XSegment(BaseModel):

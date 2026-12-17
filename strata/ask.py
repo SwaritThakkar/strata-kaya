@@ -323,7 +323,7 @@ def perceive(path: Path, kind: str, usage: Usage, allow_model: bool = True):
     """Read audio/image with the shared extraction prompts and cache. Never touches the graph."""
     from strata.extract.models import Extraction
     from strata.extract.prompts import AUDIO_KINDS
-    from strata.extract.runner import cache_file
+    from strata.extract.runner import cache_file, read_cached_extraction
     from strata.graph.util import sha256_file
 
     version = config.PROMPT_VERSIONS[kind]
@@ -334,7 +334,7 @@ def perceive(path: Path, kind: str, usage: Usage, allow_model: bool = True):
         for base in (config.EXTRACT_CACHE_DIR, config.LOCAL_EXTRACT_CACHE_DIR):
             cf = cache_file(sha, config.PROMPT_VERSIONS[k], base)
             if cf.exists():
-                ex = Extraction.model_validate_json(cf.read_text())
+                ex = read_cached_extraction(cf)
                 usage.add(ex.model, cached=True)
                 return ex
     if os.environ.get("STRATA_ASK_PROVIDER") == "stub":
@@ -357,7 +357,7 @@ def perceive(path: Path, kind: str, usage: Usage, allow_model: bool = True):
         except (ProviderError, Exception) as e:
             raise ModelUnavailable(f"cannot read {path.name}: {e}") from e
     cf.parent.mkdir(parents=True, exist_ok=True)
-    cf.write_text(ex.model_dump_json(indent=1))
+    cf.write_text(ex.model_dump_json(indent=1), encoding="utf-8")
     usage.add(ex.model, ex.input_tokens, ex.output_tokens, audio=kind in AUDIO_KINDS)
     return ex
 
@@ -439,8 +439,12 @@ class Facts:
                                    r.get("evidence_ids") or [], tool))
             for r in rows:
                 if r.get("kind") in ("specified", "decided") and not r.get("valid_to"):
-                    ns.append(self.add(f"{'Specified' if r['kind'] == 'specified' else 'Moved by decision'} for {r.get('room_id')}",
-                                       r.get("evidence_ids") or [], tool))
+                    if r.get("disputed"):
+                        text = f"Disputed location decision for {r['room_id']}"
+                    else:
+                        label = "Specified" if r["kind"] == "specified" else "Moved by decision"
+                        text = f"{label} for {r['room_id']}"
+                    ns.append(self.add(text, r.get("evidence_ids") or [], tool))
         elif tool == "what_was_decided":
             for r in rows[:limit]:
                 if r.get("quote"):
@@ -1213,6 +1217,23 @@ class AskAgent:
                 return await self._emit_final(say, finish(text=text, needs_human=True, plain=True, draft=draft, refs=refs,
                                                           human_question="Confirm logging this capture to the site record?"))
 
+        po_lines = [nid for nid in refs.get("records", []) if nid.startswith("po:")]
+        quantity_question = re.search(r"\b(how many|how much|quantity|count|number of)\b", q, re.I)
+        if po_lines and quantity_question and re.search(r"\b(received|counted|arrived|delivered|shipped|receipt)\b", q, re.I):
+            line = re.search(r"\bline\s+(\d+)\b", q, re.I)
+            if line:
+                po_lines = [nid for nid in po_lines if nid.rsplit("#", 1)[-1] == line.group(1)]
+            if not po_lines:
+                return await self._emit_final(say, finish(text="The site records do not show that purchase-order line.",
+                                                          needs_human=True, refs=refs, plain=True))
+            env, used = await self._run_step("graph_context", {"po_lines": po_lines, "as_of": refs["as_of"]},
+                                             steps, envs, facts, say)
+            if env.status in (Status.ok, Status.needs_human):
+                return await self._emit_final(say, finish(composed={"text": env.summary, "facts": used}, refs=refs,
+                                                          needs_human=env.needs_human, human_question=env.human_question))
+            return await self._emit_final(say, finish(text="I can't confirm the receipt quantities from the site records.",
+                                                      needs_human=True, refs=refs, plain=True))
+
         facts.codes = refs.get("codes") or []
         facts.followup = refs.get("followup")
         self._describe(rq, refs, vocab, meta, facts)
@@ -1632,15 +1653,8 @@ class AskAgent:
         elif audio is not None:
             kind, file = "voice", to_wav(audio)
         else:
-            say_bin = shutil.which("say")
-            if not say_bin:
-                return None
-            d = PRIVATE_DIR / "media" / self.pid
-            d.mkdir(parents=True, exist_ok=True)
-            aiff = d / f"tell_{_sha(q)[:16]}.aiff"
-            subprocess.run([say_bin, "-o", str(aiff), q], check=True, timeout=60)  # synthetic voice, no real person
-            kind, file = "voice", to_wav(aiff)
-        return {"kind": kind, "file": str(file), "note": q, "location_hint": refs.get("room") or room_hint,
+            kind = "document"
+        return {"kind": kind, "file": str(file) if file else None, "note": q, "location_hint": refs.get("room") or room_hint,
                 "sim_time": now.isoformat(),
                 "interpretation": {"entities": [e["tag"] for e in refs["entities"]], "room": refs.get("room"),
                                    "action": next((a for a, words in config.DECISION_VERBS.items()
@@ -1650,8 +1664,11 @@ class AskAgent:
         from strata.mcp_server import get_runtime, save_upload
 
         rt = get_runtime(self.pid)
-        src = Path(d["file"])
-        dest = save_upload(rt, src.name, src.read_bytes())
+        if d.get("file"):
+            src = Path(d["file"])
+            dest = save_upload(rt, src.name, src.read_bytes())
+        else:
+            dest = save_upload(rt, f"tell_{_sha(d['note'])[:16]}.txt", d["note"].encode("utf-8"))
         env, _ = await self._run_step("ingest_capture", {"file": str(dest), "kind": d["kind"],
                                                          "location_hint": d.get("location_hint"), "note": d["note"],
                                                          "sim_time": d.get("sim_time")}, steps, envs, facts, say)

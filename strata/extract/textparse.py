@@ -153,18 +153,41 @@ def _phrase_after(text: str, words: tuple[str, ...]) -> str | None:
     return None
 
 
-def decisions_from_segments(segs: list[XSegment]) -> list[XDecision]:
+_PROVISIONAL = re.compile(
+    r"\b(?:no decision(?: yet| today)?|nothing (?:was |is )?decided|"
+    r"(?:might|may|maybe|could|should|would)\s+(?:consider\s+)?(?:moving|move|set|relocat\w*|hold|approv\w*|cancel\w*)|"
+    r"(?:move|moving|relocate|relocating|set|hold|approve|cancel)\b[^.!?]*\b(?:if|unless|subject to)\b)\b"
+    r"|^\s*(?:if|unless)\b[^.!?]*\b(?:move|relocate|set|hold|approve|cancel)\b",
+    re.I,
+)
+
+
+def decisions_from_segments(segs: list[XSegment], *, reported: bool = False) -> list[XDecision]:
     out = []
     for s in segs:
+        if _PROVISIONAL.search(s.text):
+            # A transcript segment may contain a proposal followed by a separate instruction.
+            sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", s.text) if part.strip()]
+            if len(sentences) > 1:
+                out.extend(decisions_from_segments([s.model_copy(update={"text": part}) for part in sentences],
+                                                   reported=reported))
+            continue
         low = s.text.lower()
         action = None
         for act, verbs in config.DECISION_VERBS.items():
             if any(re.search(rf"\b{re.escape(v)}\b", low) for v in verbs):
                 action = act
                 break
+        if not action and reported and re.search(r"\b(?:we|i|they|crew)\s+(?:just\s+|have\s+)?(?:moved|relocated)\b", low):
+            action = "move"
         if not action:
             continue
         subjects = [m.group(1) for m in TAG_STRICT_RE.finditer(s.text.upper())]
+        to_location = _phrase_after(s.text, ("to", "into", "in", "at")) if action == "move" else None
+        from_location = _phrase_after(s.text, ("from", "out of"))
+        if reported:
+            locations = {value.upper() for value in (to_location, from_location) if value}
+            subjects = [subject for subject in subjects if subject not in locations]
         for noun in EQUIP_NOUNS:
             m = re.search(rf"\b((?:the|that|this)\s+(?:[\w-]+\s+){{0,3}}{noun}s?)\b", s.text, re.I)
             if m:
@@ -177,18 +200,17 @@ def decisions_from_segments(segs: list[XSegment]) -> list[XDecision]:
         overrides = [w for w in config.OVERRIDE_WORDS if w in low]
         out.append(XDecision(
             action=action, quote=s.text, subject_mentions=list(dict.fromkeys(subjects)),
-            to_location=_phrase_after(s.text, ("to", "into", "in", "at")) if action == "move" else None,
-            from_location=_phrase_after(s.text, ("from", "out of")), override_words=overrides,
+            to_location=to_location, from_location=from_location, override_words=overrides,
             speaker_role=s.speaker_role, confidence=round(min(0.7, s.confidence), 3),
             loc=Loc(t_start=s.t_start, t_end=s.t_end)))
     return out
 
 
-def from_segments(kind: str, version: str, model: str, sha: str, segs: list[dict]) -> Extraction:
+def from_segments(kind: str, version: str, model: str, sha: str, segs: list[dict], *, reported: bool = False) -> Extraction:
     xs = [XSegment(**s) for s in segs]
     ex = Extraction(kind=kind, prompt_version=version, model=model, source_sha256=sha, segments=xs,
                     duration_s=max((s.t_end for s in xs), default=None))
-    ex.decisions = decisions_from_segments(xs)
+    ex.decisions = decisions_from_segments(xs, reported=reported)
     for s in xs:
         for m in TAG_STRICT_RE.finditer(s.text.upper()):
             ex.mentions.append(XMention(text=m.group(1), kind="equipment", confidence=min(0.7, s.confidence),
@@ -201,7 +223,9 @@ def classify_action(quote: str, given: str | None, has_target: bool) -> str:
     a target room makes it a placement; return / RMA words make it a cancel unless negated
     ("not shipping it back" = keep); keep / set-in words make it an approval to proceed."""
     low = " " + quote.lower() + " "
-    if "?" in quote or re.search(r"\b(?:tbd|to be decided|ask (?:the )?(?:pm|pe|owner|engineer)|pending decision)\b", low):
+    if "?" in quote or _PROVISIONAL.search(quote) or re.search(
+        r"\b(?:tbd|to be decided|ask (?:the )?(?:pm|pe|owner|engineer)|pending decision)\b", low
+    ):
         return "other"  # an open question is not a decision
 
     def said(words) -> bool:

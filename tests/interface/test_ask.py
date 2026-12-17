@@ -117,6 +117,82 @@ async def test_telling_turn_drafts_then_ingests_on_confirm(demo):
     assert e4.answer.steps == [] and "not log" in e4.answer.text
 
 
+async def test_typed_report_can_cancel_and_confirm_without_speech(project, tmp_path, monkeypatch):
+    from strata import config
+    from strata.mcp_server import get_runtime
+
+    monkeypatch.delenv("STRATA_STUB")
+    monkeypatch.setenv("STRATA_DB_DIR", str(tmp_path / "db"))
+    monkeypatch.setattr(config, "DB_DIR", tmp_path / "db")
+    monkeypatch.setattr(ask_mod, "PRIVATE_DIR", tmp_path / "private")
+    AskAgent._vocab_cache.clear()
+    rt = get_runtime("demo")
+    rt.call(lambda svc: svc.load_planned())
+    uploads = project / "captures" / "uploads"
+    text = "We just moved EQ-9 to R-102."
+    first = check(await ask_once("demo", text, model=None))
+    assert first.answer.draft_capture["kind"] == "document"
+    assert not uploads.exists()
+    cancel = check(await ask_once("demo", "cancel", session_id=first.answer.session_id, model=None))
+    assert "not log" in cancel.answer.text and not uploads.exists()
+
+    draft = check(await ask_once("demo", text, model=None))
+    confirmed = check(await ask_once("demo", "confirm", session_id=draft.answer.session_id, model=None))
+    assert len(confirmed.answer.steps) == 1
+    step = confirmed.answer.steps[0]
+    assert step.tool == "ingest_capture" and step.status != Status.error, step.summary
+    report = next(uploads.glob("*.txt"))
+    assert report.read_text(encoding="utf-8") == text
+    history = rt.call(lambda svc: svc.what_was_decided(topic="EQ-9"))
+    assert history.timeline[0]["to_room"] == "R-102"
+    assert any(e.source.endswith(report.name) and e.excerpt == text for e in history.evidence)
+
+
+async def test_receipt_question_uses_counted_slip_and_never_ordered_quantity(project, tmp_path, monkeypatch):
+    from strata import config
+    from strata.extract.runner import Extractor
+    from strata.mcp_server import get_runtime
+
+    monkeypatch.delenv("STRATA_STUB")
+    monkeypatch.setenv("STRATA_DB_DIR", str(tmp_path / "db"))
+    monkeypatch.setattr(config, "DB_DIR", tmp_path / "db")
+    monkeypatch.setattr(ask_mod, "PRIVATE_DIR", tmp_path / "private")
+    AskAgent._vocab_cache.clear()
+    (project / "planned" / "po_lines.csv").write_text(
+        "po_number,line,description,qty,uom\nPO-91340,1,Rail kit,8,EA\nPO-91340,2,Flex connector,3,EA\n"
+    )
+    rt = get_runtime("demo")
+    rt.call(lambda svc: svc.load_planned())
+    q = "How many kits were received on PO-91340 line 1?"
+    missing = check(await ask_once("demo", q, model=None))
+    assert missing.needs_human and "do not show a complete counted receipt" in missing.answer.text
+    assert "8" not in missing.answer.text
+
+    slip = project / "captures" / "counts.jpg"
+    slip.write_bytes(b"synthetic slip")
+    fields = {"document": {"po_number": {"value": "PO-91340", "confidence": 1}},
+              "items": [{"line_ref": {"value": "1", "confidence": 1},
+                         "qty": {"value": "8", "confidence": 1},
+                         "received_qty": {"value": "6", "confidence": 1, "loc": {"bbox": [0.8, 0.4, 0.85, 0.45]}},
+                         "confidence": 1}]}
+    (tmp_path / "counts.jpg.json").write_text(json.dumps(fields))
+
+    def ingest(svc):
+        svc.extractor = Extractor("stub", fixtures_dir=tmp_path)
+        return svc.ingest_capture(str(slip), kind="slip")
+
+    ingested = rt.call(ingest)
+    obs = [n for n in ingested.graph_delta.nodes_added if n.props.get("source") == "slip_line"]
+    assert len(obs) == 1 and obs[0].props["po_line_id"] == "po:PO-91340#1", obs or ingested.summary
+    retrieved = rt.call(lambda svc: svc.graph_context(po_lines=["po:PO-91340#1"]))
+    assert retrieved.timeline[0]["received_qty"] == 6, retrieved.summary
+    answer = check(await ask_once("demo", q, model=None))
+    assert "counted 6 EA received" in answer.answer.text
+    assert "8 EA listed as shipped" in answer.answer.text
+    assert "line 2" not in answer.answer.text
+    assert any(e.id in answer.answer.citations and e.excerpt == "received_qty: 6" for e in answer.evidence)
+
+
 async def test_mcp_ask_site(demo):
     from mcp.client import Client
 

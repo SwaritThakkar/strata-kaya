@@ -385,6 +385,8 @@ class Strata(BuildStepsMixin, ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixi
         expected = {e.src for e in ctx.edges if e.type == EdgeType.specified_at and e.dst == rnode.id}
         planned_here = {e.src for e in self.store.edges(type=EdgeType.specified_at, layer=Layer.planned, dst=rnode.id)
                         if e.recorded_at <= t}
+        disputed_here = (expected | planned_here) & ctx.location_conflicts.keys()
+        expected -= disputed_here
         if ctx.answers:  # a rejected change sends the item back to its planned room
             expected = {eq for eq in expected | planned_here if any(x.dst == rnode.id for x in ctx.effective_spec(eq))}
         seen_here = {}
@@ -392,7 +394,8 @@ class Strata(BuildStepsMixin, ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixi
             if o.props.get("room_id") == rid and o.props.get("entity_id") and o.props.get("source") != "slip_line":
                 seen_here[o.props["entity_id"]] = o
         ev = list(rnode.evidence_ids)
-        for eq in sorted(expected | planned_here | set(seen_here)):
+        relevant = expected | planned_here | disputed_here | set(seen_here)
+        for eq in sorted(relevant):
             n = ctx.nodes.get(eq)
             if n is None:
                 continue
@@ -401,12 +404,14 @@ class Strata(BuildStepsMixin, ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixi
             last_room = last[-1][0].props.get("room_id") if last else None
             status = ("present" if last_room == rid else "elsewhere" if last_room else "not_seen") if eq in expected \
                 else "moved_out_by_decision" if eq in planned_here else "not_expected_here"
+            if eq in ctx.location_conflicts:
+                status = "location_disputed"
             rows.append({"entity_id": eq, "tag": n.props.get("tag"), "expected_here": eq in expected,
                          "planned_here": eq in planned_here, "last_seen_room": last_room,
                          "last_seen_at": iso(last[-1][0].recorded_at) if last else None, "status": status})
         findings = [f for f in self._findings_as_of(t)
                     if (f.location and f.location.id == rnode.id)
-                    or (f.subject and f.subject.id in (expected | planned_here | set(seen_here)) and f.location is None
+                    or (f.subject and f.subject.id in relevant and f.location is None
                         and f.code not in (FindingCode.short_shipment, FindingCode.over_shipment))]
         missing = [r["tag"] for r in rows if r["status"] in ("not_seen", "elsewhere")]
         summary = (f"{rid}: {len(expected)} item(s) expected, "
@@ -447,6 +452,7 @@ class Strata(BuildStepsMixin, ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixi
         n = ctx.nodes.get(eq) or self.store.get_node(eq)
         tag = n.props.get("tag") or n.label
         hist = []
+        disputed_ids = {decision for e in ctx.location_conflicts.get(eq, []) for decision in (e.src, e.dst)}
         for o, d in ctx.observations_of(eq):
             hist.append({"sim_time": iso(o.recorded_at), "kind": "seen", "room_id": o.props.get("room_id"),
                          "state": o.props.get("state"), "capture_id": o.props.get("capture_id"),
@@ -457,9 +463,11 @@ class Strata(BuildStepsMixin, ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixi
                 hist.append({"sim_time": iso(e.valid_from or e.recorded_at), "kind": "specified" if e.layer == Layer.planned else "decided",
                              "room_id": e.dst.split(":", 1)[1], "layer": e.layer.value, "edge_id": e.id,
                              "valid_to": iso(e.valid_to) if e.valid_to and (from_iso(e.props.get("invalidated_recorded_at")) or t) <= t else None,
-                             "decision_id": e.props.get("decision_id"), "evidence_ids": e.evidence_ids})
+                             "decision_id": e.props.get("decision_id"), "evidence_ids": e.evidence_ids,
+                             **({"disputed": True} if e.props.get("decision_id") in disputed_ids else {})})
         hist.sort(key=lambda x: x["sim_time"] or "")
         eff = ctx.effective_spec(eq)
+        disputed = eq in ctx.location_conflicts
         spec_room = eff[0].dst.split(":", 1)[1] if eff else None
         seen = [h for h in hist if h["kind"] == "seen" and h["room_id"]]
         last = seen[-1] if seen else None
@@ -495,13 +503,19 @@ class Strata(BuildStepsMixin, ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixi
                                 label=(ctx.room(last["room_id"]).label if ctx.room(last["room_id"]) else last["room_id"]))
                       if last and ctx.room(last["room_id"]) else None),
             expected=exp_claim, observed=obs_claim, confidence=round(conf, 3),
-            needs_human=res.outcome == "tentative" or conf < config.NEEDS_HUMAN_BELOW,
-            human_question=(f"Is '{q}' {tag}?" if res.outcome == "tentative" else
+            needs_human=disputed or res.outcome == "tentative" or conf < config.NEEDS_HUMAN_BELOW,
+            human_question=(f"Which location decision stands for {tag}?" if disputed else
+                            f"Is '{q}' {tag}?" if res.outcome == "tentative" else
                             f"Please confirm where {tag} is; the last sighting is uncertain ({conf:.2f})."
                             if conf < config.NEEDS_HUMAN_BELOW else None),
             candidates=res.candidates[:3], node_ids=[eq] + [h["observation_id"] for h in seen], detected_at=t)
-        return self._env("where_is", t0, summary=f"{title}." + (f" Specified for {spec_room}." if spec_room else ""),
-                         findings=[f], timeline=hist, as_of=t, extra_evidence=[e for h in hist for e in h["evidence_ids"]])
+        conflict_evidence = [eid for e in ctx.location_conflicts.get(eq, [])
+                             for decision in (e.src, e.dst) if decision in ctx.nodes
+                             for eid in ctx.nodes[decision].evidence_ids]
+        summary = f"{title}." + (f" Specified for {spec_room}." if spec_room else
+                                " The location decisions need review." if disputed else "")
+        return self._env("where_is", t0, summary=summary, findings=[f], timeline=hist, as_of=t,
+                         extra_evidence=[e for h in hist for e in h["evidence_ids"]] + conflict_evidence)
 
     def what_was_decided(self, topic: str | None = None, room_id: str | None = None,
                          since: datetime | None = None, until: datetime | None = None) -> Envelope:
@@ -518,6 +532,7 @@ class Strata(BuildStepsMixin, ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixi
                 topic_eqs = {c.entity.id for c in res.candidates}
         rid = room_id.split(":", 1)[1] if room_id and room_id.startswith("room:") else room_id
         rows, ev = [], []
+        disputed_ids = {decision for edges in ctx.location_conflicts.values() for e in edges for decision in (e.src, e.dst)}
         dec_ids = set()
         stored = {f.id: f for f in self.store.findings(states=("active", "resolved"))}
         for d in sorted(ctx.by_type(NodeType.decision), key=lambda x: (x.recorded_at, x.id)):
@@ -551,7 +566,8 @@ class Strata(BuildStepsMixin, ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixi
                          "to_room": p.get("to_room"), "to_text": p.get("to_text"), "t_start": p.get("t_start"),
                          "t_end": p.get("t_end"), "capture_id": p.get("capture_id"), "evidence_ids": d.evidence_ids,
                          "superseded_edges": p.get("superseded_edges") or [], "conflicts_with": p.get("conflicts_with") or [],
-                         "status": "superseded" if superseded_by else "conflicting" if p.get("conflicts_with") else "active",
+                         "status": "conflicting" if d.id in disputed_ids else
+                         "superseded" if superseded_by else "conflicting" if p.get("conflicts_with") else "active",
                          "superseded_by": superseded_by, "confidence": p.get("confidence")})
         picks = self._pick_outcomes(until_t) if rows else {}
         for r in rows:  # a pick between conflicting decisions: the loser is superseded history, the winner stands
@@ -668,12 +684,49 @@ class Strata(BuildStepsMixin, ChecklistMixin, CrewMixin, WorkflowMixin, DepsMixi
         return list(dict.fromkeys(out))
 
     def graph_context(self, entities: list[str] | None = None, room_id: str | None = None,
-                      as_of: datetime | None = None, hops: int = 1, max_facts: int = 60) -> Envelope:
+                      as_of: datetime | None = None, hops: int = 1, max_facts: int = 60,
+                      po_lines: list[str] | None = None) -> Envelope:
         """Compact ranked facts around entities / a room as of t (planned vs observed vs decided, location history,
         open findings, latest captures). Every fact carries its evidence ids. Deterministic."""
         t0 = self._start()
         t = self._t(as_of) or self.now
         ctx = DiffContext(self.store, t, self.info.timezone)
+        if po_lines:
+            wanted = set(po_lines)
+            receipts: dict[str, list] = {}
+            for obs in ctx.by_type(NodeType.observation):
+                line = obs.props.get("po_line_id")
+                if obs.props.get("source") == "slip_line" and line in wanted:
+                    receipts.setdefault(line, []).append(obs)
+            rows = []
+            for pl in ctx.by_type(NodeType.po_line):
+                if pl.id not in wanted:
+                    continue
+                seen = receipts.get(pl.id, [])
+                counts = [o.props.get("received_qty") for o in seen]
+                shipped = [o.props.get("qty") for o in seen]
+                units = pl.props.get("uom") or "units"
+                counted = sum(counts) if counts and all(q is not None for q in counts) else None
+                shipped_qty = sum(shipped) if shipped and all(q is not None for q in shipped) else None
+                label = f"{pl.props['po_number']} line {pl.props['line']}"
+                message = (f"{label}: counted {counted:g} {units} received" if counted is not None else
+                           f"{label}: the site records do not show a complete counted receipt")
+                if shipped_qty is not None:
+                    message += f", with {shipped_qty:g} {units} listed as shipped"
+                evs = list(pl.evidence_ids) + [ev for o in seen for ev in o.evidence_ids]
+                rows.append({"fact": message + ".", "kind": "receipt", "entity_ids": [pl.id],
+                             "evidence_ids": list(dict.fromkeys(evs)), "valid_from": iso(t),
+                             "confidence": min((o.props.get("item_conf") or 0 for o in seen), default=0),
+                             "received_qty": counted, "shipped_qty": shipped_qty, "ordered_qty": pl.props.get("qty")})
+            rows = rows[:max_facts]
+            if not rows:
+                return self._env("graph_context", t0, summary="No matching purchase-order lines.",
+                                 status=Status.no_match, confidence=0.0, as_of=t)
+            missing = any(row["received_qty"] is None for row in rows)
+            return self._env("graph_context", t0, summary=" ".join(row["fact"] for row in rows), timeline=rows,
+                             extra_evidence=[ev for row in rows for ev in row["evidence_ids"]],
+                             needs_human=missing, human_question="Can receiving confirm the counted quantity?" if missing else None,
+                             confidence=min(row["confidence"] for row in rows), as_of=t)
         seeds = self._ref_ids(entities, t)
         rid = self._room_id(room_id)
         if rid and ctx.room(rid):

@@ -92,8 +92,34 @@ class DiffContext:
         es = [e for e in self.store.edges(src=eq, type=EdgeType.specified_at, layer=Layer.planned) if e.recorded_at <= self.t]
         return es[0] if es else None
 
+    @cached_property
+    def location_conflicts(self) -> dict[str, list[Edge]]:
+        conflicts: dict[str, list[Edge]] = {}
+        for edge in self.edges:
+            if edge.type != EdgeType.contradicts:
+                continue
+            subject = edge.props.get("subject")
+            if not subject or not any(
+                stance and stance[0] == "loc"
+                for stance in (edge.props.get("stance"), edge.props.get("earlier_stance"))
+            ):
+                continue
+            if any(self.verdict_of(decision, subject) == "rejected" for decision in (edge.src, edge.dst)):
+                continue
+            conflicts.setdefault(subject, []).append(edge)
+        return conflicts
+
     def effective_spec(self, eq: str) -> list[Edge]:
-        return self._drop_rejected(eq, self.out(eq, EdgeType.specified_at), EdgeType.specified_at)
+        if eq in self.location_conflicts:
+            return []
+        edges = self._drop_rejected(eq, self.out(eq, EdgeType.specified_at), EdgeType.specified_at)
+        decided = [edge for edge in edges if edge.layer == Layer.decision]
+        if not decided and self.answers:
+            # Older databases may already have invalidated the winning location during the conflict.
+            decided = [edge for edge in self.store.edges(src=eq, type=EdgeType.specified_at, layer=Layer.decision)
+                       if edge.recorded_at <= self.t and self.verdict_of(edge.props.get("decision_id"), eq) == "approved"
+                       and self.verdict_of(edge.invalidated_by, eq) == "rejected"]
+        return decided or edges
 
     def latest_submittal(self, eq: str, at: datetime | None = None) -> Node | None:
         at = at or self.t

@@ -19,6 +19,7 @@ ORD_HDR = re.compile(r"^(?:QTY\.?\s*)?(?:ORDERED|ORD(?:ER)?\s*QTY|QTY\s*ORD(?:ER
 DESC_HDR = re.compile(r"^(?:DESCRIPTION|ITEM DESCRIPTION|MATERIAL|ITEM)$", re.I)
 LINE_HDR = re.compile(r"^(?:LN|LINE|LINE NO\.?|#|ITEM NO\.?)$", re.I)
 UOM_HDR = re.compile(r"^(?:UOM|U/M|UNIT)$", re.I)
+COUNT_HDR = re.compile(r"^(?:(?:QTY\.?\s*)?(?:COUNTED|RECEIVED)|(?:COUNTED|RECEIVED)\s+QTY\.?)$", re.I)
 FOOTER = re.compile(r"TOTAL|SHIPPER CERTIF|RECEIVED BY|SIGNATURE|EXCEPTIONS|REMARKS", re.I)
 NUM = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*([A-Za-z]{1,4})?\s*$")
 WORD_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
@@ -33,9 +34,8 @@ def _cy(b):
 
 
 def rebuild_lines(ex: Extraction) -> bool:
-    """Replace empty slip items with rows rebuilt from texts. Returns True if items were rebuilt."""
-    if any(it.qty is not None and it.qty.value for it in ex.items):
-        return False
+    """Recover missing slip fields from table text. Returns True if anything was recovered."""
+    has_items = any(it.qty is not None and it.qty.value for it in ex.items)
     texts = [t for t in ex.texts if t.loc.bbox]
     hdr = {}
     for t in texts:
@@ -43,13 +43,22 @@ def rebuild_lines(ex: Extraction) -> bool:
         for key, pat in (("ship", SHIP_HDR), ("ord", ORD_HDR), ("desc", DESC_HDR), ("line", LINE_HDR), ("uom", UOM_HDR)):
             if pat.match(s) and key not in hdr:
                 hdr[key] = t
-    if "ship" not in hdr:
+    anchor = hdr.get("ship") or hdr.get("desc") or hdr.get("line")
+    if anchor is not None:
+        header_y = _cy(anchor.loc.bbox)
+        count_header = next((t for t in texts if COUNT_HDR.match(t.text.strip())
+                             and abs(_cy(t.loc.bbox) - header_y) <= 0.025), None)
+        if count_header is not None:
+            hdr["count"] = count_header
+    if "count" in hdr and ex.document is not None:
+        ex.document.counted_column = True
+    if ("count" if has_items else "ship") not in hdr:
         return False
     top = max(h.loc.bbox[3] for h in hdr.values())
     below = sorted((t for t in texts if t.loc.bbox[1] >= top - 0.005), key=lambda t: _cy(t.loc.bbox))
     bottom = next((_cy(t.loc.bbox) for t in below if FOOTER.search(t.text)), 1.01)
     body = [t for t in below if _cy(t.loc.bbox) < bottom]
-    cols = {k: _cx(h.loc.bbox) for k, h in hdr.items() if k in ("ship", "ord", "line", "uom")}
+    cols = {k: _cx(h.loc.bbox) for k, h in hdr.items() if k in ("ship", "ord", "line", "uom", "count")}
     nums: dict[str, list[XText]] = {k: [] for k in cols}
     descs: list[XText] = []
     for t in body:
@@ -62,15 +71,33 @@ def rebuild_lines(ex: Extraction) -> bool:
         if re.search(r"[A-Za-z]{3,}", t.text):
             descs.append(t)
     rows = sorted(nums.get("ship", []), key=lambda t: _cy(t.loc.bbox))
-    if not rows:
-        return False
     gap = min((abs(_cy(a.loc.bbox) - _cy(b.loc.bbox)) for a, b in zip(rows, rows[1:])), default=0.08)
     tol = max(0.02, gap * 0.75)
 
-    def nearest(pool: list[XText], y: float) -> XText | None:
+    def nearest(pool: list[XText], y: float, tolerance: float = tol) -> XText | None:
         best = min(pool, key=lambda t: abs(_cy(t.loc.bbox) - y), default=None)
-        return best if best is not None and abs(_cy(best.loc.bbox) - y) <= tol else None
+        return best if best is not None and abs(_cy(best.loc.bbox) - y) <= tolerance else None
 
+    def received_field(y: float) -> XField | None:
+        cell = nearest(nums.get("count", []), y, min(0.03, gap * 0.45))
+        if cell is None:
+            return None
+        return XField(value=NUM.match(cell.text).group(1), confidence=cell.confidence, loc=cell.loc)
+
+    if has_items:
+        changed = False
+        for item in ex.items:
+            box = next((field.loc.bbox for field in (item.qty, item.line_ref, item.description)
+                        if field and field.loc.bbox), item.loc.bbox)
+            if item.received_qty is None and box:
+                count = received_field(_cy(box))
+                if count:
+                    item.received_qty = count
+                    changed = True
+        return changed
+
+    if not rows:
+        return False
     items = []
     used_desc: set[int] = set()
     for i, r in enumerate(rows, start=1):
@@ -92,6 +119,7 @@ def rebuild_lines(ex: Extraction) -> bool:
         items.append(XItem(
             line_ref=XField(value=line_val, confidence=conf, loc=Loc(bbox=(ln or old.line_ref if (ln or old) else r).loc.bbox)),
             qty=XField(value=m.group(1), confidence=r.confidence, loc=Loc(bbox=r.loc.bbox)),
+            received_qty=received_field(y),
             uom=XField(value=(u.text if u else m.group(2)) or None, confidence=r.confidence, loc=Loc(bbox=(u or r).loc.bbox))
             if (u or m.group(2)) else None,
             description=XField(value=desc, confidence=d.confidence, loc=Loc(bbox=d.loc.bbox)) if d else None,

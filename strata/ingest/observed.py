@@ -59,6 +59,8 @@ class CaptureIngestor:
     def _ev(self, meta: CaptureMeta, loc: Loc | None, excerpt: str | None, by: str) -> str:
         rel = rel_to_project(self.info, meta.path)
         locator = _locator(loc or Loc())
+        if meta.path.suffix.lower() == ".txt":
+            locator = Locator(column="text")
         # A file-level citation still needs a useful locator when the extractor has
         # no finer span (for example the deterministic capture receipt or an
         # offline provider that found no text). Use the complete image/page or the
@@ -278,7 +280,7 @@ class CaptureIngestor:
             if ex.document and ex.document.po_number and ex.document.po_number.confidence >= config.MIN_FIELD_CONFIDENCE:
                 po_number = ex.document.po_number.value
             po_lines = self._po_lines(t, po_number) if meta.kind in ("slip", "document") else []
-            self._po_matched = bool(po_number) and len(po_lines) < len(self.store.nodes(as_of=t, type=NodeType.po_line))
+            self._po_matched = bool(po_number and po_lines)
             for i, it in enumerate(ex.items, start=1):
                 ts = it.loc.frame_ts
                 rid, rconf, rwhy = room_at(ts)
@@ -289,7 +291,7 @@ class CaptureIngestor:
                 obs_id = f"obs:{meta.capture_id}#{'l' if is_line else 'i'}{i}"
                 field_ev = {}
                 for fname in ("tag", "serial", "manufacturer", "model", "equipment_type", "description", "state",
-                              "damage", "qty", "uom", "line_ref"):
+                              "damage", "qty", "received_qty", "uom", "line_ref"):
                     f = getattr(it, fname)
                     if f is not None and f.value:
                         field_ev[fname] = self._ev(meta, f.loc if (f.loc.bbox or f.loc.t_start is not None) else it.loc,

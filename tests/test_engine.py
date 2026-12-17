@@ -166,13 +166,85 @@ def test_conflicting_vs_reversal(proj):
     assert env.needs_human and len(env.timeline) == 2
 
 
+@pytest.mark.parametrize("choice, room", [("A", "B1-FAN-12"), ("B", "B1-PUMP-13")])
+def test_disputed_move_waits_for_a_pick(proj, choice, room):
+    with (proj.project_dir / "planned" / "rooms.csv").open("a", encoding="utf-8") as rows:
+        rows.write("B1-PUMP-13,B1,Pump Bay 13,room,,,30,10\n")
+    proj.load_planned()
+    for minute, destination in enumerate(("fan room twelve", "pump bay thirteen")):
+        quote = f"Move PMP-1 to {destination}."
+        cap(proj, f"disputed{minute}.wav", "meeting", minute, {
+            "segments": [{"t_start": 0, "t_end": 3, "text": quote, "confidence": 0.9}],
+            "decisions": [{"action": "move", "quote": quote, "subject_mentions": ["PMP-1"],
+                           "to_location": destination, "confidence": 0.9, "loc": {"t_start": 0, "t_end": 3}}],
+        })
+    cap(proj, "disputed_plate.jpg", "nameplate", 5, {"items": [item("PMP-1")]}, hint="B1-PUMP-13")
+    history = proj.what_was_decided(topic="PMP-1")
+    conflict = next(f for f in history.findings if f.code.value == "CONFLICTING_DECISIONS")
+    assert history.needs_human
+    assert {row["status"] for row in history.timeline} == {"conflicting"}
+    assert ("DECISION_NOT_IN_SYSTEM", "PMP-1") not in codes(proj)
+    located = proj.where_is("PMP-1")
+    assert located.needs_human and not located.findings[0].expected
+    assert located.findings[0].observed.values["room"] == "B1-PUMP-13"
+    verified = proj.verify_location("B1-PUMP-13")
+    assert verified.needs_human
+    assert next(row for row in verified.timeline if row["tag"] == "PMP-1")["status"] == "location_disputed"
+    assert proj.pick_decision(conflict.id, keep=choice, by_role="project_manager").status.value == "ok"
+    assert proj.where_is("PMP-1").findings[0].expected.values["room"] == room
+
+
+def test_tentative_discussion_does_not_create_an_active_move(proj):
+    quote = "We might consider moving PMP-1 to fan room twelve if the duct clears. No decision today."
+    cap(proj, "tentative_move.wav", "meeting", 0, {
+        "segments": [{"t_start": 0, "t_end": 4, "text": quote, "confidence": 0.9}],
+    })
+    assert not proj.what_was_decided(topic="PMP-1").timeline
+    assert classify_action(quote, "move", has_target=True) == "other"
+    assert classify_action("Move PMP-1 to fan room twelve.", "move", has_target=True) == "move"
+
+
+def test_counted_column_keeps_receipt_separate_from_shipped(proj):
+    cells = [("LINE", 0.12, 0.30), ("DESCRIPTION", 0.31, 0.30), ("SHIPPED", 0.66, 0.30),
+             ("COUNTED", 0.84, 0.30), ("1", 0.12, 0.40), ("End suction pump AP-200", 0.31, 0.40),
+             ("2", 0.66, 0.40), ("1", 0.84, 0.40)]
+    texts = [{"text": value, "confidence": 0.95, "loc": {"bbox": [x, y, x + 0.035, y + 0.02]}}
+             for value, x, y in cells]
+    env = cap(proj, "counted_slip.jpg", "slip", 0, {
+        "document": {"po_number": fval("PO-9")}, "texts": texts,
+    }, hint="B1-GATE")
+    short = next(f for f in env.findings if f.code.value == "SHORT_SHIPMENT")
+    assert short.observed.values == {"qty": 1.0, "shipped": 2.0}
+    assert any(e.excerpt == "received_qty: 1" and e.id in short.observed.evidence_ids for e in env.evidence)
+    receipt = proj.graph_context(po_lines=["po:PO-9#1"]).timeline[0]
+    assert (receipt["received_qty"], receipt["shipped_qty"], receipt["ordered_qty"]) == (1, 2, 2)
+
+
+def test_local_extraction_cache_round_trips_unicode(tmp_path, monkeypatch):
+    from strata import config
+    from strata.extract.models import XText
+    from strata.graph.util import sha256_file
+
+    source = tmp_path / "slip.jpg"
+    source.write_bytes(b"synthetic slip")
+    monkeypatch.setattr(config, "LOCAL_EXTRACT_CACHE_DIR", tmp_path / "reads")
+    extractor = Extractor("local")
+    raw = Extraction(kind="slip", prompt_version=config.PROMPT_VERSIONS["slip"], model="rapidocr",
+                     source_sha256=sha256_file(source), texts=[XText(text="PO\uff1a PO-9", role="label")])
+    monkeypatch.setattr(extractor._local_p(), "extract", lambda *args: raw)
+    assert extractor.extract_file(source, "slip").texts == raw.texts
+    assert Extractor("local").extract_file(source, "slip").texts == raw.texts
+
+
 def test_shipments_short_from_handwriting_and_over(proj):
     hdr = [{"text": "DESCRIPTION", "confidence": 1, "loc": {"bbox": [0.2, 0.30, 0.3, 0.32]}},
            {"text": "SHIPPED", "confidence": 1, "loc": {"bbox": [0.7, 0.30, 0.78, 0.32]}}]
     row = lambda y, d, q: [{"text": d, "confidence": 0.95, "loc": {"bbox": [0.2, y, 0.5, y + 0.02]}},
                            {"text": q, "confidence": 0.95, "loc": {"bbox": [0.73, y, 0.75, y + 0.02]}}]
+    footer = {"text": "RECEIVED", "confidence": 0.95, "loc": {"bbox": [0.52, 0.90, 0.67, 0.94]}}
     cap(proj, "s1.jpg", "slip", 0, {"document": {"po_number": fval("PO-9"), "notes": fval("RECEIVED 1 - ONE SHORT")},
-                                     "texts": hdr + row(0.35, "End suction pump AP-200", "2"), "items": []}, hint="B1-GATE")
+                                     "texts": hdr + row(0.35, "End suction pump AP-200", "2") + [footer],
+                                     "items": []}, hint="B1-GATE")
     cap(proj, "s2.jpg", "slip", 5, {"document": {"po_number": fval("PO-8")},
                                      "texts": hdr + row(0.35, "Inline fan BX-90", "7"), "items": []}, hint="B1-GATE")
     got = codes(proj)

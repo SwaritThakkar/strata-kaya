@@ -1104,6 +1104,7 @@ async def graph_context(
     hops: Annotated[int, Field(ge=1, le=2, description="1 = the entities themselves; 2 = also equipment sharing their PO line or schedule activity.")] = 1,
     max_facts: Annotated[int, Field(ge=1, le=200, description="Cap on facts returned, highest ranked first.")] = 60,
     project_id: ProjectId = None,
+    po_lines: Annotated[list[str] | None, Field(description="Purchase-order line IDs like po:PO-91340#1 for receipt counts.")] = None,
 ) -> EnvelopeResult:
     """Compact, ranked facts about equipment and/or a room as of a moment: where it is specified
     (planned, or moved by a decision), where it was seen and when, open findings, delivery and
@@ -1116,8 +1117,9 @@ async def graph_context(
     """
 
     def fn(svc: Any, rt: ProjectRuntime) -> Any:
+        args = {"po_lines": po_lines} if po_lines else {}
         return svc.graph_context(entities=entities, room_id=room_id, as_of=parse_dt(as_of, rt.tz, "as_of"),
-                                 hops=hops, max_facts=max_facts)
+                                 hops=hops, max_facts=max_facts, **args)
 
     return to_result(await arun_tool("graph_context", project_id, fn))
 

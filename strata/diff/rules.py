@@ -288,6 +288,8 @@ def decision_not_in_system(ctx: DiffContext) -> list[Emitted]:
             if e is None or e.type != EdgeType.specified_at:
                 continue  # superseded since, or not a location change
             eq, tag = e.src, _eq_label(ctx, e.src)
+            if eq in ctx.location_conflicts:
+                continue
             if ctx.verdict_of(dn.id, eq):
                 continue  # a manager answered it: approved = records updated; rejected = its own rule
             planned = ctx.planned_spec(eq)
@@ -428,9 +430,10 @@ def _slip_captures(ctx: DiffContext) -> dict[str, list[Node]]:
     return out
 
 
-def _received_by_line(ctx: DiffContext, cap: Node, lines: list[Node]) -> dict[str, tuple[float, float, list[str]]]:
-    """po_line_id -> (shipped, received, evidence) for one slip, using handwritten counts where present."""
-    note = (((cap.props.get("document") or {}).get("notes") or {}).get("value"))
+def _received_by_line(ctx: DiffContext, cap: Node, lines: list[Node]) -> dict[str, tuple[float, float | None, list[str]]]:
+    """PO line -> shipped, received (unknown for unreadable counts), and evidence for one slip."""
+    document = cap.props.get("document") or {}
+    note = (document.get("notes") or {}).get("value")
     rn = parse_receipt_note(note)
     by_line: dict[str, list[Node]] = defaultdict(list)
     for o in lines:
@@ -441,14 +444,17 @@ def _received_by_line(ctx: DiffContext, cap: Node, lines: list[Node]) -> dict[st
     for pl, obs in by_line.items():
         shipped = sum(o.props["qty"] for o in obs)
         recv_marks = [o.props.get("received_qty") for o in obs if o.props.get("received_qty") is not None]
-        received = sum(recv_marks) if len(recv_marks) == len(obs) else shipped
+        received = sum(recv_marks) if len(recv_marks) == len(obs) else (
+            None if document.get("counted_column") or recv_marks else shipped)
         if not recv_marks and rn:
             one_line = len(by_line) == 1
             if rn.get("received") is not None and (one_line or rn["received"] == total_shipped):
                 received = rn["received"] if one_line else shipped
             elif rn.get("short") and one_line:
                 received = shipped - rn["short"]
-        evs = [ev for o in obs for ev in o.evidence_ids[:2]] + (cap.evidence_ids if note else [])
+        evs = [ev for o in obs for ev in o.evidence_ids[:2]]
+        evs += [ev for o in obs if (ev := o.props.get("field_ev", {}).get("received_qty"))]
+        evs += cap.evidence_ids if note else []
         out[pl] = (shipped, received, evs)
     return out
 
@@ -476,13 +482,20 @@ def _shipment_findings(ctx: DiffContext, want_short: bool) -> list[Emitted]:
         caps = [c for c in caps if any(o.props.get("qty") is not None for o in lines_by_cap.get(c.props["capture_id"], []))]
         if not caps:
             continue  # no quantity was read from any ticket for this PO: no shipment verdict either way
+        complete_counts = True
         for c in caps:
             r = _received_by_line(ctx, c, lines_by_cap.get(c.props["capture_id"], []))
             if pl.id in r:
-                shipped += r[pl.id][0]
-                received += r[pl.id][1]
-                evs += r[pl.id][2]
+                listed, counted, evidence = r[pl.id]
+                if counted is None:
+                    complete_counts = False
+                    break
+                shipped += listed
+                received += counted
+                evs += evidence
                 seen_caps.append(c.props["capture_id"])
+        if not complete_counts:
+            continue
         last = caps[-1]
         last_id = last.props["capture_id"]
         notes = parse_receipt_note((((last.props.get("document") or {}).get("notes") or {}).get("value")))
